@@ -1,0 +1,1875 @@
+{
+  "blank_penalty": 6,
+  "min_frames": 5,
+  "excluded_no_annotation": {
+    "train": 7,
+    "val": 1
+  },
+  "validation": {
+    "clips": 299,
+    "exact": 209,
+    "nonempty": 299,
+    "gloss_edits": 150,
+    "reference_glosses": 1187,
+    "gloss_error_rate": 0.12636899747262004
+  },
+  "test": {
+    "clips": 300,
+    "exact": 207,
+    "nonempty": 300,
+    "gloss_edits": 161,
+    "reference_glosses": 1189,
+    "gloss_error_rate": 0.13540790580319595
+  },
+  "test_standard_greedy": {
+    "clips": 300,
+    "exact": 0,
+    "nonempty": 0,
+    "gloss_edits": 1189,
+    "reference_glosses": 1189,
+    "gloss_error_rate": 1.0
+  },
+  "alignment": {
+    "0": {
+      "id": 5,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "1": {
+      "id": 6,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "120": {
+      "id": 7,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "2": {
+      "id": 8,
+      "training_segments": 60,
+      "segments_with_matching_frame": 58
+    },
+    "22": {
+      "id": 9,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "3": {
+      "id": 10,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "4": {
+      "id": 11,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "5": {
+      "id": 12,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "55": {
+      "id": 13,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "60": {
+      "id": 14,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "70": {
+      "id": 15,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "9": {
+      "id": 16,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BAO-LÂU": {
+      "id": 17,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "BAO-NHIÊU": {
+      "id": 18,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "BIA-RƯỢU": {
+      "id": 19,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BIÊN-LAI": {
+      "id": 20,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BMI": {
+      "id": 21,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "BÁC-SĨ": {
+      "id": 22,
+      "training_segments": 309,
+      "segments_with_matching_frame": 309
+    },
+    "BÉO-PHÌ": {
+      "id": 23,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BÌNH-THƯỜNG": {
+      "id": 24,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "BẢO-HIỂM": {
+      "id": 25,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "BỆNH": {
+      "id": 26,
+      "training_segments": 156,
+      "segments_with_matching_frame": 156
+    },
+    "BỤNG-ĐAU": {
+      "id": 27,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CAO": {
+      "id": 28,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "CCCD": {
+      "id": 29,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHI-PHÍ": {
+      "id": 30,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHIỀU-CAO": {
+      "id": 31,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHÂN": {
+      "id": 32,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHÂN-RĂNG": {
+      "id": 33,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHÓNG-MẶT": {
+      "id": 34,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHƯA": {
+      "id": 35,
+      "training_segments": 72,
+      "segments_with_matching_frame": 72
+    },
+    "CHẢY-MÁU": {
+      "id": 36,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHẬM": {
+      "id": 37,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHỜ": {
+      "id": 38,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "CHỮ": {
+      "id": 39,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "CON": {
+      "id": 40,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "CÂN": {
+      "id": 41,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CÂN-NẶNG": {
+      "id": 42,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CÒN": {
+      "id": 43,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CÓ": {
+      "id": 44,
+      "training_segments": 195,
+      "segments_with_matching_frame": 195
+    },
+    "CÓ-KHÔNG": {
+      "id": 45,
+      "training_segments": 300,
+      "segments_with_matching_frame": 300
+    },
+    "CÓ-THẾ": {
+      "id": 46,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CÙNG": {
+      "id": 47,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CƠ-BẢN": {
+      "id": 48,
+      "training_segments": 22,
+      "segments_with_matching_frame": 22
+    },
+    "CẠO-RĂNG": {
+      "id": 49,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CẢM-THẤY": {
+      "id": 50,
+      "training_segments": 96,
+      "segments_with_matching_frame": 96
+    },
+    "CẦM": {
+      "id": 51,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CẦN": {
+      "id": 52,
+      "training_segments": 132,
+      "segments_with_matching_frame": 132
+    },
+    "CẦN-KHÔNG": {
+      "id": 53,
+      "training_segments": 224,
+      "segments_with_matching_frame": 224
+    },
+    "CẬN-THỊ": {
+      "id": 54,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CỞI": {
+      "id": 55,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "DA": {
+      "id": 56,
+      "training_segments": 23,
+      "segments_with_matching_frame": 23
+    },
+    "DÙNG": {
+      "id": 57,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "DỊ-ỨNG": {
+      "id": 58,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "GIÀY": {
+      "id": 59,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GIÁO-VIÊN": {
+      "id": 60,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GIÚP": {
+      "id": 61,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "GIẤY": {
+      "id": 62,
+      "training_segments": 84,
+      "segments_with_matching_frame": 84
+    },
+    "GIỚI-THIỆU": {
+      "id": 63,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GIỜ": {
+      "id": 64,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GÌ": {
+      "id": 65,
+      "training_segments": 60,
+      "segments_with_matching_frame": 60
+    },
+    "GÓI": {
+      "id": 66,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "GẦN-ĐÂY": {
+      "id": 67,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "GẶP": {
+      "id": 68,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HEN-SUYỄN": {
+      "id": 69,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "HIỂU": {
+      "id": 70,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HO": {
+      "id": 71,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HUYẾT-ÁP": {
+      "id": 72,
+      "training_segments": 84,
+      "segments_with_matching_frame": 84
+    },
+    "HÍT-THỞ": {
+      "id": 73,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "HÓA-ĐƠN": {
+      "id": 74,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HÔM-NAY": {
+      "id": 75,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HÚT-THUỐC": {
+      "id": 76,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HẢI-SẢN": {
+      "id": 77,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "HẸN": {
+      "id": 78,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HẾT": {
+      "id": 79,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HỌNG": {
+      "id": 80,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "HỒ-SƠ": {
+      "id": 81,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "HỒI-HỘP": {
+      "id": 82,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "IX": {
+      "id": 83,
+      "training_segments": 72,
+      "segments_with_matching_frame": 72
+    },
+    "KHI": {
+      "id": 84,
+      "training_segments": 94,
+      "segments_with_matching_frame": 94
+    },
+    "KHI-NÀO": {
+      "id": 85,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KHÁC": {
+      "id": 86,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KHÁM": {
+      "id": 87,
+      "training_segments": 239,
+      "segments_with_matching_frame": 239
+    },
+    "KHÔNG": {
+      "id": 88,
+      "training_segments": 168,
+      "segments_with_matching_frame": 167
+    },
+    "KHÔNG-CÓ": {
+      "id": 89,
+      "training_segments": 96,
+      "segments_with_matching_frame": 96
+    },
+    "KHÔNG-CẦN": {
+      "id": 90,
+      "training_segments": 26,
+      "segments_with_matching_frame": 26
+    },
+    "KHÔNG-NHẬN": {
+      "id": 91,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KHÔNG-ĐƯỢC": {
+      "id": 92,
+      "training_segments": 37,
+      "segments_with_matching_frame": 37
+    },
+    "KHỚP-GỐI": {
+      "id": 93,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KINH-NGUYỆT": {
+      "id": 94,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "KÝ-TÊN": {
+      "id": 95,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LÀM": {
+      "id": 96,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LÁI-XE": {
+      "id": 97,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LÂU": {
+      "id": 98,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "LƯNG": {
+      "id": 99,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LƯỢT": {
+      "id": 100,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "LẠI": {
+      "id": 101,
+      "training_segments": 72,
+      "segments_with_matching_frame": 72
+    },
+    "LẤY": {
+      "id": 102,
+      "training_segments": 120,
+      "segments_with_matching_frame": 120
+    },
+    "LẦN-ĐẦU": {
+      "id": 103,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LỊCH": {
+      "id": 104,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "LỊCH-HẸN": {
+      "id": 105,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LỠ-MẤT": {
+      "id": 106,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MANG": {
+      "id": 107,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "MUỐN": {
+      "id": 108,
+      "training_segments": 132,
+      "segments_with_matching_frame": 132
+    },
+    "MÉT": {
+      "id": 109,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MŨI": {
+      "id": 110,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MẠCH": {
+      "id": 111,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "MẮT": {
+      "id": 112,
+      "training_segments": 60,
+      "segments_with_matching_frame": 60
+    },
+    "MỆT": {
+      "id": 113,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MỖI-NGÀY": {
+      "id": 114,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MỘT-MÌNH": {
+      "id": 115,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MỜ": {
+      "id": 116,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "MỤN": {
+      "id": 117,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NAM": {
+      "id": 118,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NAY": {
+      "id": 119,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "NGAY": {
+      "id": 120,
+      "training_segments": 23,
+      "segments_with_matching_frame": 23
+    },
+    "NGHE": {
+      "id": 121,
+      "training_segments": 37,
+      "segments_with_matching_frame": 36
+    },
+    "NGHĨ": {
+      "id": 122,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "NGỒI": {
+      "id": 123,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "NGỦ-KHÓ": {
+      "id": 124,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NGỰC-ĐAU": {
+      "id": 125,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NHANH": {
+      "id": 126,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NHIỀU": {
+      "id": 127,
+      "training_segments": 84,
+      "segments_with_matching_frame": 84
+    },
+    "NHÀ": {
+      "id": 128,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NHẬN": {
+      "id": 129,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NÀO": {
+      "id": 130,
+      "training_segments": 71,
+      "segments_with_matching_frame": 71
+    },
+    "NÀY": {
+      "id": 131,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "NÍN-THỞ": {
+      "id": 132,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NÔN": {
+      "id": 133,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NĂM-NGOÁI": {
+      "id": 134,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NẤM-DA": {
+      "id": 135,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NẶNG": {
+      "id": 136,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "NỔI-MẪN": {
+      "id": 137,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NỘP": {
+      "id": 138,
+      "training_segments": 60,
+      "segments_with_matching_frame": 60
+    },
+    "NỮ": {
+      "id": 139,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "PHÒNG": {
+      "id": 140,
+      "training_segments": 60,
+      "segments_with_matching_frame": 60
+    },
+    "PHẢI": {
+      "id": 141,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "PHẢI-KHÔNG": {
+      "id": 142,
+      "training_segments": 203,
+      "segments_with_matching_frame": 202
+    },
+    "PHẪU-THUẬT": {
+      "id": 143,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "PHỤ-KHOA": {
+      "id": 144,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "QUÊ-QUÁN": {
+      "id": 145,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "QUẦY": {
+      "id": 146,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "RĂNG": {
+      "id": 147,
+      "training_segments": 108,
+      "segments_with_matching_frame": 108
+    },
+    "RỒI": {
+      "id": 148,
+      "training_segments": 180,
+      "segments_with_matching_frame": 180
+    },
+    "SAI": {
+      "id": 149,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SÀI-GÒN": {
+      "id": 150,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SÁNG": {
+      "id": 151,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "SÂU": {
+      "id": 152,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "SƯNG": {
+      "id": 153,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SẮP": {
+      "id": 154,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SỐ": {
+      "id": 155,
+      "training_segments": 60,
+      "segments_with_matching_frame": 60
+    },
+    "SỐ-MẤY": {
+      "id": 156,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SỐT": {
+      "id": 157,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SỨC-KHỎE": {
+      "id": 158,
+      "training_segments": 33,
+      "segments_with_matching_frame": 33
+    },
+    "SỬA": {
+      "id": 159,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TAI": {
+      "id": 160,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "THAI": {
+      "id": 161,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "THI": {
+      "id": 162,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THUỐC": {
+      "id": 163,
+      "training_segments": 96,
+      "segments_with_matching_frame": 96
+    },
+    "THÔNG-TIN": {
+      "id": 164,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "THẤP": {
+      "id": 165,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THẺ": {
+      "id": 166,
+      "training_segments": 47,
+      "segments_with_matching_frame": 47
+    },
+    "THỊ-LỰC": {
+      "id": 167,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THỞ-KHÓ": {
+      "id": 168,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "THỨ-TỰ": {
+      "id": 169,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "THỪA-RUỘT": {
+      "id": 170,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TIM": {
+      "id": 171,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "TIÊU-CHẢY": {
+      "id": 172,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TIẾP": {
+      "id": 173,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TIỀN": {
+      "id": 174,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "TIỀN-SỬ": {
+      "id": 175,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TIỂU": {
+      "id": 176,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "TIỂU-ĐƯỜNG": {
+      "id": 177,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TRƯỚC": {
+      "id": 178,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "TRẢ": {
+      "id": 179,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TUỔI": {
+      "id": 180,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TÁO-BÓN": {
+      "id": 181,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TÉ": {
+      "id": 182,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TÊ-TAY": {
+      "id": 183,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TÊN": {
+      "id": 184,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "TÔI": {
+      "id": 185,
+      "training_segments": 3320,
+      "segments_with_matching_frame": 3317
+    },
+    "TĂNG-CÂN": {
+      "id": 186,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TẠI-SAO": {
+      "id": 187,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TỐT": {
+      "id": 188,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TỪNG": {
+      "id": 189,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "UỐNG": {
+      "id": 190,
+      "training_segments": 84,
+      "segments_with_matching_frame": 84
+    },
+    "VIÊM-XOANG": {
+      "id": 191,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "VIẾT": {
+      "id": 192,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "VIỆC": {
+      "id": 193,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "VÀO": {
+      "id": 194,
+      "training_segments": 23,
+      "segments_with_matching_frame": 23
+    },
+    "VẾT-THƯƠNG": {
+      "id": 195,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "VỊ": {
+      "id": 196,
+      "training_segments": 12,
+      "segments_with_matching_frame": 11
+    },
+    "VỪA": {
+      "id": 197,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "WC": {
+      "id": 198,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "XIN": {
+      "id": 199,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "XONG": {
+      "id": 200,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "XUỐNG": {
+      "id": 201,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "Y-TẾ": {
+      "id": 202,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "YẾU": {
+      "id": 203,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ÁO-KHOÁC": {
+      "id": 204,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "Ù": {
+      "id": 205,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĂN": {
+      "id": 206,
+      "training_segments": 131,
+      "segments_with_matching_frame": 131
+    },
+    "ĐANG": {
+      "id": 207,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ĐAU": {
+      "id": 208,
+      "training_segments": 298,
+      "segments_with_matching_frame": 298
+    },
+    "ĐAU-BỤNG": {
+      "id": 209,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ĐEO-KÍNH": {
+      "id": 210,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ĐI": {
+      "id": 211,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "ĐIỆN-THOẠI": {
+      "id": 212,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐO": {
+      "id": 213,
+      "training_segments": 132,
+      "segments_with_matching_frame": 132
+    },
+    "ĐÂU": {
+      "id": 214,
+      "training_segments": 34,
+      "segments_with_matching_frame": 34
+    },
+    "ĐÂY": {
+      "id": 215,
+      "training_segments": 56,
+      "segments_with_matching_frame": 56
+    },
+    "ĐÊM": {
+      "id": 216,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐÓNG": {
+      "id": 217,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐÓNG-TIỀN": {
+      "id": 218,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ĐÚNG-KHÔNG": {
+      "id": 219,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "ĐĂNG-KÝ": {
+      "id": 220,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ĐƯỢC-KHÔNG": {
+      "id": 221,
+      "training_segments": 59,
+      "segments_with_matching_frame": 59
+    },
+    "ĐẦU-ĐAU": {
+      "id": 222,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐẬP": {
+      "id": 223,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ĐẶT": {
+      "id": 224,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "ĐẺ": {
+      "id": 225,
+      "training_segments": 1,
+      "segments_with_matching_frame": 1
+    },
+    "ĐẾN": {
+      "id": 226,
+      "training_segments": 144,
+      "segments_with_matching_frame": 144
+    },
+    "ĐỀU": {
+      "id": 227,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "ĐỂ": {
+      "id": 228,
+      "training_segments": 23,
+      "segments_with_matching_frame": 23
+    },
+    "ĐỌC": {
+      "id": 229,
+      "training_segments": 35,
+      "segments_with_matching_frame": 35
+    },
+    "ĐỘC-THÂN": {
+      "id": 230,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐỢI": {
+      "id": 231,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "ĐỨNG": {
+      "id": 232,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "Ở-ĐÂU": {
+      "id": 233,
+      "training_segments": 72,
+      "segments_with_matching_frame": 72
+    },
+    "Ở-ĐÂY": {
+      "id": 234,
+      "training_segments": 11,
+      "segments_with_matching_frame": 11
+    },
+    "1-NGÀY": {
+      "id": 235,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "3-NGÀY": {
+      "id": 236,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "AMIDAN": {
+      "id": 237,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BUỒN": {
+      "id": 238,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BẤT-THƯỜNG": {
+      "id": 239,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BỆNH-GÌ": {
+      "id": 240,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "BỎ-RA": {
+      "id": 241,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BỔI": {
+      "id": 242,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BỚT": {
+      "id": 243,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "BỤNG": {
+      "id": 244,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHE": {
+      "id": 245,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHO-TÔI": {
+      "id": 246,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHÀO": {
+      "id": 247,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHƯA-CÓ": {
+      "id": 248,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHỈ-ĐỊNH": {
+      "id": 249,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "CHỖ-KHÁC": {
+      "id": 250,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CHỤP": {
+      "id": 251,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "CHỨC-NĂNG": {
+      "id": 252,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "CUỐI-CÙNG": {
+      "id": 253,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CÓ-CHƯA": {
+      "id": 254,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CÓ-PHẢI": {
+      "id": 255,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CẢM-ƠN": {
+      "id": 256,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "CỞI-ÁO": {
+      "id": 257,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "DẠ-DÀY": {
+      "id": 258,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GAN": {
+      "id": 259,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GIA-ĐÌNH": {
+      "id": 260,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "GIẢI-THÍCH": {
+      "id": 261,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GIẤY-PHÉP": {
+      "id": 262,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GÂY-MÊ": {
+      "id": 264,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "GÃI": {
+      "id": 265,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "HAY-QUÊN": {
+      "id": 266,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "HÀNG-NÀY": {
+      "id": 267,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "HÔM-QUA": {
+      "id": 268,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "HƠI": {
+      "id": 269,
+      "training_segments": 11,
+      "segments_with_matching_frame": 11
+    },
+    "HỎI": {
+      "id": 270,
+      "training_segments": 118,
+      "segments_with_matching_frame": 118
+    },
+    "HỎI-TÔI": {
+      "id": 271,
+      "training_segments": 83,
+      "segments_with_matching_frame": 83
+    },
+    "KHAN-HO": {
+      "id": 272,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KHÍ-HƯ": {
+      "id": 273,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KHÓ-NGỦ": {
+      "id": 274,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KHÔNG-HIỂU": {
+      "id": 275,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KHÔNG-THẤY": {
+      "id": 276,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KIM-LOẠI": {
+      "id": 277,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "KINH": {
+      "id": 278,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KIÊNG": {
+      "id": 279,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KÍNH": {
+      "id": 280,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "KẾT-QUẢ": {
+      "id": 281,
+      "training_segments": 60,
+      "segments_with_matching_frame": 60
+    },
+    "KỲ": {
+      "id": 282,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LIỆU": {
+      "id": 283,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LO-LẮNG": {
+      "id": 284,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LOÃNG-XƯƠNG": {
+      "id": 285,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LÂY": {
+      "id": 286,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LÚC": {
+      "id": 287,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LẤY-THUỐC": {
+      "id": 288,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "LẮM": {
+      "id": 289,
+      "training_segments": 48,
+      "segments_with_matching_frame": 48
+    },
+    "LỐI-SỐNG": {
+      "id": 290,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MIỆNG-HÁ": {
+      "id": 291,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MUA": {
+      "id": 292,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MÁU": {
+      "id": 293,
+      "training_segments": 72,
+      "segments_with_matching_frame": 72
+    },
+    "MŨI-NGHẸT": {
+      "id": 294,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MŨI-SỔ": {
+      "id": 295,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MẤY-LẦN": {
+      "id": 296,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MẪU": {
+      "id": 297,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "MẮT-TRÁI": {
+      "id": 298,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MẶN": {
+      "id": 299,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "MỀ-ĐAY": {
+      "id": 300,
+      "training_segments": 11,
+      "segments_with_matching_frame": 11
+    },
+    "MỀ-ĐÂY": {
+      "id": 301,
+      "training_segments": 1,
+      "segments_with_matching_frame": 1
+    },
+    "MỚI": {
+      "id": 302,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "NGHIÊM-TRỌNG": {
+      "id": 303,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NGHỈ": {
+      "id": 304,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NGÃ": {
+      "id": 305,
+      "training_segments": 11,
+      "segments_with_matching_frame": 11
+    },
+    "NGỨA-NHIỀU": {
+      "id": 306,
+      "training_segments": 11,
+      "segments_with_matching_frame": 11
+    },
+    "NHÌN": {
+      "id": 307,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NHÓI": {
+      "id": 308,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NHỎ": {
+      "id": 309,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NHỔ": {
+      "id": 310,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "NƯỚC": {
+      "id": 311,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "NƯỚC-SÔI": {
+      "id": 312,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NƯỚC-TIỂU": {
+      "id": 313,
+      "training_segments": 60,
+      "segments_with_matching_frame": 60
+    },
+    "NẰM": {
+      "id": 314,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "NỘI-SOI": {
+      "id": 315,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "PHỎNG": {
+      "id": 316,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "PHỔI": {
+      "id": 317,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "QUAY-LẠI": {
+      "id": 318,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "QUẶN-THẮT": {
+      "id": 319,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "RA": {
+      "id": 320,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "RA-NƯỚC": {
+      "id": 321,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "RÕ": {
+      "id": 322,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "RƯỢU-BIA": {
+      "id": 323,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "SAO-KHÔNG": {
+      "id": 324,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SAU": {
+      "id": 325,
+      "training_segments": 23,
+      "segments_with_matching_frame": 23
+    },
+    "SINH-HÓA": {
+      "id": 326,
+      "training_segments": 11,
+      "segments_with_matching_frame": 11
+    },
+    "SIÊU-ÂM": {
+      "id": 327,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "SIÊU-ẨM": {
+      "id": 328,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SOI-NỘI": {
+      "id": 329,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SUỐT": {
+      "id": 330,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SẼ": {
+      "id": 331,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "SỖ-GÌ": {
+      "id": 332,
+      "training_segments": 11,
+      "segments_with_matching_frame": 11
+    },
+    "SỢ-LẮM": {
+      "id": 333,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TAI-Ù": {
+      "id": 334,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TAY": {
+      "id": 335,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TAY-TRÁI": {
+      "id": 336,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THAY-ĐỔI": {
+      "id": 337,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THUỐC-UỐNG": {
+      "id": 338,
+      "training_segments": 71,
+      "segments_with_matching_frame": 71
+    },
+    "THÊM": {
+      "id": 339,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "THƯỜNG-XUYÊN": {
+      "id": 340,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THẤY": {
+      "id": 341,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THẬN": {
+      "id": 342,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THỂ-DỤC": {
+      "id": 343,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THỈNH-THOẢNG": {
+      "id": 344,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "THỨC-KHUYA": {
+      "id": 345,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TRÁI": {
+      "id": 346,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TRÁM": {
+      "id": 347,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TRẦM-CẢM": {
+      "id": 348,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TẤT-CẢ": {
+      "id": 349,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TỐI": {
+      "id": 350,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "TỔNG-QUÁT": {
+      "id": 351,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "VÀO-BÌNH": {
+      "id": 352,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "VÉN-ÁO": {
+      "id": 353,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "VÒNG": {
+      "id": 354,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "X-QUANG": {
+      "id": 355,
+      "training_segments": 36,
+      "segments_with_matching_frame": 36
+    },
+    "XEM": {
+      "id": 356,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "XONG-RỒI": {
+      "id": 357,
+      "training_segments": 12,
+      "segments_with_matching_frame": 11
+    },
+    "XÉT-NGHIỆM": {
+      "id": 358,
+      "training_segments": 107,
+      "segments_with_matching_frame": 107
+    },
+    "Y-TÁ": {
+      "id": 359,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ÁO-CỞI": {
+      "id": 360,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ÂM-Ỉ": {
+      "id": 361,
+      "training_segments": 13,
+      "segments_with_matching_frame": 13
+    },
+    "Ê-BUỐT": {
+      "id": 362,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ÍT": {
+      "id": 363,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ĐAU-KHÔNG": {
+      "id": 364,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐEO-TAY": {
+      "id": 365,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ĐIỆN": {
+      "id": 366,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐÁNG-LO": {
+      "id": 367,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐÓI": {
+      "id": 368,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐƠN": {
+      "id": 369,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ĐỎ": {
+      "id": 370,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ẢNH-HƯỞNG": {
+      "id": 371,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    },
+    "ẤN": {
+      "id": 372,
+      "training_segments": 24,
+      "segments_with_matching_frame": 24
+    },
+    "ỐM": {
+      "id": 373,
+      "training_segments": 12,
+      "segments_with_matching_frame": 12
+    }
+  },
+  "max_blank_gap": 2
+}

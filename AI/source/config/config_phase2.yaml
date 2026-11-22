@@ -1,0 +1,17 @@
+# Cấu hình suy luận của checkpoint V2 (epoch 72).
+data:
+  input_dim: 822
+  max_seq_len: 300
+model:
+  d_model: 256
+  nhead: 8
+  num_encoder_layers: 4
+  num_decoder_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.1
+evaluation:
+  max_decode_len: 30
+# Chọn trên tập validation S05, bằng evaluation/evaluate_gloss.py.
+gloss_decoder:
+  blank_penalty: 6
+  min_frames: 5

@@ -1,0 +1,294 @@
+export type IntentType =
+  | "registration"
+  | "symptom_report"
+  | "specialty_ent_dental"
+  | "specialty_other"
+  | "lab_diagnostic"
+  | "exam_cooperation"
+  | "inquiry"
+  | "emergency"
+  | "general"
+
+export interface SemanticFrame {
+  intent: IntentType
+  specialty: string | null
+  visit_reason: string | null
+  symptoms: string[]
+  body_location: string | null
+  onset: string | null
+  severity: string | null
+  allergy_status: string
+  medication_status: string
+  needs_human_review: boolean
+  review_reasons: string[]
+  summary_for_clinician: string
+  patient_confirmation_text: string
+  suggested_action: string
+  doctor_quick_responses: string[]
+}
+
+export type RecognitionStatus =
+  | "recognized"
+  | "low_confidence"
+  | "out_of_vocabulary"
+  | "hands_not_detected"
+  | "no_movement"
+  | "invalid_video"
+
+export interface MotionDiagnostics {
+  capture_fps?: number
+  confidence_kind?: string
+  translation_source?: string
+  input_source?: string
+  model_ran?: boolean
+  candidate_translation?: string
+  candidate_glosses?: string[]
+
+  num_frames: number
+  duration_seconds: number
+  hand_ratio: number
+  hand_velocity: number
+  has_left_hand: boolean
+  has_right_hand: boolean
+  clauses?: string[] | null
+}
+
+export interface TrialOptions {
+  saveRecording: boolean
+  expectedText: string
+  signerId: string
+  split: "calibration" | "evaluation"
+}
+
+export interface RecognizeResponse {
+  trial_id?: string | null
+  trial_save_error?: string | null
+  sample_id: string | null
+  is_recognized?: boolean
+  recognition_status?: RecognitionStatus
+  fallback_message?: string | null
+  gloss_sequence: string[]
+  translation: string
+  vsl_text?: string | null
+  confidence: number
+  semantic_frame: SemanticFrame
+  extracted_frames?: number[][]
+  diagnostics?: MotionDiagnostics
+}
+
+export interface QuickReplyItem {
+  text: string
+  vsl_text: string
+}
+
+export interface PatientAck {
+  action: "understood" | "yes" | "no" | "need_help"
+  note: string
+  acked_at: string
+}
+
+export interface DoctorReply {
+  ticket_number: string
+  message: string
+  vsl_text?: string | null
+  clinician_name: string
+  replied_at: string
+  category?: "insurance" | "direction" | "vital_signs" | "question_yes_no" | "emergency" | "general"
+  matched_sample_id?: string | null
+  vsl_mode?: "full_sentence" | "stitched" | "text_only"
+  vsl_glosses?: string[]
+  missing_terms?: string[]
+  patient_quick_replies?: string[]
+  patient_quick_reply_items?: QuickReplyItem[]
+  send_vsl?: boolean
+  patient_ack?: PatientAck | null
+}
+
+export interface DialogueMessage {
+  id: number
+  sender: "patient" | "clinician"
+  sender_name?: string
+  text: string
+  vsl_text?: string | null
+  category?: string
+  source?: string
+  gloss_sequence?: string[]
+  matched_sample_id?: string | null
+  vsl_mode?: "full_sentence" | "stitched" | "text_only"
+  vsl_glosses?: string[]
+  missing_terms?: string[]
+  patient_quick_replies?: string[]
+  patient_quick_reply_items?: QuickReplyItem[]
+  send_vsl?: boolean
+  timestamp: string
+}
+
+export interface VslPreviewResponse {
+  mode: "full_sentence" | "stitched" | "text_only"
+  matched_sample_id: string | null
+  vsl_glosses: string[]
+  vsl_text?: string | null
+  missing_terms: string[]
+  translation_source?:
+    | "exact_dataset"
+    | "safety_rule"
+    | "tfidf_rag"
+    | "gemini_rag"
+    | "offline_lexicon"
+    | "empty"
+}
+
+export interface VslSynthesizeResponse {
+  mode: "full_sentence" | "stitched" | "text_only"
+  video_id: string | null
+  text: string
+  gloss_sequence: string[]
+  vsl_text?: string | null
+  missing_terms: string[]
+  fps: number
+  num_frames: number
+  gloss_frame_boundaries: GlossFrameBoundary[]
+  frames: number[][]
+}
+
+export type CallStatus =
+  | "waiting"
+  | "pre_alert"
+  | "calling"
+  | "on_the_way"
+  | "served"
+
+export interface QueueCase {
+  ticket_number: string
+  patient_name: string
+  status: "confirmed" | "edited" | "need_help"
+  confirmed_text: string
+  gloss_sequence?: string[]
+  vsl_text?: string | null
+  confidence?: number
+  semantic_frame: SemanticFrame
+  created_at: string
+  qr_pass_enabled?: boolean
+  call_status?: CallStatus
+  assigned_room?: string | null
+  called_at?: string | null
+  called_at_ts?: number | null
+  on_the_way_at?: string | null
+  call_count?: number
+  call_vsl_text?: string | null
+  doctor_reply?: DoctorReply | null
+  messages?: DialogueMessage[]
+}
+
+export interface TicketStatusResponse {
+  ticket_number: string
+  patient_name: string
+  call_status: CallStatus
+  assigned_room?: string | null
+  called_at?: string | null
+  called_at_ts?: number | null
+  on_the_way_at?: string | null
+  call_count: number
+  call_vsl_text?: string | null
+  people_ahead: number
+  total_waiting: number
+  is_emergency: boolean
+  created_at?: string | null
+  specialty?: string | null
+  doctor_reply?: DoctorReply | null
+}
+
+export interface QueueResponse {
+  total_cases: number
+  served_count: number
+  cases: QueueCase[]
+  doctor_replies?: Record<string, DoctorReply>
+  served_tickets?: string[]
+}
+
+export interface ConfirmPayload {
+  patient_name?: string
+  status?: "confirmed" | "edited" | "need_help"
+  confirmed_text: string
+  gloss_sequence?: string[]
+  vsl_text?: string | null
+  confidence?: number
+  semantic_frame: SemanticFrame
+}
+
+export interface ConfirmResponse {
+  success: boolean
+  ticket_number: string
+  created_at: string
+  message: string
+}
+
+export interface SampleScenario {
+  id: string
+  category?: string
+  title: string
+  glosses: string[]
+  translation: string
+  description: string
+}
+
+export interface GlossFrameBoundary {
+  gloss: string
+  start: number
+  end: number
+}
+
+export interface SampleKeypointsResponse {
+  video_id: string
+  sentence_id: string
+  num_frames: number
+  fps: number
+  ground_truth_glosses: string[]
+  ground_truth_translation: string
+  gloss_frame_boundaries: GlossFrameBoundary[]
+  frames: number[][]
+  recognition: RecognizeResponse
+}
+
+export interface HealthResponse {
+  status: string
+  samples_loaded: number
+  ai_engine: {
+    is_ready: boolean
+    checkpoint: string | null
+    device: string | null
+  }
+}
+
+
+export type CaptureStopReason = "manual" | "auto" | "timeout"
+
+export interface LiveGlossInput {
+  stop_reason?: CaptureStopReason
+  auto_locked_glosses?: string[]
+  frames: number[][]
+  timestamps: number[]
+}
+
+export interface GlossPrefixResponse {
+  endpoint_ready?: boolean
+  candidate_complete?: boolean
+  tail_tracking_ok?: boolean
+  idle_seconds?: number
+  lexical_evidence_ok?: boolean
+  gloss_sequence: string[]
+  translation: string
+  recognition_status: string
+  model_ran: boolean
+  fallback_message: string | null
+  frames_processed: number
+}
+
+export interface LiveGlossUpdate {
+  autoStop?: boolean
+  phase: "recording" | "finalizing" | "finished"
+  stable: string[]
+  tentative: string[]
+  history?: string[][]
+  message: string
+}

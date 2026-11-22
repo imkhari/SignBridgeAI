@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.DS_Store
+**/.DS_Store
+.env
+.recordings/
+
+# Training checkpoints (keep only checkpoint_best.pt for runtime inference)
+VSL_Checkpoints_v2/checkpoint_ep*.pt
+VSL_Checkpoints_v2/checkpoint_last.pt

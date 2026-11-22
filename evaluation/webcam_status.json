@@ -1,0 +1,11 @@
+{
+  "split": "evaluation",
+  "status": "awaiting_consented_webcam_trials",
+  "attempts": 0,
+  "sentences": [],
+  "metric": "Vietnamese text normalized for case and punctuation; rejected attempts count in denominator",
+  "limitations": [
+    "Expected text is the participant's intended sentence, not an independent VSL annotation.",
+    "Landmark fixtures and generated videos do not establish webcam accuracy."
+  ]
+}

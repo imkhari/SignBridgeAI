@@ -1,0 +1,320 @@
+[
+  {
+    "id": "SENT001_S01_R01_F",
+    "sentence_id": "SENT001",
+    "fps": 30,
+    "duration_sec": 4.37,
+    "gloss_sequence": [
+      "TÔI",
+      "ĐĂNG-KÝ",
+      "KHÁM",
+      "SỨC-KHỎE",
+      "MUỐN"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 37,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 37,
+        "end": 65,
+        "gloss": "ĐĂNG-KÝ"
+      },
+      {
+        "start": 65,
+        "end": 87,
+        "gloss": "KHÁM"
+      },
+      {
+        "start": 87,
+        "end": 112,
+        "gloss": "SỨC-KHỎE"
+      },
+      {
+        "start": 112,
+        "end": 131,
+        "gloss": "MUỐN"
+      }
+    ],
+    "translation": "Tôi muốn đăng ký khám sức khỏe.",
+    "split": "train"
+  },
+  {
+    "id": "SENT101_S06_R01_F",
+    "sentence_id": "SENT101",
+    "fps": 30,
+    "duration_sec": 2.044,
+    "gloss_sequence": [
+      "TÔI",
+      "ĐẦU-ĐAU"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 18,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 18,
+        "end": 61,
+        "gloss": "ĐẦU-ĐAU"
+      }
+    ],
+    "translation": "Tôi bị đau đầu.",
+    "split": "test"
+  },
+  {
+    "id": "SENT102_S01_R01_F",
+    "sentence_id": "SENT102",
+    "fps": 30,
+    "duration_sec": 3.456,
+    "gloss_sequence": [
+      "TÔI",
+      "BỤNG-ĐAU"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 28,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 28,
+        "end": 104,
+        "gloss": "BỤNG-ĐAU"
+      }
+    ],
+    "translation": "Tôi bị đau bụng.",
+    "split": "train"
+  },
+  {
+    "id": "SENT102_S06_R01_F",
+    "sentence_id": "SENT102",
+    "fps": 30,
+    "duration_sec": 2.44,
+    "gloss_sequence": [
+      "TÔI",
+      "BỤNG-ĐAU"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 14,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 14,
+        "end": 73,
+        "gloss": "BỤNG-ĐAU"
+      }
+    ],
+    "translation": "Tôi bị đau bụng.",
+    "split": "test"
+  },
+  {
+    "id": "SENT105_S06_R01_F",
+    "sentence_id": "SENT105",
+    "fps": 30,
+    "duration_sec": 1.89,
+    "gloss_sequence": [
+      "TÔI",
+      "SỐT"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 16,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 16,
+        "end": 57,
+        "gloss": "SỐT"
+      }
+    ],
+    "translation": "Tôi bị sốt.",
+    "split": "test"
+  },
+  {
+    "id": "SENT110_S01_R01_F",
+    "sentence_id": "SENT110",
+    "fps": 30,
+    "duration_sec": 3.167,
+    "gloss_sequence": [
+      "TÔI",
+      "CHÓNG-MẶT"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 23,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 23,
+        "end": 95,
+        "gloss": "CHÓNG-MẶT"
+      }
+    ],
+    "translation": "Tôi bị chóng mặt.",
+    "split": "train"
+  },
+  {
+    "id": "SENT115_S01_R01_F",
+    "sentence_id": "SENT115",
+    "fps": 30,
+    "duration_sec": 4.367,
+    "gloss_sequence": [
+      "TÔI",
+      "CẢM-THẤY",
+      "THỞ-KHÓ"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 21,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 21,
+        "end": 50,
+        "gloss": "CẢM-THẤY"
+      },
+      {
+        "start": 50,
+        "end": 131,
+        "gloss": "THỞ-KHÓ"
+      }
+    ],
+    "translation": "Tôi cảm thấy khó thở.",
+    "split": "train"
+  },
+  {
+    "id": "SENT141_S01_R01_F",
+    "sentence_id": "SENT141",
+    "fps": 30,
+    "duration_sec": 2.244,
+    "gloss_sequence": [
+      "TÔI",
+      "CẬN-THỊ"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 18,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 18,
+        "end": 67,
+        "gloss": "CẬN-THỊ"
+      }
+    ],
+    "translation": "Tôi bị cận thị.",
+    "split": "train"
+  },
+  {
+    "id": "SENT148_S01_R01_F",
+    "sentence_id": "SENT148",
+    "fps": 30,
+    "duration_sec": 2.256,
+    "gloss_sequence": [
+      "TÔI",
+      "RĂNG",
+      "SÂU"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 16,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 16,
+        "end": 28,
+        "gloss": "RĂNG"
+      },
+      {
+        "start": 28,
+        "end": 68,
+        "gloss": "SÂU"
+      }
+    ],
+    "translation": "Tôi bị sâu răng.",
+    "split": "train"
+  },
+  {
+    "id": "SENT222_S04_R01_F",
+    "sentence_id": "SENT222",
+    "fps": 30,
+    "duration_sec": 2.2333333333333334,
+    "gloss_sequence": [
+      "TÔI",
+      "MIỆNG-HÁ",
+      "PHẢI-KHÔNG"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 0,
+        "end": 31,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 31,
+        "end": 40,
+        "gloss": "MIỆNG-HÁ"
+      },
+      {
+        "start": 40,
+        "end": 67,
+        "gloss": "PHẢI-KHÔNG"
+      }
+    ],
+    "translation": "Tôi há miệng ra phải không? .",
+    "split": "train"
+  },
+  {
+    "id": "SENT151_S01_R01_F",
+    "sentence_id": "SENT151",
+    "fps": 30,
+    "duration_sec": 4.1,
+    "gloss_sequence": [
+      "BÁC-SĨ",
+      "HỎI",
+      "TÔI",
+      "ĐAU",
+      "ĐÂU"
+    ],
+    "gloss_frame_boundaries": [
+      {
+        "start": 13,
+        "end": 40,
+        "gloss": "BÁC-SĨ"
+      },
+      {
+        "start": 40,
+        "end": 61,
+        "gloss": "HỎI"
+      },
+      {
+        "start": 61,
+        "end": 83,
+        "gloss": "TÔI"
+      },
+      {
+        "start": 83,
+        "end": 102,
+        "gloss": "ĐAU"
+      },
+      {
+        "start": 102,
+        "end": 123,
+        "gloss": "ĐÂU"
+      }
+    ],
+    "translation": "Bác sĩ hỏi tôi đau ở đâu hả? .",
+    "split": "train"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "checkpoint_sha256": "12641204dd3ad99d4a874e2aadf770e23e5ace919401e39edb81a66798657774",
+  "runtime_checkpoint": "/Users/mac/iCloud Drive (Archive) - 1/Desktop/Signly_V2/VSL_Checkpoints_v2/checkpoint_best.pt",
+  "translation_vocab_size": 442,
+  "gloss_vocab_size": 374,
+  "input_projection_shape": [
+    256,
+    822
+  ],
+  "landmark_order_matches": {
+    "pose": true,
+    "face": true
+  },
+  "recovered_normalization": "Shoulders at subset indices 9 and 10; retained missing coordinates as zeros; position plus first difference",
+  "replay": {
+    "clips": 300,
+    "identical_to_supplied_greedy_output": 300
+  },
+  "source_limit": "The public dataset.py contains shoulder indices 11/12, differing from recovered runtime 9/10. Runtime 9/10 is retained because it reproduces all supplied greedy outputs.",
+  "webcam_evidence": false
+}

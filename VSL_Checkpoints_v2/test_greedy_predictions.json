@@ -1,0 +1,1511 @@
+{
+  "split": "test",
+  "bleu4": 89.63951145511501,
+  "sentence_accuracy": 85.66666666666667,
+  "wer": 10.695045695045694,
+  "decode": "greedy",
+  "beam_size": 1,
+  "checkpoint": "/content/drive/MyDrive/AI4Life/VSL_Checkpoints_v2/checkpoint_best.pt",
+  "predictions": [
+    {
+      "video_id": "SENT001_S06_R01_F",
+      "reference": "tôi muốn đăng ký khám sức khỏe .",
+      "hypothesis": "tôi muốn đăng ký khám sức khỏe ."
+    },
+    {
+      "video_id": "SENT002_S06_R01_F",
+      "reference": "tôi 24 tuổi .",
+      "hypothesis": "tôi có cần lấy hóa đơn không ?"
+    },
+    {
+      "video_id": "SENT003_S06_R01_F",
+      "reference": "bác sĩ tên là gì ạ .",
+      "hypothesis": "tôi sẽ gặp bác sĩ nào ạ ?"
+    },
+    {
+      "video_id": "SENT004_S06_R01_F",
+      "reference": "tôi là nữ .",
+      "hypothesis": "tai phải của tôi bình thường ."
+    },
+    {
+      "video_id": "SENT005_S06_R01_F",
+      "reference": "tôi là nam .",
+      "hypothesis": "tôi cảm thấy bình thường ."
+    },
+    {
+      "video_id": "SENT006_S06_R01_F",
+      "reference": "tôi còn độc thân .",
+      "hypothesis": "tôi còn độc thân ."
+    },
+    {
+      "video_id": "SENT007_S06_R01_F",
+      "reference": "tôi có 2 đứa con .",
+      "hypothesis": "tôi cảm thấy bình thường ."
+    },
+    {
+      "video_id": "SENT008_S06_R01_F",
+      "reference": "quê quán tôi ở sài gòn .",
+      "hypothesis": "quê quán tôi ở sài gòn ."
+    },
+    {
+      "video_id": "SENT009_S06_R01_F",
+      "reference": "số điện thoại của tôi là 123 .",
+      "hypothesis": "số điện thoại của tôi là 123 ."
+    },
+    {
+      "video_id": "SENT010_S06_R01_F",
+      "reference": "tôi muốn đặt gói khám sức khỏe cơ bản .",
+      "hypothesis": "tôi muốn đặt gói khám sức khỏe cơ bản ."
+    },
+    {
+      "video_id": "SENT011_S06_R01_F",
+      "reference": "tôi làm nghề giáo viên .",
+      "hypothesis": "tôi làm nghề giáo viên ."
+    },
+    {
+      "video_id": "SENT012_S06_R01_F",
+      "reference": "tôi có mang theo căn cước công dân .",
+      "hypothesis": "tôi có mang theo căn cước công dân ."
+    },
+    {
+      "video_id": "SENT013_S06_R01_F",
+      "reference": "tôi cần nộp giấy tờ .",
+      "hypothesis": "tôi cần nộp giấy tờ ."
+    },
+    {
+      "video_id": "SENT014_S06_R01_F",
+      "reference": "tôi có bảo hiểm y tế .",
+      "hypothesis": "tôi có bảo hiểm y tế ."
+    },
+    {
+      "video_id": "SENT015_S06_R01_F",
+      "reference": "tôi đến khám để đi xin việc .",
+      "hypothesis": "tôi đến khám để đi xin việc ."
+    },
+    {
+      "video_id": "SENT016_S06_R01_F",
+      "reference": "tôi đến khám để đăng ký thi bằng lái xe .",
+      "hypothesis": "tôi đến khám để đăng ký thi bằng lái xe ."
+    },
+    {
+      "video_id": "SENT017_S06_R01_F",
+      "reference": "tôi muốn khám gói cơ bản .",
+      "hypothesis": "tôi muốn khám gói cơ bản ."
+    },
+    {
+      "video_id": "SENT018_S06_R01_F",
+      "reference": "tôi có đặt lịch hẹn rồi .",
+      "hypothesis": "tôi có mang theo giấy giới thiệu ."
+    },
+    {
+      "video_id": "SENT019_S06_R01_F",
+      "reference": "tôi có hẹn lúc 9 giờ sáng .",
+      "hypothesis": "tôi có hẹn lúc 9 giờ sáng ."
+    },
+    {
+      "video_id": "SENT020_S06_R01_F",
+      "reference": "tôi đóng tiền rồi .",
+      "hypothesis": "tôi đang cầm biên lai ."
+    },
+    {
+      "video_id": "SENT021_S06_R01_F",
+      "reference": "tôi đang cầm biên lai .",
+      "hypothesis": "tôi lấy kết quả ở đâu ạ ?"
+    },
+    {
+      "video_id": "SENT022_S06_R01_F",
+      "reference": "tôi muốn gặp bác sĩ .",
+      "hypothesis": "tôi muốn gặp bác sĩ ."
+    },
+    {
+      "video_id": "SENT023_S06_R01_F",
+      "reference": "đây là lần đầu tôi đến khám .",
+      "hypothesis": "đây là lần đầu tôi đến khám ."
+    },
+    {
+      "video_id": "SENT024_S06_R01_F",
+      "reference": "tôi đến tái khám .",
+      "hypothesis": "tôi đến tái khám ."
+    },
+    {
+      "video_id": "SENT025_S06_R01_F",
+      "reference": "tôi có mang theo giấy giới thiệu .",
+      "hypothesis": "tôi có mang theo giấy giới thiệu ."
+    },
+    {
+      "video_id": "SENT026_S06_R01_F",
+      "reference": "tôi đã nhận được số thứ tự rồi .",
+      "hypothesis": "tôi đã nhận được số thứ tự rồi ."
+    },
+    {
+      "video_id": "SENT027_S06_R01_F",
+      "reference": "số thứ tự của tôi là 105 .",
+      "hypothesis": "số thứ tự của tôi là 105 ."
+    },
+    {
+      "video_id": "SENT028_S06_R01_F",
+      "reference": "tôi sẽ ngồi đây đợi .",
+      "hypothesis": "tôi không mang thai ."
+    },
+    {
+      "video_id": "SENT029_S06_R01_F",
+      "reference": "tôi đến khám ở phòng số 2 phải không ?",
+      "hypothesis": "tôi có cần khám ở phòng không ?"
+    },
+    {
+      "video_id": "SENT030_S06_R01_F",
+      "reference": "tôi đóng tiền ở đâu ạ ?",
+      "hypothesis": "tôi đóng tiền ở đâu ạ ?"
+    },
+    {
+      "video_id": "SENT031_S06_R01_F",
+      "reference": "tôi khám ở phòng số mấy ?",
+      "hypothesis": "tôi khám ở phòng số mấy ?"
+    },
+    {
+      "video_id": "SENT032_S06_R01_F",
+      "reference": "tôi có phải chờ lâu không ?",
+      "hypothesis": "tôi đến khám mắt ."
+    },
+    {
+      "video_id": "SENT033_S06_R01_F",
+      "reference": "tôi chưa hẹn trước .",
+      "hypothesis": "tôi chưa hẹn trước ."
+    },
+    {
+      "video_id": "SENT034_S06_R01_F",
+      "reference": "tôi có cần nộp giấy tờ gì không ?",
+      "hypothesis": "tôi có cần nộp giấy tờ gì không ?"
+    },
+    {
+      "video_id": "SENT035_S06_R01_F",
+      "reference": "ở đây có dùng được bảo hiểm y tế không ?",
+      "hypothesis": "ở đây có dùng được bảo hiểm y tế không ?"
+    },
+    {
+      "video_id": "SENT036_S06_R01_F",
+      "reference": "tôi không hiểu .",
+      "hypothesis": "tôi là nữ ."
+    },
+    {
+      "video_id": "SENT037_S06_R01_F",
+      "reference": "bác sĩ có thể viết ra giấy được không ?",
+      "hypothesis": "tôi có cần lấy hóa đơn không ?"
+    },
+    {
+      "video_id": "SENT038_S06_R01_F",
+      "reference": "tôi đợi ở đây phải không ạ ?",
+      "hypothesis": "tôi đợi ở đây phải không ạ ?"
+    },
+    {
+      "video_id": "SENT039_S06_R01_F",
+      "reference": "khi nào thì tới lượt tôi ?",
+      "hypothesis": "khi nào thì tới lượt tôi ?"
+    },
+    {
+      "video_id": "SENT040_S06_R01_F",
+      "reference": "tôi có cần điền vào mẫu giấy nào không ?",
+      "hypothesis": "tôi cần đóng thêm tiền ."
+    },
+    {
+      "video_id": "SENT041_S06_R01_F",
+      "reference": "tôi viết vào đây phải không ?",
+      "hypothesis": "tôi viết vào đây phải không ?"
+    },
+    {
+      "video_id": "SENT042_S06_R01_F",
+      "reference": "tôi có cần ký tên ở đâu không ?",
+      "hypothesis": "tôi có cần ký tên ở đâu không ?"
+    },
+    {
+      "video_id": "SENT043_S06_R01_F",
+      "reference": "tôi không có bảo hiểm y tế .",
+      "hypothesis": "tôi bị ù tai lắm ."
+    },
+    {
+      "video_id": "SENT044_S06_R01_F",
+      "reference": "tôi chưa đặt lịch hẹn .",
+      "hypothesis": "tôi chưa đặt lịch hẹn ."
+    },
+    {
+      "video_id": "SENT045_S06_R01_F",
+      "reference": "chi phí khám là bao nhiêu tiền ạ ?",
+      "hypothesis": "tôi khám ở phòng số mấy ?"
+    },
+    {
+      "video_id": "SENT046_S06_R01_F",
+      "reference": "tôi trả bằng thẻ được không ?",
+      "hypothesis": "tôi trả bằng thẻ được không ?"
+    },
+    {
+      "video_id": "SENT047_S06_R01_F",
+      "reference": "tôi không mang tiền mặt .",
+      "hypothesis": "tôi không mang tiền mặt ."
+    },
+    {
+      "video_id": "SENT048_S06_R01_F",
+      "reference": "tôi sẽ gặp bác sĩ nào ạ ?",
+      "hypothesis": "tôi sẽ gặp bác sĩ nào ạ ?"
+    },
+    {
+      "video_id": "SENT049_S06_R01_F",
+      "reference": "bác sĩ tên là gì ạ ?",
+      "hypothesis": "bác sĩ tên là gì ạ ."
+    },
+    {
+      "video_id": "SENT050_S06_R01_F",
+      "reference": "nhà vệ sinh ở đâu ạ ?",
+      "hypothesis": "tôi nhà vệ sinh ở đâu ạ ?"
+    },
+    {
+      "video_id": "SENT051_S06_R01_F",
+      "reference": "tôi ngồi ở đây đúng không ?",
+      "hypothesis": "tôi ngồi ở đây đúng không ?"
+    },
+    {
+      "video_id": "SENT052_S06_R01_F",
+      "reference": "tôi nộp hồ sơ ở quầy nào ?",
+      "hypothesis": "tôi nộp hồ sơ ở quầy nào ?"
+    },
+    {
+      "video_id": "SENT053_S06_R01_F",
+      "reference": "tôi nộp rồi !",
+      "hypothesis": "tôi nộp rồi !"
+    },
+    {
+      "video_id": "SENT054_S06_R01_F",
+      "reference": "tại sao tôi phải chờ lâu vậy ?",
+      "hypothesis": "tại sao tôi phải chờ lâu vậy ?"
+    },
+    {
+      "video_id": "SENT055_S06_R01_F",
+      "reference": "thông tin của tôi bị sai .",
+      "hypothesis": "tôi đến tái khám ."
+    },
+    {
+      "video_id": "SENT056_S06_R01_F",
+      "reference": "tôi muốn sửa lại thông tin .",
+      "hypothesis": "tôi muốn sửa lại thông tin ."
+    },
+    {
+      "video_id": "SENT057_S06_R01_F",
+      "reference": "hôm nay tôi đi một mình .",
+      "hypothesis": "hôm nay tôi đi một mình ."
+    },
+    {
+      "video_id": "SENT058_S06_R01_F",
+      "reference": "người nhà vào cùng tôi được không ?",
+      "hypothesis": "người nhà vào cùng tôi được không ?"
+    },
+    {
+      "video_id": "SENT059_S06_R01_F",
+      "reference": "tôi không đọc được chữ .",
+      "hypothesis": "tôi không đọc được chữ ."
+    },
+    {
+      "video_id": "SENT060_S06_R01_F",
+      "reference": "tôi bị lỡ mất số thứ tự rồi !",
+      "hypothesis": "tôi bị lỡ mất số thứ tự rồi !"
+    },
+    {
+      "video_id": "SENT061_S06_R01_F",
+      "reference": "tôi chờ ở phòng này đúng không ạ ?",
+      "hypothesis": "tôi chờ ở phòng này đúng không ạ ?"
+    },
+    {
+      "video_id": "SENT062_S06_R01_F",
+      "reference": "tôi vào khám ngay được không ?",
+      "hypothesis": "tôi vào khám ngay được không ?"
+    },
+    {
+      "video_id": "SENT063_S06_R01_F",
+      "reference": "tôi không nghe được .",
+      "hypothesis": "tôi không nghe được ."
+    },
+    {
+      "video_id": "SENT064_S06_R01_F",
+      "reference": "xin viết ra giấy giúp tôi .",
+      "hypothesis": "xin viết ra giấy giúp tôi ."
+    },
+    {
+      "video_id": "SENT065_S06_R01_F",
+      "reference": "tôi có cần lấy hóa đơn không ?",
+      "hypothesis": "tôi cần nộp giấy tờ ."
+    },
+    {
+      "video_id": "SENT066_S06_R01_F",
+      "reference": "tôi không cần lấy hóa đơn .",
+      "hypothesis": "tôi không cần lấy hóa đơn ."
+    },
+    {
+      "video_id": "SENT067_S06_R01_F",
+      "reference": "tôi đợi bao lâu rồi ?",
+      "hypothesis": "tôi đợi bao lâu rồi ?"
+    },
+    {
+      "video_id": "SENT068_S06_R01_F",
+      "reference": "sắp đến lượt tôi chưa ạ ?",
+      "hypothesis": "sắp đến lượt tôi chưa ạ ?"
+    },
+    {
+      "video_id": "SENT069_S06_R01_F",
+      "reference": "tôi cần đo chiều cao .",
+      "hypothesis": "tôi cần đo chiều cao ."
+    },
+    {
+      "video_id": "SENT070_S06_R01_F",
+      "reference": "tôi cần đo chiều cao .",
+      "hypothesis": "tôi cần đo chiều cao ."
+    },
+    {
+      "video_id": "SENT071_S06_R01_F",
+      "reference": "tôi cao 1 mét 60 .",
+      "hypothesis": "tôi cao 1 mét 60 ."
+    },
+    {
+      "video_id": "SENT072_S06_R01_F",
+      "reference": "tôi nặng 55 cân .",
+      "hypothesis": "tôi nặng 55 cân ."
+    },
+    {
+      "video_id": "SENT073_S06_R01_F",
+      "reference": "tôi cần đo huyết áp .",
+      "hypothesis": "tôi cần đo huyết áp ."
+    },
+    {
+      "video_id": "SENT074_S06_R01_F",
+      "reference": "huyết áp của tôi là 120 .",
+      "hypothesis": "huyết áp của tôi là 120 ."
+    },
+    {
+      "video_id": "SENT075_S06_R01_F",
+      "reference": "tôi cần đo mạch .",
+      "hypothesis": "tôi cần đo mạch ."
+    },
+    {
+      "video_id": "SENT076_S06_R01_F",
+      "reference": "mạch của tôi là 70 .",
+      "hypothesis": "tôi có 2 đứa con ."
+    },
+    {
+      "video_id": "SENT077_S06_R01_F",
+      "reference": "chỉ số bmi của tôi là bao nhiêu ?",
+      "hypothesis": "chỉ số bmi của tôi là bao nhiêu ?"
+    },
+    {
+      "video_id": "SENT078_S06_R01_F",
+      "reference": "chỉ số bmi của tôi là 22 .",
+      "hypothesis": "chỉ số bmi của tôi là 22 ."
+    },
+    {
+      "video_id": "SENT079_S06_R01_F",
+      "reference": "tôi đo thị lực xong rồi .",
+      "hypothesis": "tôi đo thị lực xong rồi ."
+    },
+    {
+      "video_id": "SENT080_S06_R01_F",
+      "reference": "tôi đo huyết áp xong rồi .",
+      "hypothesis": "tôi đo huyết áp xong rồi ."
+    },
+    {
+      "video_id": "SENT081_S06_R01_F",
+      "reference": "tôi có cần cởi áo khoác không ?",
+      "hypothesis": "tôi có cần cởi áo khoác không ?"
+    },
+    {
+      "video_id": "SENT082_S06_R01_F",
+      "reference": "tôi đứng lên phải không ?",
+      "hypothesis": "tôi đứng lên phải không ?"
+    },
+    {
+      "video_id": "SENT083_S06_R01_F",
+      "reference": "tôi có cần cởi giày ra không ?",
+      "hypothesis": "tôi muốn đăng ký khám sức khỏe ."
+    },
+    {
+      "video_id": "SENT084_S06_R01_F",
+      "reference": "tôi có cần hít thở sâu không ?",
+      "hypothesis": "tôi có cần hít thở sâu không ?"
+    },
+    {
+      "video_id": "SENT085_S06_R01_F",
+      "reference": "tôi có cần nín thở không ?",
+      "hypothesis": "tôi có cần nín thở không ?"
+    },
+    {
+      "video_id": "SENT086_S06_R01_F",
+      "reference": "huyết áp của tôi có cao không ?",
+      "hypothesis": "huyết áp của tôi có cao không ?"
+    },
+    {
+      "video_id": "SENT087_S06_R01_F",
+      "reference": "huyết áp của tôi có thấp không ?",
+      "hypothesis": "huyết áp của tôi có thấp không ?"
+    },
+    {
+      "video_id": "SENT088_S06_R01_F",
+      "reference": "huyết áp của tôi có bình thường không ?",
+      "hypothesis": "huyết áp của tôi có bình thường không ?"
+    },
+    {
+      "video_id": "SENT089_S06_R01_F",
+      "reference": "tôi cảm thấy bình thường .",
+      "hypothesis": "tôi có 2 đứa con ."
+    },
+    {
+      "video_id": "SENT090_S06_R01_F",
+      "reference": "tôi cảm thấy bình thường .",
+      "hypothesis": "tôi cảm thấy bình thường ."
+    },
+    {
+      "video_id": "SENT091_S06_R01_F",
+      "reference": "bác sĩ đo lại giúp tôi được không ?",
+      "hypothesis": "bác sĩ đo lại giúp tôi được không ?"
+    },
+    {
+      "video_id": "SENT092_S06_R01_F",
+      "reference": "mạch của tôi có đập nhanh không ?",
+      "hypothesis": "mạch của tôi có đập nhanh không ?"
+    },
+    {
+      "video_id": "SENT093_S06_R01_F",
+      "reference": "mạch của tôi có đập chậm không ?",
+      "hypothesis": "mạch của tôi có đập chậm không ?"
+    },
+    {
+      "video_id": "SENT094_S06_R01_F",
+      "reference": "tôi có cần đo mắt không ?",
+      "hypothesis": "tôi có cần đo mắt không ?"
+    },
+    {
+      "video_id": "SENT095_S06_R01_F",
+      "reference": "chỉ số bmi của tôi có tốt không ?",
+      "hypothesis": "chỉ số bmi của tôi có tốt không ?"
+    },
+    {
+      "video_id": "SENT096_S06_R01_F",
+      "reference": "tôi có bị béo phì không ?",
+      "hypothesis": "tôi có bị béo phì không ?"
+    },
+    {
+      "video_id": "SENT097_S06_R01_F",
+      "reference": "tôi có bị suy dinh dưỡng không ?",
+      "hypothesis": "tôi có bị suy dinh dưỡng không ?"
+    },
+    {
+      "video_id": "SENT098_S06_R01_F",
+      "reference": "tôi đo xong hết chưa ạ ?",
+      "hypothesis": "tôi đo xong hết chưa ạ ?"
+    },
+    {
+      "video_id": "SENT099_S06_R01_F",
+      "reference": "tiếp theo tôi đi đâu ạ ?",
+      "hypothesis": "tiếp theo tôi đi đâu ạ ?"
+    },
+    {
+      "video_id": "SENT100_S06_R01_F",
+      "reference": "dạo này tôi bị tăng cân .",
+      "hypothesis": "dạo này tôi bị tăng cân ."
+    },
+    {
+      "video_id": "SENT101_S06_R01_F",
+      "reference": "tôi bị đau đầu .",
+      "hypothesis": "tôi bị đau đầu ."
+    },
+    {
+      "video_id": "SENT102_S06_R01_F",
+      "reference": "tôi bị đau bụng .",
+      "hypothesis": "tôi bị đau bụng ."
+    },
+    {
+      "video_id": "SENT103_S06_R01_F",
+      "reference": "tôi bị đau ngực .",
+      "hypothesis": "tôi bị đau ngực ."
+    },
+    {
+      "video_id": "SENT104_S06_R01_F",
+      "reference": "tôi bị đau lưng .",
+      "hypothesis": "tôi có bị đau mắt đỏ không ?"
+    },
+    {
+      "video_id": "SENT105_S06_R01_F",
+      "reference": "tôi bị sốt .",
+      "hypothesis": "tôi bị ho ."
+    },
+    {
+      "video_id": "SENT106_S06_R01_F",
+      "reference": "tôi bị sốt .",
+      "hypothesis": "tôi bị đau đầu ."
+    },
+    {
+      "video_id": "SENT107_S06_R01_F",
+      "reference": "tôi cảm thấy mệt .",
+      "hypothesis": "tôi cảm thấy mệt ."
+    },
+    {
+      "video_id": "SENT108_S06_R01_F",
+      "reference": "tôi bị khó ngủ .",
+      "hypothesis": "tôi bị khó ngủ ."
+    },
+    {
+      "video_id": "SENT109_S06_R01_F",
+      "reference": "tôi ăn không cảm nhận được vị .",
+      "hypothesis": "tôi ăn không cảm nhận được vị ."
+    },
+    {
+      "video_id": "SENT110_S06_R01_F",
+      "reference": "tôi bị chóng mặt .",
+      "hypothesis": "tôi bị chóng mặt ."
+    },
+    {
+      "video_id": "SENT111_S06_R01_F",
+      "reference": "tôi cảm thấy buồn nôn .",
+      "hypothesis": "tôi bị táo bón ."
+    },
+    {
+      "video_id": "SENT112_S06_R01_F",
+      "reference": "tôi bị táo bón .",
+      "hypothesis": "tôi bị táo bón ."
+    },
+    {
+      "video_id": "SENT113_S06_R01_F",
+      "reference": "tôi bị tiêu chảy .",
+      "hypothesis": "tôi bị tiêu chảy ."
+    },
+    {
+      "video_id": "SENT114_S06_R01_F",
+      "reference": "gần đây tôi bị sụt cân .",
+      "hypothesis": "gần đây tôi bị sụt cân ."
+    },
+    {
+      "video_id": "SENT115_S06_R01_F",
+      "reference": "tôi cảm thấy khó thở .",
+      "hypothesis": "tôi cảm thấy khó thở ."
+    },
+    {
+      "video_id": "SENT116_S06_R01_F",
+      "reference": "tôi hay đi tiểu đêm .",
+      "hypothesis": "tôi hay đi tiểu đêm ."
+    },
+    {
+      "video_id": "SENT117_S06_R01_F",
+      "reference": "tôi có tiền sử bệnh tim .",
+      "hypothesis": "tôi có tiền sử bệnh tim ."
+    },
+    {
+      "video_id": "SENT118_S06_R01_F",
+      "reference": "tôi bị cao huyết áp .",
+      "hypothesis": "tôi bị cao huyết áp ."
+    },
+    {
+      "video_id": "SENT119_S06_R01_F",
+      "reference": "tôi bị bệnh tiểu đường .",
+      "hypothesis": "tôi bị bệnh tiểu đường ."
+    },
+    {
+      "video_id": "SENT120_S06_R01_F",
+      "reference": "tôi bị hen suyễn .",
+      "hypothesis": "tôi bị hen suyễn ."
+    },
+    {
+      "video_id": "SENT121_S06_R01_F",
+      "reference": "tôi bị đau khớp gối .",
+      "hypothesis": "tôi bị đau khớp gối ."
+    },
+    {
+      "video_id": "SENT122_S06_R01_F",
+      "reference": "tôi bị tê tay .",
+      "hypothesis": "tôi bị ù tai ."
+    },
+    {
+      "video_id": "SENT123_S06_R01_F",
+      "reference": "tôi đã từng phẫu thuật .",
+      "hypothesis": "tôi đã từng phẫu thuật ."
+    },
+    {
+      "video_id": "SENT124_S06_R01_F",
+      "reference": "tôi đã phẫu thuật ruột thừa vào năm ngoái .",
+      "hypothesis": "tôi đã phẫu thuật ruột thừa vào năm ngoái ."
+    },
+    {
+      "video_id": "SENT125_S06_R01_F",
+      "reference": "tôi uống thuốc hàng ngày .",
+      "hypothesis": "tôi uống thuốc hàng ngày ."
+    },
+    {
+      "video_id": "SENT126_S06_R01_F",
+      "reference": "tôi có hút thuốc .",
+      "hypothesis": "tôi có hút thuốc ."
+    },
+    {
+      "video_id": "SENT127_S06_R01_F",
+      "reference": "tôi có uống rượu bia .",
+      "hypothesis": "tôi có uống rượu bia ."
+    },
+    {
+      "video_id": "SENT128_S06_R01_F",
+      "reference": "tôi bị dị ứng thuốc .",
+      "hypothesis": "tôi bị dị ứng thuốc ."
+    },
+    {
+      "video_id": "SENT129_S06_R01_F",
+      "reference": "tôi bị dị ứng với hải sản .",
+      "hypothesis": "tôi bị dị ứng với hải sản ."
+    },
+    {
+      "video_id": "SENT130_S06_R01_F",
+      "reference": "tôi vừa bị té ngã .",
+      "hypothesis": "tôi vừa bị té ngã ."
+    },
+    {
+      "video_id": "SENT131_S06_R01_F",
+      "reference": "vết thương của tôi đang bị sưng .",
+      "hypothesis": "vết thương của tôi đang bị sưng ."
+    },
+    {
+      "video_id": "SENT132_S06_R01_F",
+      "reference": "da tôi bị nổi mẩn .",
+      "hypothesis": "da tôi bị nổi mẩn ."
+    },
+    {
+      "video_id": "SENT133_S06_R01_F",
+      "reference": "gần đây tôi bị nổi mụn nhiều .",
+      "hypothesis": "gần đây tôi bị nổi mụn nhiều ."
+    },
+    {
+      "video_id": "SENT134_S06_R01_F",
+      "reference": "tôi nghĩ tôi bị nấm da .",
+      "hypothesis": "tôi nghĩ tôi bị nấm da ."
+    },
+    {
+      "video_id": "SENT135_S06_R01_F",
+      "reference": "tôi đến khám phụ khoa .",
+      "hypothesis": "tôi đến khám phụ khoa ."
+    },
+    {
+      "video_id": "SENT136_S06_R01_F",
+      "reference": "tôi nghĩ là tôi có thai .",
+      "hypothesis": "tôi nghĩ là tôi có thai ."
+    },
+    {
+      "video_id": "SENT137_S06_R01_F",
+      "reference": "kinh nguyệt của tôi đều .",
+      "hypothesis": "kinh nguyệt của tôi đều ."
+    },
+    {
+      "video_id": "SENT138_S06_R01_F",
+      "reference": "tôi bị đau bụng khi tới kỳ kinh .",
+      "hypothesis": "tôi bị đau bụng khi tới kỳ kinh ."
+    },
+    {
+      "video_id": "SENT139_S06_R01_F",
+      "reference": "tôi đến khám mắt .",
+      "hypothesis": "tôi đến khám mắt ."
+    },
+    {
+      "video_id": "SENT140_S06_R01_F",
+      "reference": "mắt phải của tôi bị mờ .",
+      "hypothesis": "mắt phải của tôi bị mờ ."
+    },
+    {
+      "video_id": "SENT141_S06_R01_F",
+      "reference": "tôi bị cận thị .",
+      "hypothesis": "tôi bị cận thị ."
+    },
+    {
+      "video_id": "SENT142_S06_R01_F",
+      "reference": "tôi có đeo kính .",
+      "hypothesis": "tôi có đeo kính ."
+    },
+    {
+      "video_id": "SENT143_S06_R01_F",
+      "reference": "tôi đến khám tai mũi họng .",
+      "hypothesis": "tôi đến khám tai mũi họng ."
+    },
+    {
+      "video_id": "SENT144_S06_R01_F",
+      "reference": "tôi bị ù tai .",
+      "hypothesis": "tôi bị ù tai ."
+    },
+    {
+      "video_id": "SENT145_S06_R01_F",
+      "reference": "tôi bị viêm xoang .",
+      "hypothesis": "tôi bị viêm xoang ."
+    },
+    {
+      "video_id": "SENT146_S06_R01_F",
+      "reference": "tôi đến khám răng .",
+      "hypothesis": "tôi đến khám mắt ."
+    },
+    {
+      "video_id": "SENT147_S06_R01_F",
+      "reference": "tôi bị đau răng .",
+      "hypothesis": "mắt tôi mờ lắm ."
+    },
+    {
+      "video_id": "SENT148_S06_R01_F",
+      "reference": "tôi bị sâu răng .",
+      "hypothesis": "tôi bị sâu răng ."
+    },
+    {
+      "video_id": "SENT149_S06_R01_F",
+      "reference": "tôi bị chảy máu chân răng .",
+      "hypothesis": "tôi bị chảy máu chân răng ."
+    },
+    {
+      "video_id": "SENT150_S06_R01_F",
+      "reference": "tôi muốn lấy cao răng .",
+      "hypothesis": "tôi là nam ."
+    },
+    {
+      "video_id": "SENT206_S06_R01_F",
+      "reference": "tôi chưa có con .",
+      "hypothesis": "tôi chưa có con ."
+    },
+    {
+      "video_id": "SENT245_S06_R01_F",
+      "reference": "tôi cần xét nghiệm chức năng thận .",
+      "hypothesis": "tôi cần xét nghiệm chức năng thận ."
+    },
+    {
+      "video_id": "SENT275_S06_R01_F",
+      "reference": "tôi lấy thuốc theo bảo hiểm .",
+      "hypothesis": "tôi lấy thuốc theo bảo hiểm ."
+    },
+    {
+      "video_id": "SENT158_S06_R01_F",
+      "reference": "nó đau lan ra cả sau lưng .",
+      "hypothesis": "nó đau lan ra cả sau lưng ."
+    },
+    {
+      "video_id": "SENT188_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi có đau thường xuyên không hả ?",
+      "hypothesis": "bác sĩ hỏi tôi có đau thường xuyên không hả ?"
+    },
+    {
+      "video_id": "SENT198_S06_R01_F",
+      "reference": "tôi bị phỏng nước sôi .",
+      "hypothesis": "tôi bị phỏng nước sôi ."
+    },
+    {
+      "video_id": "SENT214_S06_R01_F",
+      "reference": "tôi che mắt trái lại phải không ?",
+      "hypothesis": "tôi bị chóng mặt ."
+    },
+    {
+      "video_id": "SENT238_S06_R01_F",
+      "reference": "bác sĩ chỉ định tôi chụp x-quang phổi .",
+      "hypothesis": "bác sĩ chỉ định tôi chụp x-quang phổi ."
+    },
+    {
+      "video_id": "SENT241_S06_R01_F",
+      "reference": "tôi đo điện tim xong rồi .",
+      "hypothesis": "tôi có được bảo hiểm y tế ."
+    },
+    {
+      "video_id": "SENT273_S06_R01_F",
+      "reference": "đây là đơn thuốc của tôi .",
+      "hypothesis": "đây là đơn thuốc của tôi ."
+    },
+    {
+      "video_id": "SENT215_S06_R01_F",
+      "reference": "tôi đọc số gì đây ạ ?",
+      "hypothesis": "tôi đọc số gì đây ạ ?"
+    },
+    {
+      "video_id": "SENT230_S06_R01_F",
+      "reference": "tôi muốn trám cái răng này .",
+      "hypothesis": "tôi muốn trám cái răng này ."
+    },
+    {
+      "video_id": "SENT244_S06_R01_F",
+      "reference": "tôi cần xét nghiệm chức năng gan .",
+      "hypothesis": "tôi cần xét nghiệm chức năng gan ."
+    },
+    {
+      "video_id": "SENT201_S06_R01_F",
+      "reference": "bác sĩ hỏi kinh nguyệt của tôi có đều không hả ?",
+      "hypothesis": "bác sĩ hỏi kinh nguyệt của tôi có đều không hả ?"
+    },
+    {
+      "video_id": "SENT293_S06_R01_F",
+      "reference": "tôi có cần nghỉ ngơi nhiều không ?",
+      "hypothesis": "tôi có cần nghỉ ngơi nhiều không ?"
+    },
+    {
+      "video_id": "SENT212_S06_R01_F",
+      "reference": "chữ nhỏ quá , tôi không thấy .",
+      "hypothesis": "chữ nhỏ quá , tôi không thấy ."
+    },
+    {
+      "video_id": "SENT162_S06_R01_F",
+      "reference": "cứ ăn xong là tôi bị đau .",
+      "hypothesis": "cứ ăn xong là tôi bị đau ."
+    },
+    {
+      "video_id": "SENT219_S06_R01_F",
+      "reference": "tai trái tôi nghe không rõ .",
+      "hypothesis": "tai trái tôi nghe không rõ ."
+    },
+    {
+      "video_id": "SENT166_S06_R01_F",
+      "reference": "tôi có bị dị ứng thuốc không ?",
+      "hypothesis": "tôi có bị dị ứng thuốc không ?"
+    },
+    {
+      "video_id": "SENT208_S06_R01_F",
+      "reference": "tôi bị ra khí hư bất thường .",
+      "hypothesis": "tôi bị ra khí hư bất thường ."
+    },
+    {
+      "video_id": "SENT248_S06_R01_F",
+      "reference": "tôi đã uống nhiều nước rồi .",
+      "hypothesis": "tôi đã uống nhiều nước rồi ."
+    },
+    {
+      "video_id": "SENT205_S06_R01_F",
+      "reference": "tôi có hai con rồi .",
+      "hypothesis": "tôi có hai con rồi ."
+    },
+    {
+      "video_id": "SENT265_S06_R01_F",
+      "reference": "tôi phải chờ kết quả trong bao lâu ?",
+      "hypothesis": "tôi phải chờ kết quả trong bao lâu ?"
+    },
+    {
+      "video_id": "SENT209_S06_R01_F",
+      "reference": "mắt tôi mờ lắm .",
+      "hypothesis": "mắt tôi mờ lắm ."
+    },
+    {
+      "video_id": "SENT235_S06_R01_F",
+      "reference": "tôi có làm xét nghiệm huyết học .",
+      "hypothesis": "tôi có làm xét nghiệm huyết học ."
+    },
+    {
+      "video_id": "SENT236_S06_R01_F",
+      "reference": "tôi có làm xét nghiệm sinh hóa .",
+      "hypothesis": "tôi có làm xét nghiệm sinh hóa ."
+    },
+    {
+      "video_id": "SENT179_S06_R01_F",
+      "reference": "tôi vén áo lên phải không ?",
+      "hypothesis": "tôi vén áo lên phải không ?"
+    },
+    {
+      "video_id": "SENT186_S06_R01_F",
+      "reference": "liệu tôi có bị trầm cảm không ?",
+      "hypothesis": "liệu tôi có bị trầm cảm không ?"
+    },
+    {
+      "video_id": "SENT217_S06_R01_F",
+      "reference": "tôi bỏ kính ra phải không ?",
+      "hypothesis": "tôi bỏ kính ra phải không ?"
+    },
+    {
+      "video_id": "SENT233_S06_R01_F",
+      "reference": "tôi cần đi xét nghiệm máu .",
+      "hypothesis": "tôi cần đi xét nghiệm máu ."
+    },
+    {
+      "video_id": "SENT266_S06_R01_F",
+      "reference": "tôi lấy kết quả ở đâu ạ ?",
+      "hypothesis": "tôi lấy kết quả ở đâu ạ ?"
+    },
+    {
+      "video_id": "SENT161_S06_R01_F",
+      "reference": "tôi mới bị đau từ hôm qua .",
+      "hypothesis": "tôi mới bị đau từ hôm qua ."
+    },
+    {
+      "video_id": "SENT170_S06_R01_F",
+      "reference": "tôi bị ho khan .",
+      "hypothesis": "tôi bị ho khan ."
+    },
+    {
+      "video_id": "SENT183_S06_R01_F",
+      "reference": "tôi dạo này hay quên .",
+      "hypothesis": "tôi dạo này hay quên ."
+    },
+    {
+      "video_id": "SENT270_S06_R01_F",
+      "reference": "sáng nay tôi chưa ăn gì .",
+      "hypothesis": "sáng nay tôi chưa ăn gì ."
+    },
+    {
+      "video_id": "SENT226_S06_R01_F",
+      "reference": "răng của tôi bị sâu nặng lắm .",
+      "hypothesis": "răng của tôi bị sâu nặng lắm ."
+    },
+    {
+      "video_id": "SENT271_S06_R01_F",
+      "reference": "vâng , tôi hiểu rồi .",
+      "hypothesis": "vâng , tôi hiểu rồi ."
+    },
+    {
+      "video_id": "SENT285_S06_R01_F",
+      "reference": "tôi uống thuốc này sau khi ăn phải không ?",
+      "hypothesis": "tôi uống thuốc này sau khi ăn phải không ?"
+    },
+    {
+      "video_id": "SENT157_S06_R01_F",
+      "reference": "nó đau quặn thắt .",
+      "hypothesis": "nó đau quặn thắt ."
+    },
+    {
+      "video_id": "SENT211_S06_R01_F",
+      "reference": "tôi đọc hàng này phải không ?",
+      "hypothesis": "tôi uống thuốc này trước khi ăn phải không ?"
+    },
+    {
+      "video_id": "SENT269_S06_R01_F",
+      "reference": "bây giờ tôi quay lại phòng bác sĩ phải không ?",
+      "hypothesis": "bây giờ tôi quay lại phòng bác sĩ phải không ?"
+    },
+    {
+      "video_id": "SENT272_S06_R01_F",
+      "reference": "tôi cảm ơn bác sĩ .",
+      "hypothesis": "tôi cảm ơn bác sĩ ."
+    },
+    {
+      "video_id": "SENT283_S06_R01_F",
+      "reference": "thuốc này tôi uống mấy lần một ngày ?",
+      "hypothesis": "thuốc này tôi uống mấy lần một ngày ?"
+    },
+    {
+      "video_id": "SENT156_S06_R01_F",
+      "reference": "nó đau nhói lên .",
+      "hypothesis": "nó đau nhói lên ."
+    },
+    {
+      "video_id": "SENT297_S06_R01_F",
+      "reference": "tôi nên tập thể dục môn gì ?",
+      "hypothesis": "tôi nên tập thể dục môn gì ?"
+    },
+    {
+      "video_id": "SENT172_S06_R01_F",
+      "reference": "tôi thấy khó thở lắm .",
+      "hypothesis": "tôi thấy khó thở lắm ."
+    },
+    {
+      "video_id": "SENT191_S06_R01_F",
+      "reference": "vết thương của tôi có sâu không ?",
+      "hypothesis": "vết thương của tôi có sâu không ?"
+    },
+    {
+      "video_id": "SENT254_S06_R01_F",
+      "reference": "như vậy có sao không ạ ?",
+      "hypothesis": "như vậy có sao không ạ ?"
+    },
+    {
+      "video_id": "SENT221_S06_R01_F",
+      "reference": "tôi bị ù tai lắm .",
+      "hypothesis": "tôi bị ù tai lắm ."
+    },
+    {
+      "video_id": "SENT234_S06_R01_F",
+      "reference": "tôi cần đi xét nghiệm nước tiểu .",
+      "hypothesis": "tôi cần đi xét nghiệm nước tiểu ."
+    },
+    {
+      "video_id": "SENT250_S06_R01_F",
+      "reference": "tôi sẽ nộp kết quả này cho bác sĩ .",
+      "hypothesis": "tôi sẽ nộp kết quả này cho bác sĩ ."
+    },
+    {
+      "video_id": "SENT243_S06_R01_F",
+      "reference": "tôi cần đi đo loãng xương .",
+      "hypothesis": "tôi cần đi đo loãng xương ."
+    },
+    {
+      "video_id": "SENT291_S06_R01_F",
+      "reference": "bác sĩ giải thích lại cho tôi được không ?",
+      "hypothesis": "bác sĩ giải thích lại cho tôi được không ?"
+    },
+    {
+      "video_id": "SENT175_S06_R01_F",
+      "reference": "bác sĩ hỏi gia đình tôi có ai bị bệnh này không hả ?",
+      "hypothesis": "bác sĩ hỏi gia đình tôi có ai bị bệnh này không hả ?"
+    },
+    {
+      "video_id": "SENT160_S06_R01_F",
+      "reference": "tôi đau ba ngày rồi .",
+      "hypothesis": "tôi đau ba ngày rồi ."
+    },
+    {
+      "video_id": "SENT296_S06_R01_F",
+      "reference": "tôi chỉ cần thay đổi lối sống thôi đúng không ?",
+      "hypothesis": "tôi chỉ cần thay đổi lối sống thôi đúng không ?"
+    },
+    {
+      "video_id": "SENT193_S06_R01_F",
+      "reference": "da tôi bị ngứa lắm .",
+      "hypothesis": "da tôi bị ngứa lắm ."
+    },
+    {
+      "video_id": "SENT224_S06_R01_F",
+      "reference": "tôi có bị viêm amidan không ?",
+      "hypothesis": "tôi có bị dị ứng thuốc không ?"
+    },
+    {
+      "video_id": "SENT295_S06_R01_F",
+      "reference": "vậy là tôi không cần uống thuốc phải không ?",
+      "hypothesis": "vậy là tôi không cần uống thuốc phải không ?"
+    },
+    {
+      "video_id": "SENT163_S06_R01_F",
+      "reference": "tôi không ngủ được .",
+      "hypothesis": "tôi không ngủ được ."
+    },
+    {
+      "video_id": "SENT169_S06_R01_F",
+      "reference": "tôi bị nghẹt mũi .",
+      "hypothesis": "tôi bị nghẹt mũi ."
+    },
+    {
+      "video_id": "SENT178_S06_R01_F",
+      "reference": "tôi có cần nằm xuống không ?",
+      "hypothesis": "tôi có cần nằm xuống không ?"
+    },
+    {
+      "video_id": "SENT242_S06_R01_F",
+      "reference": "tôi cần đi nội soi dạ dày .",
+      "hypothesis": "tôi cần đi nội soi dạ dày ."
+    },
+    {
+      "video_id": "SENT279_S06_R01_F",
+      "reference": "tôi cần xin giấy nghỉ ốm .",
+      "hypothesis": "tôi cần xin giấy nghỉ ốm ."
+    },
+    {
+      "video_id": "SENT300_S06_R01_F",
+      "reference": "bệnh này không đáng lo phải không bác sĩ ?",
+      "hypothesis": "bệnh này không đáng lo phải không bác sĩ ?"
+    },
+    {
+      "video_id": "SENT184_S06_R01_F",
+      "reference": "tôi hay cảm thấy lo lắng .",
+      "hypothesis": "tôi hay cảm thấy lo lắng ."
+    },
+    {
+      "video_id": "SENT278_S06_R01_F",
+      "reference": "tôi có lịch tái khám .",
+      "hypothesis": "tôi có lịch tái khám ."
+    },
+    {
+      "video_id": "SENT281_S06_R01_F",
+      "reference": "vậy cuối cùng là tôi bị bệnh gì ?",
+      "hypothesis": "vậy cuối cùng là tôi bị bệnh gì ?"
+    },
+    {
+      "video_id": "SENT154_S06_R01_F",
+      "reference": "chỉ đau hơi hơi thôi .",
+      "hypothesis": "kinh nguyệt của tôi đều ."
+    },
+    {
+      "video_id": "SENT192_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi bị ngã khi nào hả ?",
+      "hypothesis": "bác sĩ hỏi tôi bị ngã khi nào hả ?"
+    },
+    {
+      "video_id": "SENT207_S06_R01_F",
+      "reference": "tôi có cần khám thêm gì không ?",
+      "hypothesis": "tôi có cần khám thêm gì không ?"
+    },
+    {
+      "video_id": "SENT228_S06_R01_F",
+      "reference": "tôi không muốn nhổ răng .",
+      "hypothesis": "tôi không muốn nhổ răng ."
+    },
+    {
+      "video_id": "SENT282_S06_R01_F",
+      "reference": "bệnh của tôi có nghiêm trọng không ?",
+      "hypothesis": "bệnh của tôi có nghiêm trọng không ?"
+    },
+    {
+      "video_id": "SENT159_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi đau khi nào hả ?",
+      "hypothesis": "bác sĩ hỏi tôi đau khi nào hả ?"
+    },
+    {
+      "video_id": "SENT190_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi có bị tiểu buốt không hả ?",
+      "hypothesis": "bác sĩ hỏi kinh nguyệt của tôi có đều không hả ?"
+    },
+    {
+      "video_id": "SENT196_S06_R01_F",
+      "reference": "tôi chưa bôi thuốc gì cả .",
+      "hypothesis": "tôi chưa bôi thuốc gì cả ."
+    },
+    {
+      "video_id": "SENT180_S06_R01_F",
+      "reference": "bác sĩ ấn vào xem tôi có đau không .",
+      "hypothesis": "bác sĩ ấn vào xem tôi có đau không ."
+    },
+    {
+      "video_id": "SENT202_S06_R01_F",
+      "reference": "kinh nguyệt của tôi không đều .",
+      "hypothesis": "kinh nguyệt của tôi không đều ."
+    },
+    {
+      "video_id": "SENT288_S06_R01_F",
+      "reference": "tôi có cần phải ăn kiêng gì không ?",
+      "hypothesis": "tôi có cần phải ăn kiêng gì không ?"
+    },
+    {
+      "video_id": "SENT151_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi đau ở đâu hả ?",
+      "hypothesis": "bác sĩ hỏi tôi đau ở đâu hả ?"
+    },
+    {
+      "video_id": "SENT155_S06_R01_F",
+      "reference": "nó đau âm ỉ .",
+      "hypothesis": "nó đau âm ỉ ."
+    },
+    {
+      "video_id": "SENT185_S06_R01_F",
+      "reference": "tôi hay cảm thấy buồn .",
+      "hypothesis": "tôi hay cảm thấy buồn ."
+    },
+    {
+      "video_id": "SENT249_S06_R01_F",
+      "reference": "y tá đã lấy máu ở tay trái của tôi .",
+      "hypothesis": "y tá đã lấy máu ở tay trái của tôi ."
+    },
+    {
+      "video_id": "SENT258_S06_R01_F",
+      "reference": "tôi có cần lấy mẫu nước tiểu không ?",
+      "hypothesis": "tôi có cần lấy mẫu nước tiểu không ?"
+    },
+    {
+      "video_id": "SENT164_S06_R01_F",
+      "reference": "tôi không muốn ăn .",
+      "hypothesis": "tôi uống thuốc hàng ngày ."
+    },
+    {
+      "video_id": "SENT189_S06_R01_F",
+      "reference": "chỉ thỉnh thoảng mới đau thôi .",
+      "hypothesis": "chỉ thỉnh thoảng mới đau thôi ."
+    },
+    {
+      "video_id": "SENT199_S06_R01_F",
+      "reference": "có phải tôi mang thai không ?",
+      "hypothesis": "tôi trả bằng thẻ được không ?"
+    },
+    {
+      "video_id": "SENT255_S06_R01_F",
+      "reference": "lấy máu có đau không ?",
+      "hypothesis": "lấy máu có đau không ?"
+    },
+    {
+      "video_id": "SENT259_S06_R01_F",
+      "reference": "tôi lấy mẫu nước tiểu ở đâu ?",
+      "hypothesis": "tôi lấy mẫu nước tiểu ở đâu ?"
+    },
+    {
+      "video_id": "SENT152_S06_R01_F",
+      "reference": "tôi đau ở ngay đây .",
+      "hypothesis": "tôi đau ở ngay đây ."
+    },
+    {
+      "video_id": "SENT181_S06_R01_F",
+      "reference": "ấn vào đây tôi đau lắm !",
+      "hypothesis": "ấn vào đây tôi đau lắm !"
+    },
+    {
+      "video_id": "SENT200_S06_R01_F",
+      "reference": "tôi không mang thai .",
+      "hypothesis": "tôi không mang thai ."
+    },
+    {
+      "video_id": "SENT237_S06_R01_F",
+      "reference": "tôi chụp x-quang xong rồi .",
+      "hypothesis": "tôi chụp x-quang xong rồi ."
+    },
+    {
+      "video_id": "SENT268_S06_R01_F",
+      "reference": "tôi làm xong hết các xét nghiệm rồi .",
+      "hypothesis": "tôi làm xong hết các xét nghiệm rồi ."
+    },
+    {
+      "video_id": "SENT294_S06_R01_F",
+      "reference": "bệnh này có lây không bác sĩ ?",
+      "hypothesis": "bệnh này có lây không bác sĩ ?"
+    },
+    {
+      "video_id": "SENT165_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi đang uống thuốc gì hả ?",
+      "hypothesis": "bác sĩ hỏi tôi đang uống thuốc gì hả ?"
+    },
+    {
+      "video_id": "SENT195_S06_R01_F",
+      "reference": "tôi gãi suốt .",
+      "hypothesis": "tôi gãi suốt ."
+    },
+    {
+      "video_id": "SENT220_S06_R01_F",
+      "reference": "tai phải của tôi bình thường .",
+      "hypothesis": "tai phải của tôi bình thường ."
+    },
+    {
+      "video_id": "SENT252_S06_R01_F",
+      "reference": "tôi có cần nhịn ăn để xét nghiệm không ?",
+      "hypothesis": "tôi có cần nhịn ăn để xét nghiệm không ?"
+    },
+    {
+      "video_id": "SENT253_S06_R01_F",
+      "reference": "sáng nay tôi lỡ ăn sáng mất rồi .",
+      "hypothesis": "sáng nay tôi lỡ ăn sáng mất rồi ."
+    },
+    {
+      "video_id": "SENT286_S06_R01_F",
+      "reference": "thuốc này có tác dụng phụ gì không ?",
+      "hypothesis": "thuốc này có tác dụng phụ gì không ?"
+    },
+    {
+      "video_id": "SENT177_S06_R01_F",
+      "reference": "tôi uống thuốc rồi mà không đỡ .",
+      "hypothesis": "tôi uống thuốc rồi mà không đỡ ."
+    },
+    {
+      "video_id": "SENT231_S06_R01_F",
+      "reference": "tôi lấy máu xong rồi .",
+      "hypothesis": "tôi lấy máu xong rồi ."
+    },
+    {
+      "video_id": "SENT222_S06_R01_F",
+      "reference": "tôi há miệng ra phải không ?",
+      "hypothesis": "tôi há miệng ra phải không ?"
+    },
+    {
+      "video_id": "SENT264_S06_R01_F",
+      "reference": "tôi có cần uống nhiều nước trước khi siêu âm không ?",
+      "hypothesis": "tôi có cần uống nhiều nước trước khi siêu âm không ?"
+    },
+    {
+      "video_id": "SENT289_S06_R01_F",
+      "reference": "tôi có cần phẫu thuật không ?",
+      "hypothesis": "tôi có cần phẫu thuật không ?"
+    },
+    {
+      "video_id": "SENT167_S06_R01_F",
+      "reference": "tôi không bị dị ứng .",
+      "hypothesis": "tôi không bị dị ứng ."
+    },
+    {
+      "video_id": "SENT299_S06_R01_F",
+      "reference": "tôi có được uống cà phê không ?",
+      "hypothesis": "tôi có được uống cà phê không ?"
+    },
+    {
+      "video_id": "SENT194_S06_R01_F",
+      "reference": "tôi có bị nổi mề đay không ?",
+      "hypothesis": "tôi có bị nổi mề đay không ?"
+    },
+    {
+      "video_id": "SENT204_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi có con chưa hả ?",
+      "hypothesis": "bác sĩ hỏi tôi có con chưa hả ?"
+    },
+    {
+      "video_id": "SENT247_S06_R01_F",
+      "reference": "tôi đã nhịn ăn từ tối hôm qua .",
+      "hypothesis": "tôi đã nhịn ăn từ tối hôm qua ."
+    },
+    {
+      "video_id": "SENT203_S06_R01_F",
+      "reference": "tôi mãn kinh rồi .",
+      "hypothesis": "tôi mãn kinh rồi ."
+    },
+    {
+      "video_id": "SENT210_S06_R01_F",
+      "reference": "tôi nhìn không rõ .",
+      "hypothesis": "tôi nhìn không rõ ."
+    },
+    {
+      "video_id": "SENT232_S06_R01_F",
+      "reference": "tôi lấy nước tiểu xong rồi .",
+      "hypothesis": "tôi lấy nước tiểu xong rồi ."
+    },
+    {
+      "video_id": "SENT171_S06_R01_F",
+      "reference": "tôi ho có đờm .",
+      "hypothesis": "tôi ho có đờm ."
+    },
+    {
+      "video_id": "SENT261_S06_R01_F",
+      "reference": "khi chụp x-quang tôi có cần cởi áo không ?",
+      "hypothesis": "khi chụp x-quang tôi có cần cởi áo không ?"
+    },
+    {
+      "video_id": "SENT173_S06_R01_F",
+      "reference": "tôi không hút thuốc lá .",
+      "hypothesis": "tôi không hút thuốc lá ."
+    },
+    {
+      "video_id": "SENT187_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi bị đau bao lâu rồi hả ?",
+      "hypothesis": "bác sĩ hỏi tôi bị đau bao lâu rồi hả ?"
+    },
+    {
+      "video_id": "SENT262_S06_R01_F",
+      "reference": "bác sĩ hỏi tôi có đeo đồ kim loại không hả ?",
+      "hypothesis": "bác sĩ hỏi tôi có đeo đồ kim loại không hả ?"
+    },
+    {
+      "video_id": "SENT280_S06_R01_F",
+      "reference": "tôi chào bác sĩ .",
+      "hypothesis": "tôi chào bác sĩ ."
+    },
+    {
+      "video_id": "SENT153_S06_R01_F",
+      "reference": "tôi đau lắm !",
+      "hypothesis": "tôi đã uống nhiều nước rồi ."
+    },
+    {
+      "video_id": "SENT216_S06_R01_F",
+      "reference": "tôi đeo kính vào nhé ?",
+      "hypothesis": "tôi đeo kính vào nhé ?"
+    },
+    {
+      "video_id": "SENT239_S06_R01_F",
+      "reference": "tôi được chỉ định siêu âm bụng .",
+      "hypothesis": "tôi được chỉ định siêu âm bụng ."
+    },
+    {
+      "video_id": "SENT246_S06_R01_F",
+      "reference": "tôi muốn làm xét nghiệm tổng quát .",
+      "hypothesis": "tôi muốn làm xét nghiệm tổng quát ."
+    },
+    {
+      "video_id": "SENT176_S06_R01_F",
+      "reference": "gia đình tôi không ai bị bệnh này .",
+      "hypothesis": "gia đình tôi không ai bị bệnh này ."
+    },
+    {
+      "video_id": "SENT223_S06_R01_F",
+      "reference": "họng của tôi đau .",
+      "hypothesis": "tôi bị đau răng ."
+    },
+    {
+      "video_id": "SENT225_S06_R01_F",
+      "reference": "khám răng có đau không ạ ?",
+      "hypothesis": "khám răng có đau không ạ ?"
+    },
+    {
+      "video_id": "SENT263_S06_R01_F",
+      "reference": "tôi không đeo gì bằng kim loại cả .",
+      "hypothesis": "tôi không đeo gì bằng kim loại cả ."
+    },
+    {
+      "video_id": "SENT267_S06_R01_F",
+      "reference": "hôm nay có kết quả ngay không ?",
+      "hypothesis": "hôm nay có kết quả ngay không ?"
+    },
+    {
+      "video_id": "SENT174_S06_R01_F",
+      "reference": "tôi uống ít rượu bia .",
+      "hypothesis": "tôi có uống rượu bia ."
+    },
+    {
+      "video_id": "SENT240_S06_R01_F",
+      "reference": "tôi được chỉ định siêu âm tim .",
+      "hypothesis": "tôi được chỉ định siêu âm tim ."
+    },
+    {
+      "video_id": "SENT284_S06_R01_F",
+      "reference": "tôi uống thuốc này trước khi ăn phải không ?",
+      "hypothesis": "tôi uống thuốc này trước khi ăn phải không ?"
+    },
+    {
+      "video_id": "SENT290_S06_R01_F",
+      "reference": "tôi xem kết quả mà không hiểu gì .",
+      "hypothesis": "tôi xem kết quả mà không hiểu gì ."
+    },
+    {
+      "video_id": "SENT213_S06_R01_F",
+      "reference": "tôi không thấy gì cả .",
+      "hypothesis": "tôi không thấy gì cả ."
+    },
+    {
+      "video_id": "SENT298_S06_R01_F",
+      "reference": "tôi không được ăn mặn phải không ?",
+      "hypothesis": "tôi không được ăn mặn phải không ?"
+    },
+    {
+      "video_id": "SENT229_S06_R01_F",
+      "reference": "răng tôi bị ê buốt .",
+      "hypothesis": "kinh nguyệt của tôi đều ."
+    },
+    {
+      "video_id": "SENT292_S06_R01_F",
+      "reference": "tôi phải uống thuốc này trong bao lâu ?",
+      "hypothesis": "tôi phải uống thuốc này trong bao lâu ?"
+    },
+    {
+      "video_id": "SENT182_S06_R01_F",
+      "reference": "ấn chỗ khác thì không đau .",
+      "hypothesis": "ấn chỗ khác thì không đau ."
+    },
+    {
+      "video_id": "SENT287_S06_R01_F",
+      "reference": "khi nào tôi cần tái khám ?",
+      "hypothesis": "khi nào tôi cần tái khám ?"
+    },
+    {
+      "video_id": "SENT218_S06_R01_F",
+      "reference": "tôi có bị đau mắt đỏ không ?",
+      "hypothesis": "tôi có bị đau mắt đỏ không ?"
+    },
+    {
+      "video_id": "SENT256_S06_R01_F",
+      "reference": "tôi sợ lấy máu lắm .",
+      "hypothesis": "tôi sợ lấy máu lắm ."
+    },
+    {
+      "video_id": "SENT168_S06_R01_F",
+      "reference": "tôi bị sổ mũi .",
+      "hypothesis": "tôi bị nghẹt mũi ."
+    },
+    {
+      "video_id": "SENT260_S06_R01_F",
+      "reference": "tôi cần lấy bao nhiêu nước tiểu ?",
+      "hypothesis": "tôi cần lấy bao nhiêu nước tiểu ?"
+    },
+    {
+      "video_id": "SENT257_S06_R01_F",
+      "reference": "tôi sẽ được lấy máu ở tay nào ?",
+      "hypothesis": "tôi sẽ được lấy máu ở tay nào ?"
+    },
+    {
+      "video_id": "SENT251_S06_R01_F",
+      "reference": "tôi đi đến phòng xét nghiệm ở đâu ạ ?",
+      "hypothesis": "tôi đi đến phòng xét nghiệm ở đâu ạ ?"
+    },
+    {
+      "video_id": "SENT276_S06_R01_F",
+      "reference": "tôi cần đóng thêm tiền .",
+      "hypothesis": "tôi cần đóng thêm tiền ."
+    },
+    {
+      "video_id": "SENT274_S06_R01_F",
+      "reference": "tôi sẽ đi mua thuốc .",
+      "hypothesis": "tôi sẽ đi mua thuốc ."
+    },
+    {
+      "video_id": "SENT227_S06_R01_F",
+      "reference": "tôi có cần nhổ cái răng này không ?",
+      "hypothesis": "tôi có cần nhổ cái răng này không ?"
+    },
+    {
+      "video_id": "SENT197_S06_R01_F",
+      "reference": "tôi có cần cởi áo ra không ?",
+      "hypothesis": "tôi có cần cởi áo ra không ?"
+    },
+    {
+      "video_id": "SENT277_S06_R01_F",
+      "reference": "tôi sẽ tái khám vào kỳ sau .",
+      "hypothesis": "tôi sẽ tái khám vào kỳ sau ."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "dataset_commit": "6c351e63c0b2cf1b5e2e8056bb3bf2d6f31dc90a",
+  "fixed_parameters": {
+    "blank_penalty": 6,
+    "min_frames": 5
+  },
+  "change": "Join same labels across at most 2 blank frames; preserve longer repetitions",
+  "metrics": {
+    "val": {
+      "clips": 299,
+      "reference_glosses": 1187,
+      "old_edits": 152,
+      "new_edits": 150,
+      "old_exact": 209,
+      "new_exact": 209,
+      "old_error_rate": 0.12805391743892164,
+      "new_error_rate": 0.12636899747262004
+    },
+    "test": {
+      "clips": 300,
+      "reference_glosses": 1189,
+      "old_edits": 165,
+      "new_edits": 161,
+      "old_exact": 205,
+      "new_exact": 207,
+      "old_error_rate": 0.13877207737594618,
+      "new_error_rate": 0.13540790580319595
+    }
+  },
+  "limitation": "Public extracted landmarks, not webcam performance"
+}
