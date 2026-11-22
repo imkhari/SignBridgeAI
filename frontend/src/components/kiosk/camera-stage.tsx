@@ -1040,15 +1040,102 @@ export function CameraStage({
         )}
       </div>
 
-      {glossContent}
+      {showCameraControls && (
+        <div className="flex flex-wrap items-center gap-2.5">
+          {!isCameraOn ? (
+            <Button
+              size="lg"
+              variant="default"
+              className="flex-1 font-semibold"
+              disabled={startingCamera || isAnalyzing}
+              onClick={handleToggleCamera}
+            >
+              <Camera />
+              Bật Camera Tập Ký Hiệu
+            </Button>
+          ) : (
+            <>
+              {isRecording ? (
+                <Button
+                  size="lg"
+                  variant="destructive"
+                  className="flex-1 font-semibold animate-pulse shadow-md"
+                  onClick={() => stopRecording()}
+                >
+                  <Square className="size-4 fill-current mr-1.5" />
+                  Dừng &amp; Tạo Câu (00:{String(recordDuration).padStart(2, "0")}s)
+                </Button>
+              ) : (
+                <Button
+                  size="lg"
+                  className="flex-1 font-semibold bg-red-600 hover:bg-red-700 text-white shadow-xs"
+                  disabled={isAnalyzing || captureBlocked}
+                  onClick={() => { if (countdown !== null) setCountdown(null); else setCountdown(3) }}
+                >
+                  <CircleDot className="size-5" />
+                  {countdown !== null ? "Hủy đếm ngược (" + countdown + ")" : activeVideoName ? "Quay lại / Ký câu tiếp — đếm ngược 3 giây" : "Chuẩn bị ghi — đếm ngược 3 giây"}
+                </Button>
+              )}
+
+              <Button
+                size="lg"
+                variant="secondary"
+                disabled={isRecording}
+                onClick={handleToggleCamera}
+              >
+                <CameraOff />
+                Tắt Camera
+              </Button>
+            </>
+          )}
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="video/*"
+            className="hidden"
+            onChange={handleFileChange}
+          />
+          <Button
+            size="lg"
+            variant="outline"
+            loading={isAnalyzing}
+            disabled={isRecording || countdown !== null || captureBlocked}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <Upload />
+            Tải Video MP4
+          </Button>
+
+          {onSimulateUnknownSign && (
+            <Button
+              size="lg"
+              variant="outline"
+              disabled={isRecording}
+              onClick={onSimulateUnknownSign}
+              className="border-warning/60 text-warning-foreground hover:bg-warning/10"
+              title="Giả lập tình huống bệnh nhân ra ký hiệu chưa có trong từ điển AI để kiểm thử 5 phương án Fallback"
+            >
+              <FlaskConical className="size-4" />
+              Test Từ Ngoài Từ Điển (Fallback)
+            </Button>
+          )}
+        </div>
+      )}
+
       {isRecording && <div role="timer" aria-label="Thời gian đang ghi" className="flex items-center justify-between rounded-xl border border-red-300 bg-red-50 p-4 text-red-900 dark:bg-red-950 dark:text-red-100">
         <div><p className="font-semibold">Đang ghi — tự chốt khi chuỗi ổn định</p><p className="text-sm">Ký xong, nghỉ tay khoảng 1,2 giây và giữ tay trong khung. Mất dấu tay sẽ không tự chốt.</p></div>
         <strong className="text-4xl tabular-nums">{recordDuration}s</strong>
       </div>}
-      {isCameraOn && <div className="text-sm text-muted-foreground">
-        <p>Ảnh camera: {cameraResolution || "Đang đọc độ phân giải…"}</p>
-        {handDetailWarning && <p role="status" className="text-warning-foreground">{handDetailWarning}</p>}
-      </div>}
+
+      {glossContent}
+
+      {isCameraOn && (
+        <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted-foreground/70">
+          <p>Ảnh camera: {cameraResolution || "Đang đọc độ phân giải…"}</p>
+          {handDetailWarning && <p role="status" className="text-warning-foreground font-medium">{handDetailWarning}</p>}
+        </div>
+      )}
       {showCameraControls && <>
       <p role="status" className="text-sm font-medium">
         {isAnalyzing ? "Đang phân tích video…"
@@ -1058,91 +1145,21 @@ export function CameraStage({
           : readyForCapture ? "Đang thấy rõ mặt, vai và bàn tay."
           : "Bạn vẫn có thể ghi. Hãy đưa phần thân trên và tay thực hiện ký hiệu vào khung để dễ nhận diện hơn."}
       </p>
-      {cameraError && <p role="alert" className="text-sm text-warning-foreground">{cameraError}</p>}
-      <p className="text-sm text-muted-foreground">
-        Chỉ cần thấy phần thân trên và tay thực hiện ký hiệu. Với câu đau bụng, để vùng bụng trong khung. Bấm ghi, chờ đếm ngược 3 giây rồi ký. Hệ thống tự chốt khi đủ điều kiện và bạn nghỉ tay trong khung; bạn vẫn có thể bấm Dừng &amp; Tạo Câu. Giới hạn mỗi lượt là 15 giây.
-      </p>
+      {cameraError && <p role="alert" className="text-sm font-medium text-warning-foreground">{cameraError}</p>}
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        {!isCameraOn ? (
-          <Button
-            size="lg"
-            variant="default"
-            className="flex-1"
-            disabled={startingCamera || isAnalyzing}
-            onClick={handleToggleCamera}
-          >
-            <Camera />
-            Bật Camera Tập Ký Hiệu
-          </Button>
-        ) : (
-          <>
-            {isRecording ? (
-              <Button
-                size="lg"
-                variant="destructive"
-                className="flex-1 font-semibold animate-pulse"
-                onClick={() => stopRecording()}
-              >
-                <Square className="size-4 fill-current" />
-                Dừng &amp; Tạo Câu (00:{String(recordDuration).padStart(2, "0")}s)
-              </Button>
-            ) : (
-              <Button
-                size="lg"
-                className="flex-1 font-semibold bg-red-600 hover:bg-red-700 text-white"
-                disabled={isAnalyzing || captureBlocked}
-                onClick={() => { if (countdown !== null) setCountdown(null); else setCountdown(3) }}
-              >
-                <CircleDot className="size-5" />
-                {countdown !== null ? "Hủy đếm ngược (" + countdown + ")" : activeVideoName ? "Quay lại / Ký câu tiếp — đếm ngược 3 giây" : "Chuẩn bị ghi — đếm ngược 3 giây"}
-              </Button>
-            )}
-
-            <Button
-              size="lg"
-              variant="secondary"
-              disabled={isRecording}
-              onClick={handleToggleCamera}
-            >
-              <CameraOff />
-              Tắt Camera
-            </Button>
-          </>
-        )}
-
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="video/*"
-          className="hidden"
-          onChange={handleFileChange}
-        />
-        <Button
-          size="lg"
-          variant="outline"
-          loading={isAnalyzing}
-          disabled={isRecording || countdown !== null || captureBlocked}
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Upload />
-          Tải Video MP4
-        </Button>
-
-        {onSimulateUnknownSign && (
-          <Button
-            size="lg"
-            variant="outline"
-            disabled={isRecording}
-            onClick={onSimulateUnknownSign}
-            className="border-warning/60 text-warning-foreground hover:bg-warning/10"
-            title="Giả lập tình huống bệnh nhân ra ký hiệu chưa có trong từ điển AI để kiểm thử 5 phương án Fallback"
-          >
-            <FlaskConical className="size-4" />
-            Test Từ Ngoài Từ Điển (Fallback)
-          </Button>
-        )}
-      </div>
+      {isCameraOn && (
+        <div className="flex items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs text-muted-foreground shadow-xs">
+          <span className="text-base shrink-0">💡</span>
+          <div className="flex-1 space-y-0.5">
+            <p className="font-semibold text-foreground text-sm">
+              Tư thế chuẩn: Ngồi hoặc đứng cách camera khoảng <strong>1.5 – 2 mét</strong> để nhìn rõ từ đầu tới thắt lưng.
+            </p>
+            <p>
+              Thực hiện cử chỉ trong <strong>2 – 4 giây</strong>, sau đó bấm <strong>[Dừng &amp; Tạo Câu]</strong> hoặc hệ thống sẽ tự động chốt khi bạn dừng tay.
+            </p>
+          </div>
+        </div>
+      )}
       </>}
     </Card>
   )

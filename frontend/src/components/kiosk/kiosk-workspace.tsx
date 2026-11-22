@@ -52,6 +52,13 @@ export function KioskWorkspace() {
     { id: "SENT102", text: "Tôi bị đau bụng.", guide: "SENT102-tap-cham.mp4" },
     { id: "SENT110", text: "Tôi bị chóng mặt.", guide: "SENT110-tap-cham.mp4" },
     { id: "SENT001", text: "Tôi muốn đăng ký khám sức khỏe.", guide: "SENT001-tap-cham.mp4" },
+    { id: "SENT101", text: "Tôi bị đau đầu." },
+    { id: "SENT105", text: "Tôi bị sốt." },
+    { id: "SENT115", text: "Tôi cảm thấy khó thở." },
+    { id: "SENT148", text: "Tôi bị sâu răng." },
+    { id: "SENT141", text: "Tôi bị cận thị." },
+    { id: "SENT151", text: "Bác sĩ hỏi tôi đau ở đâu hả?" },
+    { id: "SENT222", text: "Tôi há miệng ra phải không?" },
   ]
   const [demoId, setDemoId] = React.useState("SENT102")
   const chosenDemo = demoSentences.find((item) => item.id === demoId)!
@@ -654,11 +661,17 @@ export function KioskWorkspace() {
                     {demoSentences.map((item) => <option key={item.id} value={item.id}>{item.text}</option>)}
                   </select>
                 </label>
-                <details>
-                  <summary className="cursor-pointer text-sm font-medium">Xem hướng dẫn động tác trước khi quay</summary>
-                  <video key={demoId} src={"/demo/" + chosenDemo.guide} controls playsInline preload="none" className="mt-2 w-full rounded-lg" />
-                  <p className="mt-1 text-xs text-muted-foreground">Khung xương mẫu VSL-GH, phát chậm 0,5×. Khi ghi hình, thực hiện câu ở tốc độ tự nhiên.</p>
-                </details>
+                {chosenDemo?.guide ? (
+                  <details>
+                    <summary className="cursor-pointer text-sm font-medium">Xem hướng dẫn động tác trước khi quay</summary>
+                    <video key={demoId} src={"/demo/" + chosenDemo.guide} controls playsInline preload="none" className="mt-2 w-full rounded-lg" />
+                    <p className="mt-1 text-xs text-muted-foreground">Khung xương mẫu VSL-GH, phát chậm 0,5×. Khi ghi hình, thực hiện câu ở tốc độ tự nhiên.</p>
+                  </details>
+                ) : (
+                  <p className="text-xs text-muted-foreground italic">
+                    (Mẹo: Bạn có thể bấm sang tab <strong>Mẫu dữ liệu có sẵn</strong> để xem mô phỏng bộ khung xương 3D và chạy thử suy luận AI trực tiếp từ dataset)
+                  </p>
+                )}
                 {demoMode === "sample" ? (
                   <Button loading={sampleKeypointsMutation.isPending} onClick={() => loadSampleKeypointsAndInfer(demoId, true)}>
                     Chạy model trên mẫu
@@ -697,7 +710,7 @@ export function KioskWorkspace() {
               </Card>
               <CameraStage
                 autoStopRequested={liveGloss.update?.autoStop === true}
-                glossContent={<GlossStrip update={liveGloss.update} glosses={glosses} />}
+                glossContent={<GlossStrip update={liveGloss.update} glosses={glosses} predictedSentence={translation} />}
                 onLiveCancel={liveGloss.clear}
                 onLiveStart={() => { resetPrediction(); liveGloss.start() }}
                 onLiveFrame={liveGloss.append}

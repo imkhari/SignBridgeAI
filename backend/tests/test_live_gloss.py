@@ -75,6 +75,10 @@ class LiveGlossTests(unittest.TestCase):
     def test_unsupported_gloss_order_does_not_generate_a_sentence(self):
         self.assertIsNone(translate_glosses(["TÔI", "BỤNG-ĐAU", "CHỜ", "CHƯA-CÓ"]))
 
+    def test_mixed_symptom_sequence_resolves_dominant_predicate(self):
+        mixed = ["TÔI", "CHÓNG-MẶT", "CHÓNG-MẶT", "CHÓNG-MẶT", "CHÓNG-MẶT", "ĐẦU-ĐAU", "ĐẦU-ĐAU"]
+        self.assertEqual(translate_glosses(mixed), "Tôi bị chóng mặt.")
+
     def test_bad_timestamps_and_coordinates_are_rejected(self):
         for frames, times in [([[0.] * 410] * 10, list(range(10))),
                               ([[0.] * 411] * 10, [1.] * 10),

@@ -879,7 +879,7 @@ export function DialogueSession({
           <div className="space-y-3 rounded-xl border bg-muted/20 p-4">
             <CameraStage
                 autoStopRequested={liveGloss.update?.autoStop === true}
-              glossContent={<GlossStrip update={liveGloss.update} glosses={vslDraft?.gloss_sequence ?? []} />}
+              glossContent={<GlossStrip update={liveGloss.update} glosses={vslDraft?.gloss_sequence ?? []} predictedSentence={vslDraft?.translation} />}
               onLiveStart={() => { setVslDraft(null); liveGloss.start() }}
               onLiveFrame={liveGloss.append}
               onLiveStop={liveGloss.stop}

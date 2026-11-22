@@ -246,8 +246,9 @@ class VSLInferenceEngine:
         rhand = frames_kp[:T, 348:411]
         hand_present = (np.abs(lhand).sum(axis=-1) > 0) | (np.abs(rhand).sum(axis=-1) > 0)
         hand_ratio = float(hand_present.mean())
+        hand_frames = int(hand_present.sum())
 
-        if hand_ratio < 0.5:
+        if hand_ratio < 0.30 and hand_frames < 18:
             return {
                 "is_recognized": False,
                 "recognition_status": "hands_not_detected",
@@ -261,7 +262,7 @@ class VSLInferenceEngine:
         valid_shoulders = (shoulders != 0).any(axis=2).all(axis=1)
         valid_shoulders &= np.linalg.norm(shoulders[:, 0] - shoulders[:, 1], axis=1) > 0.05
         face_present = (frames_kp[:T, 75:285] != 0).any(axis=1)
-        if valid_shoulders.mean() < 0.8 or face_present.mean() < 0.8:
+        if valid_shoulders.mean() < 0.6 or face_present.mean() < 0.6:
             return {
                 "is_recognized": False, "recognition_status": "invalid_video",
                 "fallback_message": "Chưa thấy rõ mặt và hai vai trong phần lớn video. Hãy quay chính diện, đủ sáng và lùi camera.",
@@ -411,7 +412,12 @@ class VSLInferenceEngine:
             }
 
         # Trường hợp B: CTC chỉ thấy 1 động tác đơn lẻ bất kỳ, nhưng Decoder lại tự biên tự diễn câu dài >= 4 từ
-        if len(glosses) == 1 and len(words) >= 4:
+        # Ngoại trừ các từ vị từ triệu chứng y tế hoàn chỉnh trong VSL (BỤNG-ĐAU, ĐẦU-ĐAU, NGỰC-ĐAU, CHÓNG-MẶT...)
+        MEDICAL_PREDICATES = {
+            "BỤNG-ĐAU", "ĐAU-BỤNG", "ĐẦU-ĐAU", "NGỰC-ĐAU", "ĐAU-NGỰC",
+            "CHÓNG-MẶT", "KHÓ-THỞ", "THỞ-KHÓ", "SỐT", "BUỒN-NÔN", "NÔN", "HO"
+        }
+        if len(glosses) == 1 and len(words) >= 4 and glosses[0] not in MEDICAL_PREDICATES:
             single_word = glosses[0]
             return {
                 "decode_info": decode_info,

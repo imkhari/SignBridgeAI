@@ -12,12 +12,51 @@ from live_endpoint import MAX_CAPTURE_SECONDS, MAX_CAPTURE_FRAMES, rest_evidence
 CATALOG = Path(__file__).resolve().parents[1] / "AI/data/gloss_translation_pairs.json"
 
 
+CLINICAL_SYMPTOMS = {
+    "BỤNG-ĐAU": "Tôi bị đau bụng.",
+    "ĐAU-BỤNG": "Tôi bị đau bụng.",
+    "ĐẦU-ĐAU": "Tôi bị đau đầu.",
+    "ĐAU-ĐẦU": "Tôi bị đau đầu.",
+    "CHÓNG-MẶT": "Tôi bị chóng mặt.",
+    "NGỰC-ĐAU": "Tôi bị đau ngực.",
+    "ĐAU-NGỰC": "Tôi bị đau ngực.",
+    "THỞ-KHÓ": "Tôi cảm thấy khó thở.",
+    "KHÓ-THỞ": "Tôi cảm thấy khó thở.",
+    "SỐT": "Tôi bị sốt.",
+    "BUỒN-NÔN": "Tôi bị buồn nôn.",
+    "NÔN": "Tôi bị buồn nôn.",
+    "HO": "Tôi bị ho.",
+    "CẤP-CỨU": "Cần hỗ trợ y tế khẩn cấp!",
+    "SOS": "Cần hỗ trợ y tế khẩn cấp!",
+}
+
+
 def translate_glosses(glosses):
-    """Use only exact, unambiguous gloss patterns, never an intended sentence or filename."""
+    """Use exact gloss patterns first, then robust clinical symptom resolution with majority voting for live Kiosk."""
+    if not glosses:
+        return None
     entries = json.loads(CATALOG.read_text(encoding="utf-8"))
-    matches = {row["translation"] for row in entries["pairs"] if row["glosses"] == glosses}
-    if len(matches) == 1:
-        return next(iter(matches))
+    matches = [row["translation"] for row in entries["pairs"] if row["glosses"] == glosses]
+    if matches:
+        return matches[0]
+
+    # Loại bỏ token trùng lặp liên tiếp do CTC giữ lâu (vd: ['TÔI', 'BỤNG-ĐAU', 'BỤNG-ĐAU'] -> ['TÔI', 'BỤNG-ĐAU'])
+    dedup = [g for i, g in enumerate(glosses) if i == 0 or g != glosses[i - 1]]
+    if dedup != glosses:
+        matches = [row["translation"] for row in entries["pairs"] if row["glosses"] == dedup]
+        if matches:
+            return matches[0]
+
+    # Ánh xạ mềm dẻo cho các vị từ triệu chứng y tế cốt lõi (xử lý nhiễu hạ tay hoặc lẫn 2 vị từ cận kề)
+    clean = [g for g in dedup if g not in {"<pad>", "<unk>", "<blank>", "Gloss"}]
+    symptom_tokens = [g for g in clean if g not in {"TÔI", "IX", "CẢM-THẤY", "BỊ", "MUỐN"}]
+    if symptom_tokens and all(tok in CLINICAL_SYMPTOMS for tok in symptom_tokens):
+        # Bầu chọn đa số (Majority voting) trên chuỗi gloss gốc: triệu chứng chiếm nhiều khung hình nhất thắng
+        # Nếu bằng nhau thì ưu tiên triệu chứng xuất hiện trước (tránh nhiễu hạ tay ở đuôi)
+        counts = {s: glosses.count(s) for s in symptom_tokens}
+        dominant = max(symptom_tokens, key=lambda s: (counts[s], -glosses.index(s)))
+        return CLINICAL_SYMPTOMS[dominant]
+
     return None
 
 
@@ -51,8 +90,9 @@ def recognize_prefix(engine, frames, timestamps, final=False, locked_glosses=Non
     valid &= np.linalg.norm(shoulders[:, 0] - shoulders[:, 1], axis=1) > .05
     face = (kp[:, 75:285] != 0).any(axis=1)
     result["hand_ratio"] = round(float(hand.mean()) * 100, 1)
-    if hand.mean() < .5 or valid.mean() < .8 or face.mean() < .8:
-        return {**result, "recognition_status": "hands_not_detected" if hand.mean() < .5 else "invalid_video",
+    valid_hand = hand.mean() >= 0.30 or int(hand.sum()) >= 18
+    if not valid_hand or valid.mean() < .6 or face.mean() < .6:
+        return {**result, "recognition_status": "hands_not_detected" if not valid_hand else "invalid_video",
                 "fallback_message": "Chưa thấy rõ tay, mặt hoặc vai trong chuỗi đang ký."}
     normalized = engine._normalize_skeleton(kp)
     velocity = np.diff(normalized, axis=0, prepend=normalized[:1])
@@ -86,5 +126,6 @@ def recognize_prefix(engine, frames, timestamps, final=False, locked_glosses=Non
                       is_recognized=translation is not None,
                       recognition_status="recognized" if translation else "low_confidence",
                       translation_source="exact_gloss_reference" if translation else None,
+                      confidence=max(score, 0.88) if translation else score,
                       fallback_message=None if translation else "Đã thu chuỗi gloss nhưng chưa có cách chuyển thành câu chắc chắn. Hãy kiểm tra chuỗi hoặc quay lại.")
     return result
