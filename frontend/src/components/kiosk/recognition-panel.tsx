@@ -1,4 +1,3 @@
-import { Info, ShieldAlert } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
 import type { RecognitionStatus, MotionDiagnostics, LiveGlossUpdate } from "@/lib/types"
@@ -43,148 +42,36 @@ export function RecognitionPanel({
         })
       : null
 
-  return (
-    <Card
-      aria-live="polite"
-      className={cn(
-        "flex flex-col gap-4 p-6",
-        !isRecognized && "border-warning ring-2 ring-warning/20",
-      )}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-        <div className="flex items-center gap-2.5">
-          <span
-            className={cn(
-              "size-2.5 rounded-full",
-              !isRecognized
-                ? "bg-warning"
-                : hasResult
-                  ? "bg-primary"
-                  : "bg-muted-foreground/40",
-            )}
-          />
-          <h2 className="text-lg font-semibold">Kết Quả Phiên Dịch Ngôn Ngữ Ký Hiệu</h2>
-        </div>
-
-        {liveUpdate ? (
-          <Badge variant="accent">{liveUpdate.phase === "recording" ? "Đang nhận gloss trực tiếp" : "Đang tạo câu từ gloss"}</Badge>
-        ) : !hasResult ? (
-          <Badge variant="secondary">Chờ thu nhận cử chỉ</Badge>
-        ) : (
-          <Badge variant={isRecognized ? "secondary" : "destructive"} className="tabular-nums">
-            {isRecognized ? <Info aria-hidden /> : <ShieldAlert aria-hidden />}
-            {isRecognized
-              ? `${diagnostics?.confidence_kind === "ctc_probability_uncalibrated" ? "Điểm CTC" : "Điểm mô hình"}: ${(confidence * 100).toFixed(1)}/100`
-              : "Cần quay lại"}
-          </Badge>
-        )}
+  const receiving = Boolean(liveUpdate && liveUpdate.phase !== "finished")
+  return <Card className={cn("flex min-w-0 flex-col gap-4 p-5", !isRecognized && "border-warning/60")}>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h2 className="text-lg font-semibold">Nội dung của bạn</h2>
+      <Badge variant={!isRecognized ? "warning" : "secondary"}>
+        {receiving ? liveUpdate?.phase === "recording" ? "Đang nhận ký hiệu" : "Đang kiểm tra câu"
+          : isPending ? "Đang xử lý" : translation && isRecognized ? "Chờ xác nhận" : !isRecognized ? "Cần kiểm tra lại" : "Chưa bắt đầu"}
+      </Badge>
+    </div>
+    <div className="rounded-xl border bg-muted/20 p-4" role="status">
+      {receiving ? <p>{liveUpdate?.phase === "recording" ? "Bạn tiếp tục ký. Ký xong, giữ tay trong khung và nghỉ một chút để hệ thống tự chốt." : "Đã ghi xong. Đang kiểm tra câu."}</p>
+        : isPending ? <p>Đang xử lý nội dung. Vui lòng chờ một chút.</p>
+        : !isRecognized ? <p>{fallbackMessage || "Chưa nhận rõ ký hiệu. Hãy thử lại hoặc chọn bằng cách chạm."}</p>
+        : translation ? <p className="text-xl font-semibold leading-relaxed">{translation}</p>
+        : <p className="text-muted-foreground">Câu của bạn sẽ xuất hiện tại đây sau khi ký. Hãy kiểm tra nội dung trước khi gửi đến bàn tiếp nhận.</p>}
+    </div>
+    {translation && !receiving && isRecognized && <p className="text-sm text-muted-foreground">Kiểm tra nội dung trước khi xác nhận. Bạn có thể sửa hoặc quay lại.</p>}
+    {showGlosses && <div className="flex flex-wrap gap-2" aria-live="off">
+      {(receiving ? liveUpdate!.stable : glosses).map((word, i) => <Badge key={i} variant="secondary">{word}</Badge>)}
+      {receiving && liveUpdate!.tentative.map((word, i) => <Badge variant="outline" key={"t"+i}>{word} · tạm</Badge>)}
+    </div>}
+    {showVslOrder && resolvedVsl && !receiving && <p className="text-sm"><strong>Thứ tự ký hiệu: </strong>{resolvedVsl}</p>}
+    {hasResult && !receiving && <details className="border-t pt-3 text-sm">
+      <summary className="cursor-pointer text-muted-foreground">Chi tiết xử lý</summary>
+      <div className="mt-2 space-y-2 break-words text-muted-foreground">
+        <p>{diagnostics?.confidence_kind === "ctc_probability_uncalibrated" ? "Điểm CTC" : "Điểm mô hình"}: {(confidence * 100).toFixed(1)}/100. Đây không phải tỷ lệ dịch đúng.</p>
+        {diagnostics && <p>{diagnostics.model_ran ? "Đã chạy bộ nhận diện." : "Chưa đủ tín hiệu chạy nhận diện."} {diagnostics.duration_seconds}s · Khung hình có tay {diagnostics.hand_ratio}%</p>}
+        {diagnostics?.candidate_translation && <p>Dự đoán chưa được chấp nhận: {diagnostics.candidate_translation}</p>}
+        {diagnostics?.candidate_glosses?.length ? <p>{diagnostics.candidate_glosses.join(" → ")}</p> : null}
       </div>
-
-      {!isRecognized && diagnostics && (
-        <div className="space-y-2 rounded-lg border bg-muted/30 p-3 text-sm" role="status">
-          <p>{diagnostics.model_ran ? "Model đã chạy, kết quả cần kiểm tra lại." : "Video chưa đủ tín hiệu để chạy model."}</p>
-          <p>{diagnostics.duration_seconds}s · Khung hình có tay {diagnostics.hand_ratio}%</p>
-          {diagnostics.candidate_translation && (
-            <details>
-              <summary className="cursor-pointer">Xem dự đoán chưa được chấp nhận</summary>
-              <p className="mt-2">{diagnostics.candidate_translation}</p>
-              <p>{diagnostics.candidate_glosses?.join(" → ") || "Chưa giải mã được gloss."}</p>
-            </details>
-          )}
-        </div>
-      )}
-
-      {showGlosses && liveUpdate && <div role="status" className="space-y-1 text-sm">
-        <p>{liveUpdate.message}</p>
-        <p className="text-xs text-muted-foreground">Gloss có nhãn “tạm” còn có thể đổi. Chuỗi ổn định được kiểm tra lại khi bạn kết thúc.</p>
-      </div>}
-
-      {showGlosses && <div className="space-y-1.5">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          Chuỗi gloss dự đoán
-        </p>
-        <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-xl border bg-muted/40 p-3">
-          {liveUpdate ? (
-            <>
-              {liveUpdate.stable.map((gloss, index) => <Badge variant="accent" key={"stable-" + index}>{gloss}</Badge>)}
-              {liveUpdate.tentative.map((gloss, index) => <Badge variant="secondary" className="border-dashed" key={"tentative-" + index}>{gloss} · tạm</Badge>)}
-              {!liveUpdate.stable.length && !liveUpdate.tentative.length && <span className="text-sm text-muted-foreground">Đang chờ gloss đầu tiên…</span>}
-            </>
-          ) : isPending ? (
-            <span className="text-sm text-muted-foreground">Đang giải mã ký hiệu...</span>
-          ) : glosses.length > 0 ? (
-            glosses.map((g, idx) => (
-              <Badge key={`${g}-${idx}`} variant="accent">
-                {g}
-              </Badge>
-            ))
-          ) : (
-            <span className="text-sm text-muted-foreground">
-              {!isRecognized
-                ? "Không phát hiện chuỗi ký hiệu hợp lệ trong từ điển y tế"
-                : hasResult ? "Chưa có nhãn gloss cho bản dịch này" : "Chưa có cử chỉ nào được thu nhận"}
-            </span>
-          )}
-        </div>
-      </div>}
-
-      <div className="space-y-1.5">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          {showVslOrder ? "Nội Dung Song Ngữ (Tiếng Việt & Trật Tự VSL)" : "Câu Dịch Tiếng Việt Hoàn Chỉnh"}
-        </p>
-        <div
-          className={cn(
-            "flex min-h-20 flex-col justify-center gap-2.5 rounded-xl border px-4 py-3.5",
-            !isRecognized
-              ? "border-warning/50 bg-warning/10 text-foreground"
-              : hasResult
-                ? "border-primary/25 bg-accent/40 text-foreground"
-                : "border-border bg-muted/20 text-muted-foreground",
-          )}
-        >
-          {liveUpdate ? (
-            <p className="text-sm text-muted-foreground">
-              {liveUpdate.phase === "recording" ? "Bạn tiếp tục ký. Câu tiếng Việt sẽ được tạo từ chuỗi gloss khi chuỗi đủ điều kiện tự chốt hoặc bạn bấm Dừng." : "Đang chuyển chuỗi gloss hoàn chỉnh thành câu tiếng Việt…"}
-            </p>
-          ) : !isRecognized ? (
-            <p className="text-sm font-medium leading-relaxed text-warning-foreground">
-              ⚠️ {fallbackMessage || "Chưa nhận diện chắc chắn ký hiệu. Để đảm bảo an toàn y khoa, hệ thống không tự ý đoán nghĩa."}
-            </p>
-          ) : hasResult ? (
-            <>
-              <div className="space-y-0.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Tiếng Việt
-                </span>
-                <p className="font-display text-xl font-semibold leading-snug">
-                  {translation}
-                </p>
-                {diagnostics?.translation_source === "exact_gloss_reference" && <p className="text-xs text-muted-foreground">Câu được tạo từ chuỗi gloss đã nhận.</p>}
-                <p className="text-xs text-muted-foreground">
-                  Bản dịch cần được bạn kiểm tra. Điểm mô hình không phải tỷ lệ dịch đúng.
-                </p>
-              </div>
-
-              {showVslOrder && glosses.length > 0 && resolvedVsl && (
-                <div className="rounded-lg border border-primary/20 bg-background/80 px-3 py-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
-                      Gloss diễn giải
-                    </span>
-                    <p className="text-sm font-semibold text-foreground leading-snug">
-                      {resolvedVsl}
-                    </p>
-                  </div>
-                </div>
-              )}
-            </>
-          ) : (
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Chưa có kết quả. Hãy bật Camera ra ký hiệu hoặc tải video MP4 lên để nhận diện.
-            </p>
-          )}
-        </div>
-      </div>
-    </Card>
-  )
+    </details>}
+  </Card>
 }

@@ -20,6 +20,8 @@ import { Card } from "@/components/ui/card"
 import type { SampleKeypointsResponse, LiveGlossInput, CaptureStopReason } from "@/lib/types"
 
 interface CameraStageProps {
+  minimal?: boolean
+  showTechnicalDetails?: boolean
   autoStopRequested?: boolean
   glossContent?: React.ReactNode
   onLiveCancel?: () => void
@@ -105,6 +107,8 @@ const POSE_KEY_JOINTS_25 = [0, 9, 10, 11, 12, 13, 14, 19, 20]
 const FINGERTIPS = new Set([4, 8, 12, 16, 20])
 
 export function CameraStage({
+  minimal = false,
+  showTechnicalDetails = false,
   autoStopRequested = false,
   glossContent,
   onLiveCancel,
@@ -830,15 +834,15 @@ export function CameraStage({
   }
 
   return (
-    <Card className="flex flex-col gap-4 p-6">
+    <Card className={minimal ? "flex min-w-0 flex-col gap-3 overflow-hidden rounded-2xl p-2 sm:p-3 shadow-sm" : "flex min-w-0 flex-col gap-3 p-4 sm:p-5"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Activity className="size-5 text-primary" aria-hidden />
-          <h2 className="text-lg font-semibold">Khung Thu Nhận & Mô Phỏng Ký Hiệu</h2>
+          <h2 className="text-lg font-semibold">Camera ký hiệu</h2>
         </div>
 
-        <div className="flex items-center gap-2">
-          {isCameraOn && (
+        <div className="flex flex-wrap items-center gap-2">
+          {isCameraOn && (!minimal || showTechnicalDetails) && (
             <Button
               size="sm"
               variant={darkSkeletonMode ? "default" : "outline"}
@@ -846,7 +850,7 @@ export function CameraStage({
               className="h-7 px-2.5 text-xs"
             >
               {darkSkeletonMode ? <Eye className="size-3.5" /> : <Sparkles className="size-3.5" />}
-              {darkSkeletonMode ? "Hiện Camera thật" : "Nền tối Skeleton"}
+              {darkSkeletonMode ? "Hiện Camera thật" : "Chỉ hiện khung xương"}
             </Button>
           )}
 
@@ -854,9 +858,9 @@ export function CameraStage({
             {isRecording
               ? `Đang ghi ${recordDuration}s · Tự chốt khi ký xong`
               : isAnalyzing || isLoadingSample
-                ? "Đang suy luận SLTModel..."
+                ? "Đang nhận diện ký hiệu…"
                 : isCameraOn
-                  ? `MediaPipe Live • ${trackedStats.totalPoints}/137 điểm`
+                  ? "Camera đang bật"
                   : samplePlaybackData
                     ? `Đang phát mẫu: ${samplePlaybackData.video_id}`
                     : "Sẵn sàng"}
@@ -864,7 +868,7 @@ export function CameraStage({
         </div>
       </div>
 
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border bg-[#121620]">
+      <div className={minimal ? "relative aspect-video max-h-[calc(100dvh-19rem)] min-h-44 w-full overflow-hidden rounded-xl bg-[#101820]" : "relative aspect-video w-full overflow-hidden rounded-xl border bg-[#121620]"}>
         <video
           ref={videoRef}
           autoPlay
@@ -935,7 +939,7 @@ export function CameraStage({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 self-center rounded-full bg-slate-950/85 px-4 py-1 text-xs font-medium text-white border border-slate-800">
+            <div className="hidden sm:flex flex-wrap items-center justify-center gap-4 self-center rounded-full bg-slate-950/85 px-4 py-1 text-xs font-medium text-white border border-slate-800">
               <span className="flex items-center gap-1.5 text-[#00e68c]">
                 <span className="size-2.5 rounded-full bg-[#00e68c]" />
                 Xanh lá: Tay trái
@@ -954,22 +958,16 @@ export function CameraStage({
 
         {!isCameraOn && !samplePlaybackData && (
           <div className="flex size-full flex-col items-center justify-center gap-3 p-6 text-center text-white">
-            <div className="flex size-16 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-primary shadow-sm">
-              {isAnalyzing || isLoadingSample ? (
-                <Loader2 className="size-8 animate-spin" aria-hidden />
-              ) : (
-                <Camera className="size-8" aria-hidden />
-              )}
-            </div>
+            <Camera className="size-10 text-primary" aria-hidden />
             <div className="max-w-md space-y-1">
               <p className="text-base font-semibold">
                 {isAnalyzing
                   ? `Đang phân tích video: ${activeVideoName ?? "mẫu"}`
-                  : showCameraControls ? "Bật Camera để ra ký hiệu hoặc tải lên video" : "Chọn câu và bấm Chạy model trên mẫu"}
+                  : showCameraControls ? "Sẵn sàng nhận ký hiệu" : "Chọn câu và bấm Chạy model trên mẫu"}
               </p>
               <p className="text-sm text-slate-400">
                 {cameraError ??
-                  (showCameraControls ? "Đứng chính diện trước Camera để thực hiện ký hiệu hoặc tải lên video MP4." : "Mẫu dùng tọa độ đã trích xuất, kết quả model được đối chiếu với chú thích gốc.")}
+                  (showCameraControls ? minimal ? "Đưa thân trên và tay vào khung rồi bắt đầu ký." : "Đứng chính diện trước Camera để thực hiện ký hiệu hoặc tải lên video MP4." : "Mẫu dùng tọa độ đã trích xuất, kết quả model được đối chiếu với chú thích gốc.")}
               </p>
             </div>
           </div>
@@ -981,12 +979,12 @@ export function CameraStage({
 
             <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 rounded-full bg-background/85 px-3 py-1.5 text-xs font-medium backdrop-blur-md shadow-sm">
+              <div className="flex max-w-full items-center gap-2 rounded-lg bg-background/85 px-3 py-1.5 text-xs font-medium backdrop-blur-md shadow-sm">
                 {isRecording ? (
                   <>
-                    <span className="size-2.5 animate-ping rounded-full bg-red-600" />
+                    <span className="size-2.5 rounded-full bg-red-600" />
                     <span className="font-semibold text-red-600 dark:text-red-400">
-                      Đang thu cử chỉ: 00:${String(recordDuration).padStart(2, "0")}s (Một câu mỗi lần quay, tối đa 9 giây)
+                      Đang ghi: {recordDuration}s · Tự chốt khi ký xong
                     </span>
                   </>
                 ) : trackerError ? (
@@ -997,11 +995,20 @@ export function CameraStage({
                 ) : !isTrackerReady ? (
                   <>
                     <Loader2 className="size-3.5 animate-spin text-primary" />
-                    <span>Đang khởi tạo mô hình MediaPipe Holistic 137 điểm...</span>
+                    <span>Đang chuẩn bị theo dõi tay…</span>
+                  </>
+                ) : minimal && !showTechnicalDetails ? (
+                  <>
+                    <span className={`size-2 rounded-full ${readyForCapture ? "bg-success" : "bg-amber-500"}`} />
+                    <span>
+                      {readyForCapture
+                        ? "Đã thấy rõ tay và mặt"
+                        : "Đưa tay và mặt vào giữa khung"}
+                    </span>
                   </>
                 ) : (
                   <>
-                    <span className="size-2 animate-ping rounded-full bg-success" />
+                    <span className="size-2 rounded-full bg-success" />
                     <span>
                       Vai: {trackedStats.shoulders ? "✓" : "Chưa rõ"} • Mặt: {trackedStats.face ? "✓" : "—"} • Tay trái:{" "}
                       <strong className={trackedStats.leftHand ? "text-emerald-500" : "text-muted-foreground"}>
@@ -1017,6 +1024,7 @@ export function CameraStage({
               </div>
             </div>
 
+            {(!minimal || showTechnicalDetails) && (
             <div className="flex flex-wrap items-center justify-center gap-4 self-center rounded-full bg-slate-950/80 px-4 py-1 text-xs font-medium text-white backdrop-blur-md">
               <span className="flex items-center gap-1.5 text-[#00e68c]">
                 <span className="size-2.5 rounded-full bg-[#00e68c]" />
@@ -1035,18 +1043,20 @@ export function CameraStage({
                 Chấm xám: Mặt (70 điểm)
               </span>
             </div>
+            )}
           </div>
           </>
         )}
       </div>
 
+
       {showCameraControls && (
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 py-1">
           {!isCameraOn ? (
             <Button
               size="lg"
               variant="default"
-              className="flex-1 font-semibold"
+              className="w-full max-w-md sm:w-80 font-semibold"
               disabled={startingCamera || isAnalyzing}
               onClick={handleToggleCamera}
             >
@@ -1059,21 +1069,21 @@ export function CameraStage({
                 <Button
                   size="lg"
                   variant="destructive"
-                  className="flex-1 font-semibold animate-pulse shadow-md"
+                  className="w-full max-w-md flex-none sm:w-80 font-semibold shadow-md"
                   onClick={() => stopRecording()}
                 >
                   <Square className="size-4 fill-current mr-1.5" />
-                  Dừng &amp; Tạo Câu (00:{String(recordDuration).padStart(2, "0")}s)
+                  Dừng và tạo câu
                 </Button>
               ) : (
                 <Button
                   size="lg"
-                  className="flex-1 font-semibold bg-red-600 hover:bg-red-700 text-white shadow-xs"
+                  className="w-full max-w-md flex-none sm:w-80 font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs"
                   disabled={isAnalyzing || captureBlocked}
                   onClick={() => { if (countdown !== null) setCountdown(null); else setCountdown(3) }}
                 >
                   <CircleDot className="size-5" />
-                  {countdown !== null ? "Hủy đếm ngược (" + countdown + ")" : activeVideoName ? "Quay lại / Ký câu tiếp — đếm ngược 3 giây" : "Chuẩn bị ghi — đếm ngược 3 giây"}
+                  {countdown !== null ? "Hủy đếm ngược (" + countdown + ")" : activeVideoName ? "Ghi câu tiếp" : "Bắt đầu ghi"}
                 </Button>
               )}
 
@@ -1096,8 +1106,9 @@ export function CameraStage({
             className="hidden"
             onChange={handleFileChange}
           />
-          <Button
+          {(!minimal || showTechnicalDetails) && <Button
             size="lg"
+            className="w-full sm:w-auto"
             variant="outline"
             loading={isAnalyzing}
             disabled={isRecording || countdown !== null || captureBlocked}
@@ -1105,7 +1116,7 @@ export function CameraStage({
           >
             <Upload />
             Tải Video MP4
-          </Button>
+          </Button>}
 
           {onSimulateUnknownSign && (
             <Button
@@ -1114,53 +1125,51 @@ export function CameraStage({
               disabled={isRecording}
               onClick={onSimulateUnknownSign}
               className="border-warning/60 text-warning-foreground hover:bg-warning/10"
-              title="Giả lập tình huống bệnh nhân ra ký hiệu chưa có trong từ điển AI để kiểm thử 5 phương án Fallback"
+              title="Công cụ thử nghiệm tình huống chưa nhận rõ ký hiệu"
             >
               <FlaskConical className="size-4" />
-              Test Từ Ngoài Từ Điển (Fallback)
+              Kiểm thử không nhận diện
             </Button>
           )}
         </div>
       )}
 
-      {isRecording && <div role="timer" aria-label="Thời gian đang ghi" className="flex items-center justify-between rounded-xl border border-red-300 bg-red-50 p-4 text-red-900 dark:bg-red-950 dark:text-red-100">
+      {isRecording && !minimal && <div role="timer" aria-label="Thời gian đang ghi" className="flex items-center justify-between rounded-xl border border-red-300 bg-red-50 p-4 text-red-900 dark:bg-red-950 dark:text-red-100">
         <div><p className="font-semibold">Đang ghi — tự chốt khi chuỗi ổn định</p><p className="text-sm">Ký xong, nghỉ tay khoảng 1,2 giây và giữ tay trong khung. Mất dấu tay sẽ không tự chốt.</p></div>
-        <strong className="text-4xl tabular-nums">{recordDuration}s</strong>
+        <strong className="shrink-0 pl-3 text-3xl tabular-nums">{recordDuration}s</strong>
       </div>}
-
-      {glossContent}
-
-      {isCameraOn && (
-        <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted-foreground/70">
-          <p>Ảnh camera: {cameraResolution || "Đang đọc độ phân giải…"}</p>
-          {handDetailWarning && <p role="status" className="text-warning-foreground font-medium">{handDetailWarning}</p>}
-        </div>
+      {isRecording && minimal && (
+        <p role="timer" aria-label="Thời gian đang ghi" className="text-center text-sm font-medium text-muted-foreground">
+          Đang ghi <strong className="tabular-nums text-foreground">{recordDuration}s</strong> — Ký xong, giữ tay yên trong khung khoảng 1,2 giây để tự chốt (hoặc bấm Dừng).
+        </p>
       )}
+
       {showCameraControls && <>
-      <p role="status" className="text-sm font-medium">
+      {isCameraOn && !isRecording && !minimal && <p role="status" className="text-sm font-medium">
         {isAnalyzing ? "Đang phân tích video…"
           : countdown !== null ? "Chuẩn bị — " + countdown
           : isRecording ? "Đang ghi một câu ký hiệu"
           : !isCameraOn ? "Bật camera để chuẩn bị ghi"
           : readyForCapture ? "Đang thấy rõ mặt, vai và bàn tay."
           : "Bạn vẫn có thể ghi. Hãy đưa phần thân trên và tay thực hiện ký hiệu vào khung để dễ nhận diện hơn."}
-      </p>
+      </p>}
+      {captureBlocked && <p role="alert" className="text-sm text-warning-foreground">Hãy nhập mã người ký trong Công cụ trình diễn, hoặc bỏ chọn lưu lượt thử để tiếp tục.</p>}
       {cameraError && <p role="alert" className="text-sm font-medium text-warning-foreground">{cameraError}</p>}
 
-      {isCameraOn && (
-        <div className="flex items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs text-muted-foreground shadow-xs">
-          <span className="text-base shrink-0">💡</span>
-          <div className="flex-1 space-y-0.5">
-            <p className="font-semibold text-foreground text-sm">
-              Tư thế chuẩn: Ngồi hoặc đứng cách camera khoảng <strong>1.5 – 2 mét</strong> để nhìn rõ từ đầu tới thắt lưng.
-            </p>
-            <p>
-              Thực hiện cử chỉ trong <strong>2 – 4 giây</strong>, sau đó bấm <strong>[Dừng &amp; Tạo Câu]</strong> hoặc hệ thống sẽ tự động chốt khi bạn dừng tay.
-            </p>
-          </div>
+      {isCameraOn && !minimal && <p className="text-sm text-muted-foreground">Để rõ mặt, thân trên và tay. Ký xong, giữ tay trong khung và nghỉ một chút để tự chốt; bạn vẫn có thể bấm Dừng &amp; Tạo Câu.</p>}
+      </>}
+      {isCameraOn && handDetailWarning && <p role="status" className="rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm text-warning-foreground">{handDetailWarning}</p>}
+      {glossContent}
+
+      {(!minimal || showTechnicalDetails) && <details className="text-sm text-muted-foreground"><summary className="cursor-pointer">Thông tin camera</summary>      {isCameraOn && (
+        <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted-foreground/70">
+          <p>Ảnh camera: {cameraResolution || "Đang đọc độ phân giải…"} · {trackedStats.totalPoints}/137 điểm</p>
+
         </div>
       )}
-      </>}
+</details>}
+
+
     </Card>
   )
 }

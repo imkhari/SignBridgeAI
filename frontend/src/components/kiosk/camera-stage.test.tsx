@@ -72,18 +72,18 @@ async function prepare(props: Partial<ComponentProps<typeof CameraStage>> = {}) 
 describe("camera capture lifecycle", () => {
   it("waits three seconds and uploads only on explicit stop", async () => {
     await prepare()
-    fireEvent.click(screen.getByRole("button", { name: /Chuẩn bị ghi/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
     expect(startRecorder).not.toHaveBeenCalled()
     for (let i = 0; i < 3; i++) act(() => vi.advanceTimersByTime(1000))
     expect(startRecorder).toHaveBeenCalledOnce()
     expect(sendFile).not.toHaveBeenCalled()
-    fireEvent.click(screen.getByRole("button", { name: /Dừng & Tạo Câu/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Dừng và tạo câu/ }))
     expect(sendFile).toHaveBeenCalledOnce()
   })
 
   it("allows recording when preview tracking is lost", async () => {
     await prepare()
-    fireEvent.click(screen.getByRole("button", { name: /Chuẩn bị ghi/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
     act(() => deliver?.({}))
     for (let i = 0; i < 3; i++) act(() => vi.advanceTimersByTime(1000))
     expect(startRecorder).toHaveBeenCalledOnce()
@@ -92,7 +92,7 @@ describe("camera capture lifecycle", () => {
 
   it("discards unfinished recording on unmount", async () => {
     await prepare()
-    fireEvent.click(screen.getByRole("button", { name: /Chuẩn bị ghi/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
     for (let i = 0; i < 3; i++) act(() => vi.advanceTimersByTime(1000))
     cleanup()
     expect(stopTrack).toHaveBeenCalled()
@@ -102,7 +102,7 @@ describe("camera capture lifecycle", () => {
 
 it("lets the user cancel a countdown before any recording", async () => {
   await prepare()
-  fireEvent.click(screen.getByRole("button", { name: /Chuẩn bị ghi/ }))
+  fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
   fireEvent.click(screen.getByRole("button", { name: /Hủy đếm ngược/ }))
   act(() => vi.advanceTimersByTime(4000))
   expect(startRecorder).not.toHaveBeenCalled()
@@ -122,7 +122,7 @@ it("reports a denied camera and can retry afterwards", async () => {
 
 it("uses fifteen seconds only as a safety limit", async () => {
   await prepare()
-  fireEvent.click(screen.getByRole("button", { name: /Chuẩn bị ghi/ }))
+  fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
   for (let i = 0; i < 3; i++) act(() => vi.advanceTimersByTime(1000))
   act(() => vi.advanceTimersByTime(9000))
   expect(sendFile).not.toHaveBeenCalled()
@@ -152,7 +152,7 @@ it("tracks the native video and skips duplicate frames", async () => {
 it("does not count empty hand arrays as detected hands", async () => {
   await prepare()
   act(() => deliver?.({ ...goodFrame(), leftHandLandmarks: [], rightHandLandmarks: [] }))
-  expect(screen.getByRole<HTMLButtonElement>("button", { name: /Chuẩn bị ghi/ }).disabled).toBe(false)
+  expect(screen.getByRole<HTMLButtonElement>("button", { name: /Bắt đầu ghi/ }).disabled).toBe(false)
   expect(screen.getByText(/Bạn vẫn có thể ghi/)).toBeTruthy()
 })
 
@@ -164,7 +164,7 @@ it("forwards observed 411-point frames during recording and attaches them at sto
   const liveStop = vi.fn(() => packet)
   await prepare({ onLiveStart: liveStart, onLiveFrame: liveFrame, onLiveStop: liveStop })
   expect(liveFrame).not.toHaveBeenCalled()
-  fireEvent.click(screen.getByRole("button", { name: /Chuẩn bị ghi/ }))
+  fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
   for (let i = 0; i < 3; i++) act(() => vi.advanceTimersByTime(1000))
   const video = document.querySelector("video")!
   video.currentTime = 1.25
@@ -177,7 +177,7 @@ it("forwards observed 411-point frames during recording and attaches them at sto
   expect(frame[285]).toBe(0)
   expect(frame[348]).toBe(.4)
   expect(timestamp).toBe(1.25)
-  fireEvent.click(screen.getByRole("button", { name: /Dừng & Tạo Câu/ }))
+  fireEvent.click(screen.getByRole("button", { name: /Dừng và tạo câu/ }))
   expect(liveStop).toHaveBeenCalledOnce()
   expect(sendFile.mock.calls[0][1]).toEqual(packet)
 })
@@ -189,7 +189,7 @@ it("shows elapsed capture time and small-hand guidance without blocking recordin
   expect(screen.getByText("Gloss ngay dưới camera")).toBeTruthy()
   expect(screen.getByText(/Bàn tay đang nhỏ/)).toBeTruthy()
   expect(screen.getByText(/Ảnh camera:/).textContent).toContain("640 × 360")
-  fireEvent.click(screen.getByRole("button", { name: /Chuẩn bị ghi/ }))
+  fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
   for (let i = 0; i < 3; i++) act(() => vi.advanceTimersByTime(1000))
   expect(screen.getByRole("timer").textContent).toContain("0s")
   act(() => vi.advanceTimersByTime(8000))
@@ -204,7 +204,7 @@ it("shows elapsed capture time and small-hand guidance without blocking recordin
 it("stops immediately on a qualified gloss lock and forwards the reason once", async () => {
   const stop = vi.fn(() => ({ frames: [], timestamps: [] }))
   const view = await prepare({ onLiveStop: stop })
-  fireEvent.click(screen.getByRole("button", { name: /Chuẩn bị ghi/ }))
+  fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
   for (let i = 0; i < 3; i++) act(() => vi.advanceTimersByTime(1000))
   act(() => vi.advanceTimersByTime(4000))
   view.rerender(<CameraStage isAnalyzing={false} activeVideoName={null} onUploadVideo={sendFile}
@@ -213,4 +213,29 @@ it("stops immediately on a qualified gloss lock and forwards the reason once", a
   expect(sendFile).toHaveBeenCalledOnce()
   act(() => vi.advanceTimersByTime(15000))
   expect(sendFile).toHaveBeenCalledOnce()
+})
+
+it("shows hand-loss guidance without opening technical details and has no stale nine-second instruction", async () => {
+  await prepare()
+  act(() => deliver?.({ ...goodFrame(), leftHandLandmarks: [], rightHandLandmarks: [] }))
+  const hint = screen.getByText(/Chưa thấy rõ bàn tay/)
+  expect(hint.closest("details")).toBeNull()
+  fireEvent.click(screen.getByRole("button", { name: /Bắt đầu ghi/ }))
+  for(let i=0;i<3;i++) act(()=>vi.advanceTimersByTime(1000))
+  expect(screen.queryByText(/tối đa 9 giây/)).toBeNull()
+  expect(screen.getByRole("timer").textContent).toContain("tự chốt")
+})
+
+it('puts the recording controls directly after the camera and before glosses in minimal mode', async()=>{
+  await prepare({minimal:true,glossContent:<section aria-label="test gloss">TÔI</section>})
+  const button=screen.getByRole('button',{name:/Bắt đầu ghi/})
+  const video=document.querySelector('video')!
+  const preview=video.parentElement!
+  expect(preview.nextElementSibling?.contains(button)).toBe(true)
+  expect(button.compareDocumentPosition(screen.getByRole('region',{name:'test gloss'})) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  expect(screen.queryByRole('button',{name:'Tải Video MP4'})).toBeNull()
+  expect(screen.queryByText(/70 điểm/)).toBeNull()
+  fireEvent.click(button)
+  for(let i=0;i<3;i++) act(()=>vi.advanceTimersByTime(1000))
+  expect(screen.getByRole('timer').textContent).toContain('1,2 giây')
 })

@@ -1,6 +1,8 @@
-import { render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { cleanup, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it } from "vitest"
 import { GlossStrip, inferSentenceFromGlosses } from "./gloss-strip"
+
+afterEach(cleanup)
 
 describe("inferSentenceFromGlosses", () => {
   it("infers belly pain sentence from single or compound glosses", () => {
@@ -55,4 +57,11 @@ describe("GlossStrip UI rendering", () => {
     render(<GlossStrip update={null} glosses={[]} />)
     expect(screen.getByText(/Chưa có cử chỉ ký hiệu nào được ghi nhận/)).toBeTruthy()
   })
+})
+
+it("labels inferred or tentative text as provisional without providing a send action", () => {
+  render(<GlossStrip update={{ phase: "recording", stable: ["TÔI"], tentative: ["BỤNG-ĐAU"], message: "Đang ký" }} glosses={[]} />)
+  expect(screen.getByText("Câu dự đoán tạm")).toBeTruthy()
+  expect(screen.queryByText("Câu chờ bạn xác nhận")).toBeNull()
+  expect(screen.queryByRole("button", { name: /gửi/i })).toBeNull()
 })

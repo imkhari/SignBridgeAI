@@ -1,8 +1,9 @@
-import { ArrowRight, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import type { LiveGlossUpdate } from "@/lib/types"
 
 export interface GlossStripProps {
+  compact?: boolean
+  hidePrediction?: boolean
   update: LiveGlossUpdate | null
   glosses: string[]
   predictedSentence?: string | null
@@ -71,7 +72,7 @@ export function inferSentenceFromGlosses(glosses: string[]): string | null {
   return CLINICAL_SYMPTOM_MAP[dominant] || null
 }
 
-export function GlossStrip({ update, glosses, predictedSentence }: GlossStripProps) {
+export function GlossStrip({ update, glosses, predictedSentence, compact = false, hidePrediction = false }: GlossStripProps) {
   const currentGlosses = update ? update.stable : glosses
   const tentativeGlosses = update?.tentative || []
   const hasGlosses = Boolean(currentGlosses.length || tentativeGlosses.length)
@@ -80,47 +81,30 @@ export function GlossStrip({ update, glosses, predictedSentence }: GlossStripPro
   const allCurrentTokens = [...currentGlosses, ...tentativeGlosses]
   const predicted = predictedSentence || inferSentenceFromGlosses(allCurrentTokens)
 
-  return (
-    <section aria-label="Chuỗi gloss dưới camera" className="rounded-xl border bg-card/60 p-4 shadow-xs space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="font-semibold text-sm text-foreground flex items-center gap-1.5">
-          <span>Chuỗi ký hiệu nhận diện:</span>
-        </h3>
-        {update?.message && (
-          <span className="text-xs text-muted-foreground">{update.message}</span>
-        )}
+  const isFinal = Boolean(predictedSentence) && (!update || update.phase === "finished")
+  return <section aria-label="Chuỗi gloss dưới camera" className={compact ? "space-y-2 px-2 pb-2" : "space-y-3 rounded-xl border bg-muted/20 p-4"}>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">{compact ? "Ký hiệu đã nhận" : "Chuỗi ký hiệu nhận diện"}</h3>
+      {!compact && <span className="text-sm text-muted-foreground">{update?.phase === "finished" ? "Lượt ghi đã kết thúc" : "Được cập nhật khi bạn ký"}</span>}
+    </div>
+    {!compact && hasGlosses && <p className="text-sm text-muted-foreground">{isFinal ? "Chuỗi cuối của lượt ghi" : currentGlosses.length ? "Gloss đã có đồng thuận giữa các cập nhật; vẫn cần kiểm tra cuối lượt." : "Các gloss dưới đây còn tạm thời."}</p>}
+    <div aria-live="off" className="flex min-h-10 flex-wrap items-center gap-2">
+      {currentGlosses.map((word, i) => <Badge variant="accent" className="border-emerald-300 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-200" key={"stable-"+i}>{word}</Badge>)}
+      {tentativeGlosses.map((word, i) => <Badge variant="outline" className="border-dashed border-emerald-300 bg-emerald-50/50 px-3 py-1 text-sm text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" key={"pending-"+i}>{word} · tạm</Badge>)}
+      {!hasGlosses && <span className="text-sm text-muted-foreground">Chưa có cử chỉ ký hiệu nào được ghi nhận.</span>}
+    </div>
+    {predicted && !hidePrediction && <div className={isFinal ? "rounded-lg border border-primary/30 bg-accent/40 p-3" : "rounded-lg border border-dashed bg-background p-3"}>
+      <p className="mb-1 text-sm font-medium text-muted-foreground">{isFinal ? "Câu chờ bạn xác nhận" : "Câu dự đoán tạm"}</p>
+      <p className="text-lg font-semibold leading-relaxed">{predicted}</p>
+      {!isFinal && <p className="mt-1 text-sm text-muted-foreground">Có thể thay đổi. Chưa gửi đến bàn tiếp nhận.</p>}
+    </div>}
+    {!compact && update?.message && <p className="text-sm text-muted-foreground">{update.message}</p>}
+    {!!update?.history?.length && <details className="border-t pt-2">
+      <summary className="cursor-pointer text-sm">Xem lịch sử dự đoán đã thay đổi ({update.history.length})</summary>
+      <div className="mt-2 max-h-32 overflow-y-auto space-y-2 text-sm text-muted-foreground">
+        <p>Chỉ để đối chiếu, không dùng ghép câu cuối.</p>
+        {update.history.map((words, i) => <p key={i}>{words.join(" → ")}</p>)}
       </div>
-
-      <div aria-live="polite" className="flex min-h-9 flex-wrap items-center gap-2">
-        {currentGlosses.map((word, i) => (
-          <Badge variant="accent" key={"stable-" + i} className="text-sm px-3 py-1 font-semibold">
-            {word}
-          </Badge>
-        ))}
-        {tentativeGlosses.map((word, i) => (
-          <Badge variant="secondary" className="border-dashed text-xs opacity-75" key={"pending-" + i}>
-            {word} · tạm
-          </Badge>
-        ))}
-
-        {predicted && (
-          <div className="inline-flex items-center gap-1.5 animate-in fade-in zoom-in-95 duration-200">
-            <span className="text-muted-foreground font-bold text-base flex items-center px-1">
-              <ArrowRight className="size-4 text-emerald-600 dark:text-emerald-400 stroke-[2.5]" />
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-xs">
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>&ldquo;{predicted}&rdquo;</span>
-            </span>
-          </div>
-        )}
-
-        {!hasGlosses && (
-          <span className="text-sm text-muted-foreground italic">
-            Chưa có cử chỉ ký hiệu nào được ghi nhận.
-          </span>
-        )}
-      </div>
-    </section>
-  )
+    </details>}
+  </section>
 }
