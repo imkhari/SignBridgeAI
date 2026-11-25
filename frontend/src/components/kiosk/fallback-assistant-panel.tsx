@@ -20,7 +20,6 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import {
   InteractiveBodyMap,
-  BODY_REGIONS,
   type BodyRegion,
 } from "./interactive-body-map"
 import type { RecognitionStatus } from "@/lib/types"
@@ -67,47 +66,57 @@ interface SystemicSymptom {
 const SYSTEMIC_SYMPTOMS: SystemicSymptom[] = [
   {
     id: "fever",
-    label: "Sốt / Ớn lạnh",
+    label: "Sốt",
     gloss: "SỐT",
     phrase: "Tôi bị sốt",
     icon: Thermometer,
   },
   {
     id: "cough",
-    label: "Ho / Đau rát họng",
+    label: "Ho",
     gloss: "HO",
-    phrase: "Tôi bị ho và đau rát họng",
+    phrase: "Tôi bị ho",
     icon: Wind,
   },
   {
     id: "dizzy",
-    label: "Chóng mặt / Đau đầu",
+    label: "Chóng mặt",
     gloss: "CHÓNG-MẶT",
-    phrase: "Tôi bị chóng mặt và đau đầu",
+    phrase: "Tôi bị chóng mặt",
     icon: Brain,
   },
   {
     id: "nausea",
-    label: "Buồn nôn / Tiêu chảy",
+    label: "Buồn nôn",
     gloss: "ĐAU-BỤNG",
-    phrase: "Tôi bị buồn nôn và tiêu chảy",
+    phrase: "Tôi bị buồn nôn",
     icon: Droplets,
   },
   {
     id: "insomnia",
-    label: "Mất ngủ / Khó ngủ",
+    label: "Mất ngủ",
     gloss: "MẤT-NGỦ",
     phrase: "Tôi bị mất ngủ",
     icon: BedDouble,
   },
   {
     id: "skin",
-    label: "Ngứa / Phát ban da",
+    label: "Ngứa",
     gloss: "DỊ-ỨNG",
-    phrase: "Tôi bị ngứa và nổi mẩn ngoài da",
+    phrase: "Tôi bị ngứa",
     icon: Activity,
   },
 ]
+
+// Separate alternatives so one tap never asserts two symptoms.
+SYSTEMIC_SYMPTOMS.push(
+  { id: "chills", label: "Ớn lạnh", gloss: "LẠNH", phrase: "Tôi bị ớn lạnh", icon: Thermometer },
+  { id: "sore-throat", label: "Đau rát họng", gloss: "HỌNG-ĐAU", phrase: "Tôi bị đau rát họng", icon: Wind },
+  { id: "headache", label: "Đau đầu", gloss: "ĐẦU-ĐAU", phrase: "Tôi bị đau đầu", icon: Brain },
+  { id: "diarrhea", label: "Tiêu chảy", gloss: "TIÊU-CHẢY", phrase: "Tôi bị tiêu chảy", icon: Droplets },
+  { id: "sleep-difficulty", label: "Khó ngủ", gloss: "NGỦ-KHÓ", phrase: "Tôi bị khó ngủ", icon: BedDouble },
+  { id: "rash", label: "Phát ban da", gloss: "PHÁT-BAN", phrase: "Tôi bị phát ban da", icon: Activity },
+)
 
 const QUICK_PHRASES = [
   {
@@ -147,29 +156,31 @@ function SeverityAndDurationControls({
   durationUnit,
   onSelectDurationUnit,
 }: {
-  selectedPainId: string
-  onSelectPain: (p: (typeof PAIN_LEVELS)[number]) => void
-  durationMode: "today" | "yesterday" | "custom"
-  onSelectDurationPreset: (id: "today" | "yesterday") => void
-  durationCount: number
+  selectedPainId: string | null
+  onSelectPain: (p: (typeof PAIN_LEVELS)[number] | null) => void
+  durationMode: "today" | "yesterday" | "custom" | null
+  onSelectDurationPreset: (id: "today" | "yesterday" | null) => void
+  durationCount: number | null
   onSelectDurationCount: (n: number) => void
-  durationUnit: (typeof DURATION_UNITS)[number]
+  durationUnit: (typeof DURATION_UNITS)[number] | null
   onSelectDurationUnit: (u: (typeof DURATION_UNITS)[number]) => void
 }) {
   return (
     <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
       <div className="space-y-1.5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Mức độ nặng / nhẹ:
+        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          Mức độ (có thể bỏ qua):
         </p>
         <div className="flex flex-wrap gap-1.5">
+          <Button size="sm" variant="outline" aria-pressed={selectedPainId === null} onClick={() => onSelectPain(null)}>Chưa rõ mức độ</Button>
           {PAIN_LEVELS.map((p) => (
             <button
               key={p.id}
               type="button"
+              aria-pressed={selectedPainId === p.id}
               onClick={() => onSelectPain(p)}
               className={cn(
-                "cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors",
+                "cursor-pointer rounded-md border px-2.5 py-1.5 text-sm font-medium transition-colors",
                 selectedPainId === p.id
                   ? "border-primary bg-primary text-primary-foreground font-semibold"
                   : "bg-background hover:bg-muted",
@@ -182,17 +193,19 @@ function SeverityAndDurationControls({
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Bắt đầu từ bao lâu (chạm chọn số):
+        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          Bắt đầu từ khi nào? (có thể bỏ qua)
         </p>
         <div className="flex flex-wrap gap-1.5">
+          <Button size="sm" variant="outline" aria-pressed={durationMode === null} onClick={() => onSelectDurationPreset(null)}>Chưa rõ thời gian</Button>
           {DURATION_PRESETS.map((o) => (
             <button
               key={o.id}
               type="button"
+              aria-pressed={durationMode === o.id}
               onClick={() => onSelectDurationPreset(o.id as "today" | "yesterday")}
               className={cn(
-                "cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
+                "cursor-pointer rounded-md border px-2.5 py-1 text-sm font-medium transition-colors",
                 durationMode === o.id
                   ? "border-primary bg-primary text-primary-foreground font-semibold"
                   : "bg-background hover:bg-muted",
@@ -207,9 +220,10 @@ function SeverityAndDurationControls({
             <button
               key={num}
               type="button"
+              aria-pressed={durationMode === "custom" && durationCount === num}
               onClick={() => onSelectDurationCount(num)}
               className={cn(
-                "cursor-pointer rounded-md border px-2.5 py-1 text-xs font-bold tabular-nums transition-colors",
+                "cursor-pointer rounded-md border px-2.5 py-1 text-sm font-bold tabular-nums transition-colors",
                 durationMode === "custom" && durationCount === num
                   ? "border-primary bg-primary text-primary-foreground"
                   : "bg-background hover:bg-muted",
@@ -218,14 +232,15 @@ function SeverityAndDurationControls({
               {num}
             </button>
           ))}
-          <span className="mx-0.5 text-xs text-muted-foreground">•</span>
+          <span className="mx-0.5 text-sm text-muted-foreground">•</span>
           {DURATION_UNITS.map((unit) => (
             <button
               key={unit}
               type="button"
+              aria-pressed={durationMode === "custom" && durationUnit === unit}
               onClick={() => onSelectDurationUnit(unit)}
               className={cn(
-                "cursor-pointer rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors",
+                "cursor-pointer rounded-md border px-2.5 py-1 text-sm font-semibold transition-colors",
                 durationMode === "custom" && durationUnit === unit
                   ? "border-primary bg-primary text-primary-foreground"
                   : "bg-background hover:bg-muted",
@@ -249,16 +264,12 @@ export function FallbackAssistantPanel({
   onRequestHumanInterpreter,
 }: FallbackAssistantPanelProps) {
   const [activeTab, setActiveTab] = React.useState<FallbackTab>("body_map")
-  const [selectedRegion, setSelectedRegion] = React.useState<BodyRegion>(BODY_REGIONS[0])
-  const [selectedSystemic, setSelectedSystemic] = React.useState<SystemicSymptom>(
-    SYSTEMIC_SYMPTOMS[0],
-  )
-  const [selectedPain, setSelectedPain] = React.useState(PAIN_LEVELS[1])
-  const [durationMode, setDurationMode] = React.useState<"today" | "yesterday" | "custom">(
-    "custom",
-  )
-  const [durationCount, setDurationCount] = React.useState<number>(3)
-  const [durationUnit, setDurationUnit] = React.useState<(typeof DURATION_UNITS)[number]>("ngày")
+  const [selectedRegion, setSelectedRegion] = React.useState<BodyRegion | null>(null)
+  const [selectedSystemic, setSelectedSystemic] = React.useState<SystemicSymptom | null>(null)
+  const [selectedPain, setSelectedPain] = React.useState<(typeof PAIN_LEVELS)[number] | null>(null)
+  const [durationMode, setDurationMode] = React.useState<"today" | "yesterday" | "custom" | null>(null)
+  const [durationCount, setDurationCount] = React.useState<number | null>(null)
+  const [durationUnit, setDurationUnit] = React.useState<(typeof DURATION_UNITS)[number] | null>(null)
 
   // Tự động chuyển về tab Sơ đồ cơ thể khi nhận diện thất bại
   React.useEffect(() => {
@@ -272,10 +283,17 @@ export function FallbackAssistantPanel({
       ? "từ hôm nay"
       : durationMode === "yesterday"
         ? "từ hôm qua"
-        : `khoảng ${durationCount} ${durationUnit} trước`
+        : durationMode === "custom" && durationCount && durationUnit ? `khoảng ${durationCount} ${durationUnit} trước` : null
 
-  const composedBodySymptom = `${selectedRegion.phrase}, ${selectedPain.suffix}, ${durationSuffix}.`
-  const composedSystemicSymptom = `${selectedSystemic.phrase}, ${selectedPain.suffix}, ${durationSuffix}.`
+  const compose = (phrase?: string) => phrase
+    ? [phrase, selectedPain?.suffix, durationSuffix].filter(Boolean).join(", ") + "." : ""
+  const composedBodySymptom = compose(selectedRegion?.phrase)
+  const composedSystemicSymptom = compose(selectedSystemic?.phrase)
+  const resetChoices = () => {
+    setSelectedRegion(null); setSelectedSystemic(null); setSelectedPain(null)
+    setDurationMode(null); setDurationCount(null); setDurationUnit(null)
+  }
+  const switchTab = (tab: FallbackTab) => { resetChoices(); setActiveTab(tab) }
 
   const handleSelectDurationCount = (num: number) => {
     setDurationMode("custom")
@@ -317,20 +335,20 @@ export function FallbackAssistantPanel({
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-semibold">
                 {!isRecognized
-                  ? "Chế Độ Chạm Trực Quan (Không Cần Gõ Chữ)"
-                  : "Bảng Giao Tiếp Chạm Trực Quan (Zero-Typing)"}
+                  ? "Chọn bằng cách chạm"
+                  : "Chọn bằng cách chạm"}
               </h3>
               {!isRecognized && (
-                <Badge variant="destructive" className="text-[11px]">
+                <Badge variant="destructive" className="text-sm">
                   Chưa đủ cơ sở xác nhận bản dịch
                 </Badge>
               )}
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {!isRecognized
                 ? fallbackMessage ||
                   "Chỉ cần chạm vào hình cơ thể, biểu tượng triệu chứng hoặc câu có sẵn — không cần gõ bàn phím:"
-                : "Không thuộc ký hiệu tay? Hãy chạm vào vị trí đau hoặc biểu tượng triệu chứng dưới đây:"}
+                : "Bạn muốn dùng cách khác? Hãy chạm vào vị trí đau hoặc biểu tượng triệu chứng dưới đây:"}
             </p>
           </div>
         </div>
@@ -343,66 +361,71 @@ export function FallbackAssistantPanel({
           className="border-primary/40 text-primary hover:bg-primary/10"
         >
           <Headphones className="size-3.5" />
-          PA 5: Gọi Nhân Viên / Phiên Dịch Viên
+          Gọi nhân viên hỗ trợ
         </Button>
       </div>
 
+      <Button size="sm" variant="ghost" onClick={resetChoices} className="self-start">Xóa lựa chọn / Làm lại</Button>
       {/* Thanh chọn 4 phương án chạm (Zero-Typing) */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <button
           type="button"
-          onClick={() => setActiveTab("body_map")}
+          aria-pressed={activeTab === "body_map"}
+          onClick={() => switchTab("body_map")}
           className={cn(
-            "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors",
+            "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors",
             activeTab === "body_map"
               ? "border-primary bg-primary text-primary-foreground"
               : "bg-background hover:bg-muted",
           )}
         >
           <Hand className="size-3.5 shrink-0" />
-          <span>PA 2: Sơ đồ cơ thể</span>
+          <span>Vị trí đau</span>
         </button>
 
         <button
           type="button"
-          onClick={() => setActiveTab("systemic_symptoms")}
+          aria-pressed={activeTab === "systemic_symptoms"}
+          onClick={() => switchTab("systemic_symptoms")}
           className={cn(
-            "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors",
+            "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors",
             activeTab === "systemic_symptoms"
               ? "border-primary bg-primary text-primary-foreground"
               : "bg-background hover:bg-muted",
           )}
         >
           <Thermometer className="size-3.5 shrink-0" />
-          <span>PA 3: Triệu chứng khác</span>
+          <span>Triệu chứng khác</span>
         </button>
 
         <button
           type="button"
-          onClick={() => setActiveTab("quick_phrases")}
+          aria-pressed={activeTab === "quick_phrases"}
+          onClick={() => switchTab("quick_phrases")}
           className={cn(
-            "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors",
+            "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors",
             activeTab === "quick_phrases"
               ? "border-primary bg-primary text-primary-foreground"
               : "bg-background hover:bg-muted",
           )}
         >
           <MessageSquarePlus className="size-3.5 shrink-0" />
-          <span>PA 4: Thủ tục / Thuốc</span>
+          <span>Thủ tục / Thuốc</span>
         </button>
 
         <button
           type="button"
-          onClick={() => setActiveTab("retry_guide")}
+          aria-pressed={activeTab === "retry_guide"}
+          onClick={() => switchTab("retry_guide")}
           className={cn(
-            "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors",
+            "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors",
             activeTab === "retry_guide"
               ? "border-primary bg-primary text-primary-foreground"
               : "bg-background hover:bg-muted",
           )}
         >
           <RotateCcw className="size-3.5 shrink-0" />
-          <span>PA 1: Thử lại Camera</span>
+          <span>Thử lại camera</span>
         </button>
       </div>
 
@@ -411,9 +434,9 @@ export function FallbackAssistantPanel({
         <div className="flex flex-col gap-3 rounded-xl border bg-muted/30 p-4">
           <div className="space-y-1">
             <p className="text-sm font-semibold">
-              Phương án 1: Thực hiện lại ký hiệu trước Camera
+              Thử lại ký hiệu trước camera
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Dành cho trường hợp camera bị ngược sáng hoặc tay khuất khỏi khung hình. Đưa 2 tay vào giữa khung hình và làm chậm hơn.
             </p>
           </div>
@@ -434,12 +457,12 @@ export function FallbackAssistantPanel({
       {activeTab === "body_map" && (
         <div className="flex flex-col gap-3.5 rounded-xl border bg-muted/20 p-4">
           <InteractiveBodyMap
-            selectedRegionId={selectedRegion.id}
+            selectedRegionId={selectedRegion?.id ?? null}
             onSelectRegion={(r) => setSelectedRegion(r)}
           />
 
           <SeverityAndDurationControls
-            selectedPainId={selectedPain.id}
+            selectedPainId={selectedPain?.id ?? null}
             onSelectPain={setSelectedPain}
             durationMode={durationMode}
             onSelectDurationPreset={setDurationMode}
@@ -451,19 +474,20 @@ export function FallbackAssistantPanel({
 
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background p-3 shadow-xs">
             <div className="space-y-0.5">
-              <span className="text-[11px] font-medium text-muted-foreground">
-                Câu khai báo tự động tạo (không cần gõ):
+              <span className="text-sm font-medium text-muted-foreground">
+                Nội dung bạn đã chọn:
               </span>
               <p className="text-sm font-semibold text-foreground">
-                “{composedBodySymptom}”
+                {composedBodySymptom || "Chọn vị trí đau để tạo nội dung."}
               </p>
             </div>
             <Button
               size="sm"
+              disabled={!composedBodySymptom}
               onClick={() =>
                 onApplyFallbackText(
                   composedBodySymptom,
-                  selectedRegion.label.toUpperCase().replace(/\s+/g, "-"),
+                  selectedRegion!.label.toUpperCase().replace(/\s+/g, "-"),
                 )
               }
             >
@@ -478,20 +502,21 @@ export function FallbackAssistantPanel({
       {activeTab === "systemic_symptoms" && (
         <div className="flex flex-col gap-3.5 rounded-xl border bg-muted/20 p-4">
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               1. Chạm biểu tượng triệu chứng toàn thân đang gặp:
             </p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {SYSTEMIC_SYMPTOMS.map((sym) => {
                 const Icon = sym.icon
-                const active = selectedSystemic.id === sym.id
+                const active = selectedSystemic?.id === sym.id
                 return (
                   <button
                     key={sym.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setSelectedSystemic(sym)}
                     className={cn(
-                      "flex cursor-pointer items-center gap-2.5 rounded-xl border p-3 text-left text-xs font-semibold transition-colors",
+                      "flex cursor-pointer items-center gap-2.5 rounded-xl border p-3 text-left text-sm font-semibold transition-colors",
                       active
                         ? "border-primary bg-primary text-primary-foreground shadow-sm"
                         : "bg-background hover:bg-muted/60",
@@ -506,7 +531,7 @@ export function FallbackAssistantPanel({
           </div>
 
           <SeverityAndDurationControls
-            selectedPainId={selectedPain.id}
+            selectedPainId={selectedPain?.id ?? null}
             onSelectPain={setSelectedPain}
             durationMode={durationMode}
             onSelectDurationPreset={setDurationMode}
@@ -518,17 +543,18 @@ export function FallbackAssistantPanel({
 
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background p-3 shadow-xs">
             <div className="space-y-0.5">
-              <span className="text-[11px] font-medium text-muted-foreground">
-                Câu khai báo tự động tạo (không cần gõ):
+              <span className="text-sm font-medium text-muted-foreground">
+                Nội dung bạn đã chọn:
               </span>
               <p className="text-sm font-semibold text-foreground">
-                “{composedSystemicSymptom}”
+                {composedSystemicSymptom || "Chọn triệu chứng để tạo nội dung."}
               </p>
             </div>
             <Button
               size="sm"
+              disabled={!composedSystemicSymptom}
               onClick={() =>
-                onApplyFallbackText(composedSystemicSymptom, selectedSystemic.gloss)
+                onApplyFallbackText(composedSystemicSymptom, selectedSystemic!.gloss)
               }
             >
               <UserCheck className="size-3.5" />
@@ -548,10 +574,10 @@ export function FallbackAssistantPanel({
               onClick={() => onApplyFallbackText(item.text, "CHẠM-NHANH")}
               className="flex cursor-pointer flex-col items-start rounded-xl border bg-background p-3 text-left transition-colors hover:border-primary/50 hover:bg-muted/30"
             >
-              <Badge variant="secondary" className="mb-1 text-[10px]">
+              <Badge variant="secondary" className="mb-1 text-sm">
                 {item.tag}
               </Badge>
-              <p className="text-xs font-semibold text-foreground">{item.text}</p>
+              <p className="text-sm font-semibold text-foreground">{item.text}</p>
             </button>
           ))}
         </div>

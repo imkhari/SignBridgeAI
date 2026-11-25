@@ -1,10 +1,12 @@
+import { Dialog } from "@/components/ui/dialog"
+import { EditTranslationDialog } from "./edit-translation-dialog"
+import { SentenceToast } from "./sentence-toast"
 import { GlossStrip } from "./gloss-strip"
 import { useLiveGloss } from "@/hooks/use-live-gloss"
 import { Button } from "@/components/ui/button"
 import * as React from "react"
-import { Languages, Video, X } from "lucide-react"
+import { Languages, X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { Card } from "@/components/ui/card"
 import { CameraStage } from "@/components/kiosk/camera-stage"
 import { ConfirmationBanner } from "@/components/kiosk/confirmation-banner"
 import { DialogueSession } from "@/components/kiosk/dialogue-session"
@@ -47,6 +49,10 @@ export function KioskWorkspace() {
   const sendPatientMsgMutation = useSendPatientMessage()
 
   const [demoMode, setDemoMode] = React.useState<"camera" | "sample">("camera")
+  const [experimentMode, setExperimentMode] = React.useState(false)
+  const [resultOpen, setResultOpen] = React.useState(false)
+  const [guideOpen, setGuideOpen] = React.useState(false)
+  const [editOpen, setEditOpen] = React.useState(false)
   const [captureBusy, setCaptureBusy] = React.useState(false)
   const demoSentences = [
     { id: "SENT102", text: "Tôi bị đau bụng.", guide: "SENT102-tap-cham.mp4" },
@@ -115,16 +121,26 @@ export function KioskWorkspace() {
       setTranslation(mergedText)
       setVslText(mergedVslText)
       setConfidence(avgConfidence)
+      setIsRecognized(true)
+      setFallbackMessage(null)
       parseMutation.mutate(
         { gloss_sequence: mergedGlosses, translation: mergedText },
         {
           onSuccess: (parsed) => {
             setFrame(parsed)
+            setResultOpen(true)
+          },
+          onError: () => {
+            pushToast({
+              title: "Chưa cập nhật được câu ghép",
+              description: "Không kết nối được máy chủ. Vui lòng thử lại.",
+              tone: "destructive",
+            })
           },
         },
       )
     },
-    [parseMutation],
+    [parseMutation, pushToast],
   )
 
   React.useEffect(() => {
@@ -141,20 +157,45 @@ export function KioskWorkspace() {
     }
   }, [activeTicket])
 
-  const resetPrediction = React.useCallback(() => {
+  const resetPrediction = React.useCallback((opts?: { preserveAppending?: boolean }) => {
+    const keepAppending = opts?.preserveAppending === true
     setSamplePlaybackData(null)
     setGlosses([])
     setTranslation("")
     setVslText(null)
     setFrame(null)
-    setCapturedClauses([])
-    setIsAppendingClause(false)
+    if (!keepAppending) {
+      setCapturedClauses([])
+      setIsAppendingClause(false)
+    }
     setIsRecognized(true)
     setFallbackMessage(null)
     setConfidence(0)
     setForceShowFallback(false)
     setTrialMessage(null)
   }, [])
+
+  React.useEffect(() => {
+    const toggle = () => {
+      if (activeTicket || captureBusy || recognizeMutation.isPending || sampleKeypointsMutation.isPending) return
+      setExperimentMode((prev) => {
+        const next = !prev
+        setSaveRecording(false)
+        if (!next) {
+          setDemoMode("camera")
+          liveGloss.clear()
+          resetPrediction()
+        }
+        return next
+      })
+    }
+    const shortcut = (event: KeyboardEvent) => {
+      if (event.ctrlKey && event.altKey && event.code === "KeyT") { event.preventDefault(); toggle() }
+    }
+    window.addEventListener("keydown", shortcut)
+    window.addEventListener("signbridge:toggle-experiment", toggle)
+    return () => { window.removeEventListener("keydown", shortcut); window.removeEventListener("signbridge:toggle-experiment", toggle) }
+  }, [activeTicket, captureBusy, recognizeMutation.isPending, sampleKeypointsMutation.isPending, liveGloss.clear, resetPrediction])
 
   const loadSampleKeypointsAndInfer = React.useCallback(
     (sampleId: string, showToast = false) => {
@@ -195,7 +236,7 @@ export function KioskWorkspace() {
           if (showToast) {
             pushToast({
               title: `Đang phát mẫu ${data.video_id}`,
-              description: `SLTModel suy luận: "${rec.translation}" (điểm mô hình ${(rec.confidence * 100).toFixed(1)}/100, cần đối chiếu)`,
+              description: `Kết quả mẫu: "${rec.translation}". Hãy kiểm tra nội dung trước khi xác nhận.`,
               tone: "default",
             })
           }
@@ -249,7 +290,7 @@ export function KioskWorkspace() {
     })
     pushToast({
       title: "Kích hoạt 5 Phương Án Dự Phòng",
-      description: "Phương thức 1 không nhận diện được. Mời chọn Sơ đồ cơ thể (PA 2) hoặc Câu có sẵn (PA 3).",
+      description: "Chưa nhận rõ ký hiệu. Bạn có thể chọn vị trí đau hoặc dùng câu có sẵn.",
       tone: "destructive",
     })
   }
@@ -285,8 +326,8 @@ export function KioskWorkspace() {
           setIsAppendingClause(false)
           syncMergedClauses([...capturedClauses, newClause])
         } else {
-          setIsAppendingClause(false)
           if (recognized && res.translation) {
+            setIsAppendingClause(false)
             setCapturedClauses([newClause])
           } else if (!isAppendingClause) {
             setCapturedClauses([])
@@ -361,7 +402,7 @@ export function KioskWorkspace() {
   }
 
   const handleConfirm = () => {
-    if (!frame || !translation) return
+    if (!frame || !translation || !isRecognized || captureBusy || recognizeMutation.isPending || (liveGloss.update && liveGloss.update.phase !== "finished")) return
     confirmMutation.mutate(
       {
         patient_name: "Bệnh nhân VSL",
@@ -383,26 +424,43 @@ export function KioskWorkspace() {
             tone: "success",
           })
         },
+        onError: () => {
+          pushToast({
+            title: "Chưa gửi được tới Bàn Tiếp Nhận",
+            description: "Không kết nối được máy chủ. Nội dung của bạn vẫn được giữ lại, vui lòng thử gửi lại.",
+            tone: "destructive",
+          })
+        },
       },
     )
   }
 
   // Khi bệnh nhân dùng PA 2 (Sơ đồ cơ thể), PA 3 (Câu có sẵn) hoặc PA 4 (Nhập chữ)
-  const handleApplyFallbackText = (newText: string, glossLabel: string) => {
+  const handleApplyFallbackText = (newText: string, glossLabel: string, onApplied?: () => void) => {
+    liveGloss.clear()
     parseMutation.mutate(
       { translation: newText },
       {
         onSuccess: (parsed) => {
-          setIsManuallyEdited(true)
-          setIsRecognized(true)
-          setRecognitionStatus("recognized")
-          setFallbackMessage(null)
-          setGlosses([glossLabel])
-          setTranslation(newText)
           const initialVsl = resolveVslDisplayText({
             glosses: [glossLabel],
             vietnameseText: newText,
           })
+          setIsManuallyEdited(true)
+          setIsRecognized(true)
+          setRecognitionStatus("recognized")
+          setFallbackMessage(null)
+          setIsAppendingClause(false)
+          setCapturedClauses([
+            {
+              translation: newText,
+              glosses: [glossLabel],
+              confidence: 1.0,
+              vslText: initialVsl,
+            },
+          ])
+          setGlosses([glossLabel])
+          setTranslation(newText)
           setVslText(initialVsl)
           void api
             .previewVsl(newText)
@@ -417,12 +475,15 @@ export function KioskWorkspace() {
           setConfidence(1.0)
           setFrame(parsed)
           setForceShowFallback(false) // Trở về màn hình xác nhận sẵn sàng gửi
+          onApplied?.()
+          setResultOpen(true)
           pushToast({
             title: "Đã áp dụng nội dung dự phòng thành công",
-            description: `Nội dung: "${newText}" — Bấm [ĐÚNG, GỬI BÀN TIẾP NHẬN] để lấy số khám.`,
+            description: `Nội dung: "${newText}" — Bấm [Đúng, gửi bàn tiếp nhận] để lấy số khám.`,
             tone: "success",
           })
         },
+        onError: () => pushToast({ title: "Chưa cập nhật được nội dung", description: "Nội dung vẫn được giữ lại. Hãy kiểm tra kết nối rồi thử lại.", tone: "destructive" }),
       },
     )
   }
@@ -471,6 +532,13 @@ export function KioskWorkspace() {
             tone: "success",
           })
         },
+        onError: () => {
+          pushToast({
+            title: "Chưa gửi được yêu cầu hỗ trợ",
+            description: "Không kết nối được máy chủ. Vui lòng thử lại hoặc báo trực tiếp nhân viên gần nhất.",
+            tone: "destructive",
+          })
+        },
       },
     )
   }
@@ -496,6 +564,7 @@ export function KioskWorkspace() {
 
   const resetKioskState = React.useCallback(
     (toastInfo?: { title: string; description: string; tone?: "default" | "success" }) => {
+      setSaveRecording(false); setSignerId(""); setEditOpen(false); liveGloss.clear()
       setActiveTicket(null)
       setIsManuallyEdited(false)
       setSamplePlaybackData(null)
@@ -518,7 +587,7 @@ export function KioskWorkspace() {
         },
       )
     },
-    [pushToast],
+    [pushToast, liveGloss.clear],
   )
 
   const handleResetKiosk = () => {
@@ -598,11 +667,75 @@ export function KioskWorkspace() {
   }
 
   // Chỉ mở bảng chạm khi người dùng chọn.
-  const showFallbackOptions = forceShowFallback
+  const finalReady = Boolean(translation && frame && isRecognized && !captureBusy &&
+    !recognizeMutation.isPending && !sampleKeypointsMutation.isPending && (!liveGloss.update || liveGloss.update.phase === "finished"))
+  React.useEffect(() => { if (finalReady) setResultOpen(true) }, [finalReady, translation])
 
   return (
     <div className="flex w-full flex-col gap-6">
-      {/* Thanh chọn kiểu chữ Song ngữ (Tiếng Việt + Trật tự ngữ pháp VSL) */}
+      {/* 
+        =========================================================================
+        TRẠNG THÁI 1: BÀN KHAI BÁO LIỀN MẠCH (KHI CHƯA CÓ VÉ activeTicket === null)
+        Phương thức 1 (Ký hiệu) là trung tâm. Chỉ khi nào không được mới mở 5 PA dự phòng!
+        ========================================================================= 
+      */}
+      {!activeTicket && (
+        <div className="mx-auto w-full max-w-6xl space-y-3">
+          {experimentMode && <div className="flex items-center justify-between rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-950">
+            <span>Chế độ thử nghiệm đang bật</span><Button variant="ghost" disabled={captureBusy || recognizeMutation.isPending} onClick={() => window.dispatchEvent(new Event("signbridge:toggle-experiment"))}>Ẩn thử nghiệm</Button>
+          </div>}
+          <CameraStage
+            minimal
+            showTechnicalDetails={experimentMode}
+            autoStopRequested={liveGloss.update?.autoStop === true}
+            glossContent={<GlossStrip update={liveGloss.update} glosses={glosses} predictedSentence={null} hidePrediction compact />}
+            onLiveCancel={liveGloss.clear}
+            onLiveStart={() => { setResultOpen(false); resetPrediction({ preserveAppending: isAppendingClause }); liveGloss.start() }}
+            onLiveFrame={liveGloss.append}
+            onLiveStop={liveGloss.stop}
+            key={demoMode}
+            showCameraControls={demoMode === "camera"}
+            captureBlocked={saveRecording && !signerId.trim()}
+            onCaptureBusyChange={setCaptureBusy}
+            isAnalyzing={recognizeMutation.isPending}
+            activeVideoName={activeVideoName}
+            samplePlaybackData={samplePlaybackData}
+            isLoadingSample={sampleKeypointsMutation.isPending}
+            onUploadVideo={handleUploadVideo}
+            onCameraActivated={() => {}}
+          />
+          {isAppendingClause && capturedClauses.length > 0 && !captureBusy && (
+            <div role="status" className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-2 text-sm">
+              <span>
+                Đang ký thêm ý (đã giữ {capturedClauses.length} câu):{" "}
+                <strong>{capturedClauses.map((c) => c.translation).join(" ")}</strong>
+              </span>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  setIsAppendingClause(false)
+                  setIsRecognized(true)
+                  setFallbackMessage(null)
+                  syncMergedClauses(capturedClauses)
+                }}
+              >
+                Quay lại gửi ý đã có
+              </Button>
+            </div>
+          )}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm">
+            {finalReady && <Button onClick={() => setResultOpen(true)} variant="outline">Xem câu vừa nhận</Button>}
+            <Button variant="ghost" onClick={() => setGuideOpen(true)}>Cách ký</Button>
+            <Button variant="ghost" onClick={() => setForceShowFallback(true)}>Chọn bằng cách chạm</Button>
+            <Button variant="ghost" onClick={handleRequestHumanHelp}>Gọi hỗ trợ</Button>
+          </div>
+          {!isRecognized && !captureBusy && <p role="status" className="text-center text-sm text-warning-foreground">{fallbackMessage || "Chưa nhận rõ ký hiệu. Hãy thử lại hoặc chọn bằng cách chạm."}</p>}
+          {experimentMode && <section aria-label="Chế độ thử nghiệm" className="space-y-3">
+              <details open className="rounded-xl border bg-card p-4" data-testid="demo-tools">
+                <summary className="cursor-pointer font-semibold">Công cụ trình diễn</summary>
+                <div className="mt-4 space-y-4">
+                <p className="text-sm text-muted-foreground">Dành cho thử nghiệm. Câu đối chiếu không phải đáp án của hệ thống.</p>      {/* Thanh chọn kiểu chữ Song ngữ (Tiếng Việt + Trật tự ngữ pháp VSL) */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/35 px-4 py-2.5">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Languages className="size-4 text-primary shrink-0" aria-hidden />
@@ -631,25 +764,14 @@ export function KioskWorkspace() {
           </span>
         </button>
       </div>
-      {/* 
-        =========================================================================
-        TRẠNG THÁI 1: BÀN KHAI BÁO LIỀN MẠCH (KHI CHƯA CÓ VÉ activeTicket === null)
-        Phương thức 1 (Ký hiệu) là trung tâm. Chỉ khi nào không được mới mở 5 PA dự phòng!
-        ========================================================================= 
-      */}
-      {!activeTicket && (
-        <div className="flex flex-col gap-6">
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            {/* Cột trái: Phương thức 1 — Camera & Ký hiệu VSL */}
-            <div className="flex flex-col gap-4 lg:col-span-7">
-              <Card className="space-y-3 p-4">
+
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Nguồn nhận diện">
-                  <Button disabled={captureBusy || recognizeMutation.isPending || sampleKeypointsMutation.isPending} variant={demoMode === "camera" ? "default" : "outline"}
-                    onClick={() => { setDemoMode("camera"); liveGloss.clear(); resetPrediction() }}>
+                  <Button aria-pressed={demoMode === "camera"} disabled={captureBusy || recognizeMutation.isPending || sampleKeypointsMutation.isPending} variant={demoMode === "camera" ? "default" : "outline"}
+                    onClick={() => { setSaveRecording(false); setDemoMode("camera"); liveGloss.clear(); resetPrediction() }}>
                     Camera trực tiếp
                   </Button>
-                  <Button disabled={captureBusy || recognizeMutation.isPending || sampleKeypointsMutation.isPending} variant={demoMode === "sample" ? "default" : "outline"}
-                    onClick={() => { setDemoMode("sample"); liveGloss.clear(); resetPrediction() }}>
+                  <Button aria-pressed={demoMode === "sample"} disabled={captureBusy || recognizeMutation.isPending || sampleKeypointsMutation.isPending} variant={demoMode === "sample" ? "default" : "outline"}
+                    onClick={() => { setSaveRecording(false); setDemoMode("sample"); liveGloss.clear(); resetPrediction() }}>
                     Mẫu dữ liệu có sẵn
                   </Button>
                 </div>
@@ -661,17 +783,6 @@ export function KioskWorkspace() {
                     {demoSentences.map((item) => <option key={item.id} value={item.id}>{item.text}</option>)}
                   </select>
                 </label>
-                {chosenDemo?.guide ? (
-                  <details>
-                    <summary className="cursor-pointer text-sm font-medium">Xem hướng dẫn động tác trước khi quay</summary>
-                    <video key={demoId} src={"/demo/" + chosenDemo.guide} controls playsInline preload="none" className="mt-2 w-full rounded-lg" />
-                    <p className="mt-1 text-xs text-muted-foreground">Khung xương mẫu VSL-GH, phát chậm 0,5×. Khi ghi hình, thực hiện câu ở tốc độ tự nhiên.</p>
-                  </details>
-                ) : (
-                  <p className="text-xs text-muted-foreground italic">
-                    (Mẹo: Bạn có thể bấm sang tab <strong>Mẫu dữ liệu có sẵn</strong> để xem mô phỏng bộ khung xương 3D và chạy thử suy luận AI trực tiếp từ dataset)
-                  </p>
-                )}
                 {demoMode === "sample" ? (
                   <Button loading={sampleKeypointsMutation.isPending} onClick={() => loadSampleKeypointsAndInfer(demoId, true)}>
                     Chạy model trên mẫu
@@ -707,108 +818,18 @@ export function KioskWorkspace() {
                     <p>Kết quả model — {samplePlaybackData.recognition.translation || "Chưa có bản dịch được chấp nhận"}</p>
                   </div>
                 )}
-              </Card>
-              <CameraStage
-                autoStopRequested={liveGloss.update?.autoStop === true}
-                glossContent={<GlossStrip update={liveGloss.update} glosses={glosses} predictedSentence={translation} />}
-                onLiveCancel={liveGloss.clear}
-                onLiveStart={() => { resetPrediction(); liveGloss.start() }}
-                onLiveFrame={liveGloss.append}
-                onLiveStop={liveGloss.stop}
-                key={demoMode}
-                showCameraControls={demoMode === "camera"}
-                captureBlocked={saveRecording && !signerId.trim()}
-                onCaptureBusyChange={setCaptureBusy}
-                isAnalyzing={recognizeMutation.isPending}
-                activeVideoName={activeVideoName}
-                samplePlaybackData={samplePlaybackData}
-                isLoadingSample={sampleKeypointsMutation.isPending}
-                onUploadVideo={handleUploadVideo}
-                onCameraActivated={() => {}}
-                onSimulateUnknownSign={handleSimulateUnknownSign}
-              />
-
-              {/* Lối chuyển nhanh khi người dùng không muốn ký hiệu */}
-              {!showFallbackOptions && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-muted/30 px-5 py-3.5 text-sm text-muted-foreground">
-                  <span>
-                    💡 <strong>Phương thức 1:</strong> Đứng chính diện camera và làm ký hiệu hoặc tải video lên.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setForceShowFallback(true)}
-                    className="cursor-pointer font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
-                  >
-                    Không thuộc ký hiệu? Mở Bảng Chạm Trực Quan ➔
-                  </button>
+                <Button variant="outline" disabled={captureBusy || recognizeMutation.isPending || sampleKeypointsMutation.isPending} onClick={handleSimulateUnknownSign}>Kiểm thử không nhận diện</Button>
                 </div>
-              )}
-            </div>
-
-            {/* Cột phải: Kết quả nhận diện HOẶC Bảng Chạm Trực Quan Zero-Typing */}
-            <div className="flex flex-col gap-4 lg:col-span-5">
-              {/* NẾU PHƯƠNG THỨC 1 KHÔNG ĐƯỢC ➔ HIỂN THỊ BẢNG CHẠM ZERO-TYPING TẠI ĐÂY */}
-              {showFallbackOptions ? (
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-warning">
-                      Chế Độ Chạm Trực Quan (Không Cần Gõ Chữ)
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setForceShowFallback(false)}
-                      className="text-xs text-muted-foreground underline hover:text-foreground"
-                    >
-                      Quay lại Phương thức 1 (Ký hiệu)
-                    </button>
-                  </div>
-
-                  <FallbackAssistantPanel
-                    isRecognized={isRecognized}
-                    recognitionStatus={recognitionStatus}
-                    fallbackMessage={fallbackMessage}
-                    onRetryCamera={() => {
-                      setForceShowFallback(false)
-                      pushToast({
-                        title: "Phương án 1: Thực hiện lại",
-                        description: "Hãy đưa 2 bàn tay vào giữa khung hình và làm lại chậm hơn.",
-                      })
-                    }}
-                    onPlaySampleGuide={() =>
-                      loadSampleKeypointsAndInfer("SENT001", true)
-                    }
-                    onApplyFallbackText={handleApplyFallbackText}
-                    onRequestHumanInterpreter={handleRequestHumanHelp}
-                  />
-                </div>
-              ) : (
-                /* KHI PHƯƠNG THỨC 1 HOẠT ĐỘNG BÌNH THƯỜNG */
-                <div className="flex flex-col gap-4">
-                  <RecognitionPanel
-                    showGlosses={false}
-                    liveUpdate={liveGloss.update?.phase === "finished" ? null : liveGloss.update}
-                    glosses={glosses}
-                    translation={translation}
-                    vslText={vslText}
-                    showVslOrder={showVslOrder}
-                    confidence={confidence}
-                    isPending={
-                      parseMutation.isPending ||
-                      recognizeMutation.isPending ||
-                      sampleKeypointsMutation.isPending
-                    }
-                    isRecognized={isRecognized}
-                    recognitionStatus={recognitionStatus}
-                    fallbackMessage={fallbackMessage}
-                    diagnostics={demoMode === "camera" ? recognizeMutation.data?.diagnostics : undefined}
-                  />
-
-                  {!isRecognized && (
-                    <Button variant="outline" onClick={() => setForceShowFallback(true)}>
-                      Mở phương án 2 — Bảng chạm trực quan
-                    </Button>
-                  )}
-
+              </details>
+            <a href="/reception" className="inline-block py-2 text-sm text-primary underline">Mở bàn tiếp nhận</a>
+            <RecognitionPanel showGlosses={false} liveUpdate={liveGloss.update?.phase === "finished" ? null : liveGloss.update}
+              glosses={glosses} translation={translation} vslText={vslText} showVslOrder={showVslOrder}
+              confidence={confidence} isPending={recognizeMutation.isPending || sampleKeypointsMutation.isPending}
+              isRecognized={isRecognized} recognitionStatus={recognitionStatus} fallbackMessage={fallbackMessage}
+              diagnostics={recognizeMutation.data?.diagnostics}/>
+          </section>}
+          {liveGloss.update?.phase === "recording" && <SentenceToast update={liveGloss.update} />}
+          <Dialog open={resultOpen && finalReady && !forceShowFallback && !editOpen} onOpenChange={setResultOpen} title="Kiểm tra câu vừa nhận">
                   {capturedClauses.length > 1 && (
                     <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-muted/30 px-3.5 py-2.5">
                       <span className="text-xs font-semibold text-muted-foreground">
@@ -838,8 +859,8 @@ export function KioskWorkspace() {
                     </div>
                   )}
 
-                  {translation && (
                     <ConfirmationBanner
+                      compact
                       frame={frame}
                       translation={translation}
                       glosses={glosses}
@@ -849,40 +870,41 @@ export function KioskWorkspace() {
                       activeTicket={activeTicket}
                       doctorReply={doctorReply}
                       onConfirm={handleConfirm}
-                      onOpenEdit={() => setForceShowFallback(true)}
+                      onOpenEdit={() => { setResultOpen(false); setEditOpen(true) }}
+                      onRetryCapture={() => { setResultOpen(false); liveGloss.clear(); resetPrediction(); setDemoMode("camera"); setActiveVideoName(null); setSaveRecording(false) }}
                       isAppendingClause={isAppendingClause}
                       onAppendCameraClause={() => {
-                        setIsAppendingClause((prev) => {
-                          const next = !prev
-                          if (next) {
-                            pushToast({
-                              title: "Chế độ quay nối tiếp",
-                              description:
-                                "Hãy quay hoặc tải thêm video câu tiếp theo bên trái — hệ thống sẽ tự ghép vào cùng hồ sơ.",
-                            })
-                          }
-                          return next
+                        setResultOpen(false)
+                        setIsAppendingClause(true)
+                        pushToast({
+                          title: "Chế độ quay nối tiếp",
+                          description:
+                            "Hãy quay hoặc tải thêm video câu tiếp theo — hệ thống sẽ tự ghép vào cùng hồ sơ.",
                         })
                       }}
                       onRequestHumanHelp={handleRequestHumanHelp}
                       onAcknowledge={handleAcknowledge}
                       isAcking={ackMutation.isPending}
                     />
-                  )}
-
-                  {!translation && (
-                    <Card className="flex flex-col items-center justify-center p-10 text-center text-muted-foreground border-dashed">
-                      <Video className="size-10 mb-3 opacity-50" />
-                      <p className="text-base font-semibold text-foreground">Chờ kết quả ký hiệu</p>
-                      <p className="text-sm mt-1.5 max-w-md leading-relaxed">
-                        Bấm <strong>[Bật Camera Tập Ký Hiệu]</strong> hoặc tải lên video ký hiệu để bắt đầu khai báo triệu chứng.
-                      </p>
-                    </Card>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
+          </Dialog>
+          <Dialog open={forceShowFallback} onOpenChange={setForceShowFallback} title="Chọn cách diễn đạt">
+            <FallbackAssistantPanel isRecognized={isRecognized} recognitionStatus={recognitionStatus} fallbackMessage={fallbackMessage}
+              onRetryCamera={() => setForceShowFallback(false)}
+              onPlaySampleGuide={() => {setForceShowFallback(false);setGuideOpen(true)}}
+              onApplyFallbackText={handleApplyFallbackText} onRequestHumanInterpreter={handleRequestHumanHelp}/>
+          </Dialog>
+          <Dialog open={guideOpen} onOpenChange={setGuideOpen} title="Cách ký trước camera">
+            <p className="mb-3 text-base">Để rõ thân trên và tay. Bấm ghi, chờ đếm ngược rồi ký. Ký xong, giữ tay trong khung và nghỉ một chút để tự chốt.</p>
+            {(() => {
+              const guideDemo = chosenDemo.guide ? chosenDemo : demoSentences[0]
+              return guideDemo.guide ? (
+                <>
+                  <p className="mb-2 text-sm">Ví dụ: {guideDemo.text}</p>
+                  <video key={guideDemo.id} src={"/demo/" + guideDemo.guide} controls playsInline preload="none" className="w-full rounded-xl" />
+                </>
+              ) : null
+            })()}
+          </Dialog>
         </div>
       )}
 
@@ -892,6 +914,8 @@ export function KioskWorkspace() {
         Hỗ trợ hỏi đáp nhiều lượt: 1 chạm, Camera VSL, Sơ đồ cơ thể & VSL mẫu.
         ========================================================================= 
       */}
+      <EditTranslationDialog open={editOpen} onOpenChange={setEditOpen} initialText={translation}
+        isSaving={parseMutation.isPending} onSave={(text) => { liveGloss.clear(); handleApplyFallbackText(text, "NỘI-DUNG-ĐÃ-SỬA", () => setEditOpen(false)) }} />
       {activeTicket && (
         <DialogueSession
           ticketNumber={activeTicket}

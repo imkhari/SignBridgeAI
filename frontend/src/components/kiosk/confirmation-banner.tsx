@@ -23,6 +23,7 @@ import type { DoctorReply, SemanticFrame } from "@/lib/types"
 import { resolveVslDisplayText } from "@/lib/vsl-format"
 
 interface ConfirmationBannerProps {
+  compact?: boolean
   frame: SemanticFrame | null
   translation: string
   glosses?: string[]
@@ -33,6 +34,7 @@ interface ConfirmationBannerProps {
   doctorReply: DoctorReply | null
   onConfirm: () => void
   onOpenEdit: () => void
+  onRetryCapture?: () => void
   onAppendCameraClause?: () => void
   isAppendingClause?: boolean
   onRequestHumanHelp: () => void
@@ -43,6 +45,7 @@ interface ConfirmationBannerProps {
 type QuestionCategory = "time" | "severity" | "yes_no" | "instruction"
 
 export function ConfirmationBanner({
+  compact = false,
   frame,
   translation,
   glosses = [],
@@ -53,6 +56,7 @@ export function ConfirmationBanner({
   doctorReply,
   onConfirm,
   onOpenEdit,
+  onRetryCapture,
   onAppendCameraClause,
   isAppendingClause = false,
   onRequestHumanHelp,
@@ -189,6 +193,19 @@ export function ConfirmationBanner({
   const replyMeta = doctorReply ? getVisualReplyMeta(doctorReply) : null
   const hasAcked = Boolean(doctorReply?.patient_ack)
 
+  if (compact && !activeTicket) return <div className="space-y-5">
+    <p className="rounded-xl bg-emerald-50 p-5 text-2xl font-semibold leading-relaxed text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100">{translation}</p>
+    <div className="grid gap-2 sm:grid-cols-[2fr_1fr]">
+      <Button size="lg" loading={isSending} disabled={!frame || !translation} onClick={onConfirm}>Đúng, gửi bàn tiếp nhận</Button>
+      <Button size="lg" variant="outline" disabled={isSending} onClick={onOpenEdit}>Sửa nội dung</Button>
+    </div>
+    <div className="flex flex-wrap justify-center gap-2">
+      {onRetryCapture && <Button variant="ghost" disabled={isSending} onClick={onRetryCapture}>Quay lại ký hiệu</Button>}
+      {onAppendCameraClause && <Button variant="ghost" disabled={isSending} onClick={onAppendCameraClause}>Ký thêm ý</Button>}
+      <Button variant="ghost" disabled={isSending} onClick={onRequestHumanHelp}>Gọi hỗ trợ</Button>
+    </div>
+  </div>
+
   return (
     <div className="flex flex-col gap-3">
       {/* 
@@ -202,7 +219,7 @@ export function ConfirmationBanner({
               <CheckCircle2 className="size-5" aria-hidden />
             </div>
             <div className="space-y-1">
-              <h3 className="text-base font-semibold">Xác Nhận 2 Chiều (An Toàn Y Khoa)</h3>
+              <h3 className="text-base font-semibold">Đây có đúng là điều bạn muốn nói?</h3>
               <p className="text-xs text-muted-foreground">{confirmationPrompt}</p>
               {showVslOrder && resolvedVslPrompt && (
                 <p className="text-xs font-semibold text-primary">
@@ -225,7 +242,7 @@ export function ConfirmationBanner({
               className="sm:col-span-2 font-bold text-sm"
             >
               <Send />
-              ĐÚNG, GỬI BÀN TIẾP NHẬN
+              Đúng, gửi bàn tiếp nhận
             </Button>
 
             <Button
@@ -235,10 +252,11 @@ export function ConfirmationBanner({
               onClick={onOpenEdit}
             >
               <Edit3 />
-              Chọn Lại
+              Sửa nội dung
             </Button>
           </div>
 
+          {onRetryCapture && <Button variant="outline" onClick={onRetryCapture} disabled={isSending}>Quay lại ký hiệu</Button>}
           {onAppendCameraClause && (
             <Button
               type="button"

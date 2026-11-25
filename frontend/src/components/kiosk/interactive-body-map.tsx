@@ -11,46 +11,46 @@ export interface BodyRegion {
 
 export const BODY_REGIONS: BodyRegion[] = [
   // Mặt trước
-  { id: "head", label: "Đầu / Thái dương", phrase: "Tôi bị đau đầu và vùng trán", category: "Đầu - Mặt", view: "front" },
-  { id: "eyes", label: "Mắt / Thị lực", phrase: "Tôi bị đau mắt và nhìn mờ", category: "Đầu - Mặt", view: "front" },
-  { id: "ent", label: "Tai - Mũi", phrase: "Tôi bị nghẹt mũi, ù tai", category: "Đầu - Mặt", view: "front" },
-  { id: "mouth", label: "Răng - Miệng - Họng", phrase: "Tôi bị đau nhức răng và rát họng", category: "Đầu - Mặt", view: "front" },
-  { id: "neck", label: "Cổ họng / Cổ trước", phrase: "Tôi bị đau rát cổ họng", category: "Cổ", view: "front" },
-  { id: "shoulder_left", label: "Bả vai trái", phrase: "Tôi bị đau khớp vai trái", category: "Vai", view: "front" },
-  { id: "shoulder_right", label: "Bả vai phải", phrase: "Tôi bị đau khớp vai phải", category: "Vai", view: "front" },
-  { id: "chest_left", label: "Ngực trái / Vùng tim", phrase: "Tôi bị đau tức ngực bên trái", category: "Ngực", view: "front" },
-  { id: "chest_right", label: "Ngực phải", phrase: "Tôi bị đau tức ngực bên phải", category: "Ngực", view: "front" },
-  { id: "stomach", label: "Bụng trên / Dạ dày", phrase: "Tôi bị đau quặn bụng trên vùng dạ dày", category: "Bụng", view: "front" },
-  { id: "lower_abdomen", label: "Bụng dưới / Vùng chậu", phrase: "Tôi bị đau âm ỉ bụng dưới", category: "Bụng", view: "front" },
-  { id: "arm_upper_left", label: "Bắp tay trái", phrase: "Tôi bị đau nhức bắp tay trái", category: "Tay trái", view: "front" },
-  { id: "arm_upper_right", label: "Bắp tay phải", phrase: "Tôi bị đau nhức bắp tay phải", category: "Tay phải", view: "front" },
-  { id: "arm_lower_left", label: "Cẳng tay trái", phrase: "Tôi bị đau cẳng tay trái", category: "Tay trái", view: "front" },
-  { id: "arm_lower_right", label: "Cẳng tay phải", phrase: "Tôi bị đau cẳng tay phải", category: "Tay phải", view: "front" },
-  { id: "hand_left", label: "Cổ tay / Bàn tay trái", phrase: "Tôi bị đau buốt cổ tay và bàn tay trái", category: "Tay trái", view: "front" },
-  { id: "hand_right", label: "Cổ tay / Bàn tay phải", phrase: "Tôi bị đau buốt cổ tay và bàn tay phải", category: "Tay phải", view: "front" },
-  { id: "thigh_left", label: "Đùi trái", phrase: "Tôi bị đau nhức đùi trái", category: "Chân trái", view: "front" },
-  { id: "thigh_right", label: "Đùi phải", phrase: "Tôi bị đau nhức đùi phải", category: "Chân phải", view: "front" },
-  { id: "knee_left", label: "Khớp gối trái", phrase: "Tôi bị đau sưng khớp gối trái", category: "Chân trái", view: "front" },
-  { id: "knee_right", label: "Khớp gối phải", phrase: "Tôi bị đau sưng khớp gối phải", category: "Chân phải", view: "front" },
-  { id: "shin_left", label: "Cẳng chân trái", phrase: "Tôi bị đau cẳng chân trái", category: "Chân trái", view: "front" },
-  { id: "shin_right", label: "Cẳng chân phải", phrase: "Tôi bị đau cẳng chân phải", category: "Chân phải", view: "front" },
-  { id: "foot_left", label: "Bàn chân / Mắt cá trái", phrase: "Tôi bị đau mắt cá và bàn chân trái", category: "Chân trái", view: "front" },
-  { id: "foot_right", label: "Bàn chân / Mắt cá phải", phrase: "Tôi bị đau mắt cá và bàn chân phải", category: "Chân phải", view: "front" },
+  { id: "head", label: "Đầu / Thái dương", phrase: "Tôi bị đau vùng đầu", category: "Đầu - Mặt", view: "front" },
+  { id: "eyes", label: "Mắt / Thị lực", phrase: "Tôi bị đau vùng mắt", category: "Đầu - Mặt", view: "front" },
+  { id: "ent", label: "Tai - Mũi", phrase: "Tôi bị đau vùng tai - mũi", category: "Đầu - Mặt", view: "front" },
+  { id: "mouth", label: "Răng - Miệng - Họng", phrase: "Tôi bị đau vùng răng - miệng - họng", category: "Đầu - Mặt", view: "front" },
+  { id: "neck", label: "Cổ họng / Cổ trước", phrase: "Tôi bị đau vùng cổ họng", category: "Cổ", view: "front" },
+  { id: "shoulder_left", label: "Bả vai trái", phrase: "Tôi bị đau vùng bả vai trái", category: "Vai", view: "front" },
+  { id: "shoulder_right", label: "Bả vai phải", phrase: "Tôi bị đau vùng bả vai phải", category: "Vai", view: "front" },
+  { id: "chest_left", label: "Ngực trái / Vùng tim", phrase: "Tôi bị đau vùng ngực trái", category: "Ngực", view: "front" },
+  { id: "chest_right", label: "Ngực phải", phrase: "Tôi bị đau vùng ngực phải", category: "Ngực", view: "front" },
+  { id: "stomach", label: "Bụng trên / Dạ dày", phrase: "Tôi bị đau vùng bụng trên", category: "Bụng", view: "front" },
+  { id: "lower_abdomen", label: "Bụng dưới / Vùng chậu", phrase: "Tôi bị đau vùng bụng dưới", category: "Bụng", view: "front" },
+  { id: "arm_upper_left", label: "Bắp tay trái", phrase: "Tôi bị đau vùng bắp tay trái", category: "Tay trái", view: "front" },
+  { id: "arm_upper_right", label: "Bắp tay phải", phrase: "Tôi bị đau vùng bắp tay phải", category: "Tay phải", view: "front" },
+  { id: "arm_lower_left", label: "Cẳng tay trái", phrase: "Tôi bị đau vùng cẳng tay trái", category: "Tay trái", view: "front" },
+  { id: "arm_lower_right", label: "Cẳng tay phải", phrase: "Tôi bị đau vùng cẳng tay phải", category: "Tay phải", view: "front" },
+  { id: "hand_left", label: "Cổ tay / Bàn tay trái", phrase: "Tôi bị đau vùng cổ tay", category: "Tay trái", view: "front" },
+  { id: "hand_right", label: "Cổ tay / Bàn tay phải", phrase: "Tôi bị đau vùng cổ tay", category: "Tay phải", view: "front" },
+  { id: "thigh_left", label: "Đùi trái", phrase: "Tôi bị đau vùng đùi trái", category: "Chân trái", view: "front" },
+  { id: "thigh_right", label: "Đùi phải", phrase: "Tôi bị đau vùng đùi phải", category: "Chân phải", view: "front" },
+  { id: "knee_left", label: "Khớp gối trái", phrase: "Tôi bị đau vùng khớp gối trái", category: "Chân trái", view: "front" },
+  { id: "knee_right", label: "Khớp gối phải", phrase: "Tôi bị đau vùng khớp gối phải", category: "Chân phải", view: "front" },
+  { id: "shin_left", label: "Cẳng chân trái", phrase: "Tôi bị đau vùng cẳng chân trái", category: "Chân trái", view: "front" },
+  { id: "shin_right", label: "Cẳng chân phải", phrase: "Tôi bị đau vùng cẳng chân phải", category: "Chân phải", view: "front" },
+  { id: "foot_left", label: "Bàn chân / Mắt cá trái", phrase: "Tôi bị đau vùng bàn chân", category: "Chân trái", view: "front" },
+  { id: "foot_right", label: "Bàn chân / Mắt cá phải", phrase: "Tôi bị đau vùng bàn chân", category: "Chân phải", view: "front" },
 
   // Mặt sau
-  { id: "back_head", label: "Sau gáy / Chẩm", phrase: "Tôi bị đau nhức sau gáy", category: "Đầu - Cổ sau", view: "back" },
-  { id: "back_neck", label: "Đốt sống cổ", phrase: "Tôi bị mỏi đốt sống cổ sau", category: "Cổ sau", view: "back" },
-  { id: "back_upper", label: "Lưng trên / 2 bả vai", phrase: "Tôi bị đau mỏi lưng trên giữa 2 bả vai", category: "Lưng", view: "back" },
-  { id: "back_lower", label: "Thắt lưng / Cột sống", phrase: "Tôi bị đau buốt thắt lưng và cột sống", category: "Lưng", view: "back" },
-  { id: "buttocks", label: "Vùng hông / Mông", phrase: "Tôi bị ê mỏi hông và vùng chậu sau", category: "Hông", view: "back" },
-  { id: "calf_left", label: "Bắp chân trái", phrase: "Tôi bị chuột rút và đau bắp chân trái", category: "Chân trái", view: "back" },
-  { id: "calf_right", label: "Bắp chân phải", phrase: "Tôi bị chuột rút và đau bắp chân phải", category: "Chân phải", view: "back" },
-  { id: "heel_left", label: "Gót chân trái", phrase: "Tôi bị đau thốn gót chân trái", category: "Chân trái", view: "back" },
-  { id: "heel_right", label: "Gót chân phải", phrase: "Tôi bị đau thốn gót chân phải", category: "Chân phải", view: "back" },
+  { id: "back_head", label: "Sau gáy / Chẩm", phrase: "Tôi bị đau vùng sau gáy", category: "Đầu - Cổ sau", view: "back" },
+  { id: "back_neck", label: "Đốt sống cổ", phrase: "Tôi bị đau vùng đốt sống cổ", category: "Cổ sau", view: "back" },
+  { id: "back_upper", label: "Lưng trên / 2 bả vai", phrase: "Tôi bị đau vùng lưng trên", category: "Lưng", view: "back" },
+  { id: "back_lower", label: "Thắt lưng / Cột sống", phrase: "Tôi bị đau vùng thắt lưng", category: "Lưng", view: "back" },
+  { id: "buttocks", label: "Vùng hông / Mông", phrase: "Tôi bị đau vùng vùng hông", category: "Hông", view: "back" },
+  { id: "calf_left", label: "Bắp chân trái", phrase: "Tôi bị đau vùng bắp chân trái", category: "Chân trái", view: "back" },
+  { id: "calf_right", label: "Bắp chân phải", phrase: "Tôi bị đau vùng bắp chân phải", category: "Chân phải", view: "back" },
+  { id: "heel_left", label: "Gót chân trái", phrase: "Tôi bị đau vùng gót chân trái", category: "Chân trái", view: "back" },
+  { id: "heel_right", label: "Gót chân phải", phrase: "Tôi bị đau vùng gót chân phải", category: "Chân phải", view: "back" },
 ]
 
 interface InteractiveBodyMapProps {
-  selectedRegionId: string
+  selectedRegionId: string | null
   onSelectRegion: (region: BodyRegion) => void
 }
 
@@ -67,7 +67,7 @@ export function InteractiveBodyMap({
     return map
   }, [])
 
-  const selectedRegion = regionMap.get(selectedRegionId) ?? BODY_REGIONS[0]
+  const selectedRegion = selectedRegionId ? regionMap.get(selectedRegionId) : null
 
   const handleRegionClick = (id: string) => {
     const r = regionMap.get(id)
@@ -89,11 +89,11 @@ export function InteractiveBodyMap({
       {/* Thanh điều khiển góc nhìn Trước / Sau */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
         <div className="flex items-center gap-1.5">
-          <span className="text-xs font-semibold text-foreground">
+          <span className="text-sm font-semibold text-foreground">
             Chạm vào vị trí bị đau trên hình người:
           </span>
-          <span className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
-            {selectedRegion.label}
+          <span className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 text-sm font-semibold text-primary">
+            {selectedRegion?.label ?? "Chưa chọn vị trí"}
           </span>
         </div>
 
@@ -102,25 +102,25 @@ export function InteractiveBodyMap({
             type="button"
             onClick={() => setActiveView("front")}
             className={cn(
-              "cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-all",
+              "cursor-pointer rounded-md px-3 py-1 text-sm font-medium transition-all",
               activeView === "front"
                 ? "bg-background text-foreground shadow-xs font-semibold"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
-            Mặt Trước (Front)
+            Mặt trước
           </button>
           <button
             type="button"
             onClick={() => setActiveView("back")}
             className={cn(
-              "cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-all",
+              "cursor-pointer rounded-md px-3 py-1 text-sm font-medium transition-all",
               activeView === "back"
                 ? "bg-background text-foreground shadow-xs font-semibold"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
-            Mặt Sau (Back)
+            Mặt sau
           </button>
         </div>
       </div>
@@ -380,7 +380,7 @@ export function InteractiveBodyMap({
 
           {/* Nhãn gợi ý khi hover */}
           {hoveredRegion && (
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-foreground/90 px-3 py-1 text-xs font-semibold text-background shadow-md">
+            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-foreground/90 px-3 py-1 text-sm font-semibold text-background shadow-md">
               {hoveredRegion.label}
             </div>
           )}
@@ -388,7 +388,7 @@ export function InteractiveBodyMap({
 
         {/* Cột danh mục chọn nhanh theo nhóm */}
         <div className="flex flex-col gap-2.5 md:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
             Hoặc chọn nhanh theo vị trí:
           </p>
 
@@ -399,16 +399,17 @@ export function InteractiveBodyMap({
               <button
                 key={region.id}
                 type="button"
+                aria-pressed={selectedRegionId === region.id}
                 onClick={() => onSelectRegion(region)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-left text-xs font-medium transition-all",
+                  "flex w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-left text-sm font-medium transition-all",
                   selectedRegionId === region.id
                     ? "border-destructive bg-destructive/10 text-destructive ring-1 ring-destructive font-semibold"
                     : "bg-background hover:bg-muted text-foreground",
                 )}
               >
                 <span>{region.label}</span>
-                <span className="text-[11px] text-muted-foreground">{region.category}</span>
+                <span className="text-sm text-muted-foreground">{region.category}</span>
               </button>
             ))}
           </div>
