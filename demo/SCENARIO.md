@@ -10,7 +10,7 @@
 
 ## Ba câu demo và công cụ kiểm tra
 
-Ở phần đầu kiosk, chọn **Mẫu dữ liệu có sẵn**, chọn một trong ba câu rồi bấm **Chạy model trên mẫu**. Màn hình hiển thị riêng câu/gloss tham chiếu và kết quả suy luận. Mỗi lần chọn câu khác, kết quả cũ được xóa để tránh nhầm.
+Bật thử nghiệm bằng **Ctrl + Alt + T** hoặc bấm logo **SignBridge AI 5 lần**, rồi mở **Công cụ trình diễn**, chọn **Mẫu dữ liệu có sẵn**, chọn một trong ba câu rồi bấm **Chạy model trên mẫu**. Màn hình hiển thị riêng câu/gloss tham chiếu và kết quả suy luận. Mỗi lần chọn câu khác, kết quả cũ được xóa để tránh nhầm.
 
 Để thử với người ký, chọn **Camera trực tiếp**, mở **Xem hướng dẫn động tác trước khi quay**, rồi xem clip có nhãn gloss và phóng to bàn tay. Ba clip hướng dẫn trong giao diện được mã hóa H.264 để phát trên trình duyệt.
 
@@ -20,7 +20,7 @@
 
 Đặt camera sao cho thấy từ đầu đến dưới bụng. Đưa ít nhất một tay vào khung để kiểm tra tín hiệu mặt, vai và bàn tay. Bạn có thể chủ động bấm **Chuẩn bị ghi — đếm ngược 3 giây**. Giữ tư thế trong lúc đếm rồi ký một câu. Khi ký xong, nghỉ tay khoảng 1,2 giây trong khung. Nếu chuỗi gloss đủ điều kiện và không đổi qua 3 cập nhật, camera tự dừng, khóa đoạn và kiểm tra lại để tạo câu. Có thể bấm **Dừng & Tạo Câu** chủ động. Nếu mất dấu tay, hệ thống chờ bắt lại thay vì tự chốt. Hết giới hạn bảo vệ 15 giây, gloss vẫn được giữ để đối chiếu nhưng câu không tự được xác nhận. Nếu preview mất dấu, cảnh báo vẫn được hiển thị và đếm ngược tiếp tục; bạn có thể hủy để chỉnh tư thế. Bản dịch chưa đạt sẽ ở lại khung camera, kèm nguyên nhân. Bảng chạm được mở khi người dùng chọn.
 
-Nếu muốn lưu bằng chứng thử nghiệm, đánh dấu đồng ý lưu **lượt thử tiếp theo**, nhập mã người ký như P01 và chọn tập **Hiệu chỉnh** hoặc **Đánh giá** trước khi quay. Đồng ý lưu tự bỏ chọn sau khi gửi lượt đó. ID lưu xuất hiện trên màn hình. Dữ liệu nằm tại .recordings/<ID>/ trên máy chủ đang chạy backend, gồm video.*, landmarks.npy, result.json. Mặc định tính năng lưu tắt. Các file này đã được loại khỏi Git.
+Nếu muốn lưu bằng chứng thử nghiệm, bật chế độ thử nghiệm (Ctrl + Alt + T hoặc bấm logo 5 lần), mở **Công cụ trình diễn**, chọn **Camera trực tiếp** và đánh dấu đồng ý lưu **lượt thử tiếp theo**, nhập mã người ký như P01 và chọn tập **Hiệu chỉnh** hoặc **Đánh giá** trước khi quay. Đồng ý lưu tự bỏ chọn sau khi gửi lượt đó. ID lưu xuất hiện trên màn hình. Dữ liệu nằm tại .recordings/<ID>/ trên máy chủ đang chạy backend, gồm video.*, landmarks.npy, result.json. Mặc định tính năng lưu tắt. Các file này đã được loại khỏi Git.
 
 Tổng hợp tất cả lượt đánh giá, bao gồm lượt bị từ chối:
 

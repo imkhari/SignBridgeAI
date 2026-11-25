@@ -1,0 +1,122 @@
+[
+  {
+    "page": "kiosk",
+    "size": "desktop",
+    "theme": "light",
+    "dark": false,
+    "height": 900,
+    "scrollWidth": 1440,
+    "startVisible": true,
+    "toolsClosed": true,
+    "width": 1440
+  },
+  {
+    "page": "kiosk",
+    "size": "desktop",
+    "theme": "dark",
+    "dark": true,
+    "height": 900,
+    "scrollWidth": 1440,
+    "startVisible": true,
+    "toolsClosed": true,
+    "width": 1440
+  },
+  {
+    "page": "kiosk",
+    "size": "laptop",
+    "theme": "light",
+    "dark": false,
+    "height": 720,
+    "scrollWidth": 1280,
+    "startVisible": true,
+    "toolsClosed": true,
+    "width": 1280
+  },
+  {
+    "page": "kiosk",
+    "size": "laptop",
+    "theme": "dark",
+    "dark": true,
+    "height": 720,
+    "scrollWidth": 1280,
+    "startVisible": true,
+    "toolsClosed": true,
+    "width": 1280
+  },
+  {
+    "page": "kiosk",
+    "size": "mobile",
+    "theme": "light",
+    "dark": false,
+    "height": 844,
+    "scrollWidth": 390,
+    "startVisible": true,
+    "toolsClosed": true,
+    "width": 390
+  },
+  {
+    "page": "kiosk",
+    "size": "mobile",
+    "theme": "dark",
+    "dark": true,
+    "height": 844,
+    "scrollWidth": 390,
+    "startVisible": true,
+    "toolsClosed": true,
+    "width": 390
+  },
+  {
+    "page": "reception",
+    "size": "desktop",
+    "theme": "light",
+    "dark": false,
+    "height": 900,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "page": "reception",
+    "size": "desktop",
+    "theme": "dark",
+    "dark": true,
+    "height": 900,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "page": "reception",
+    "size": "laptop",
+    "theme": "light",
+    "dark": false,
+    "height": 720,
+    "scrollWidth": 1280,
+    "width": 1280
+  },
+  {
+    "page": "reception",
+    "size": "laptop",
+    "theme": "dark",
+    "dark": true,
+    "height": 720,
+    "scrollWidth": 1280,
+    "width": 1280
+  },
+  {
+    "page": "reception",
+    "size": "mobile",
+    "theme": "light",
+    "dark": false,
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "page": "reception",
+    "size": "mobile",
+    "theme": "dark",
+    "dark": true,
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390
+  }
+]

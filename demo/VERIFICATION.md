@@ -81,3 +81,13 @@ Automatic endpoint update, 2026-11-21 (supersedes fixed nine-second capture):
 - Camera safety limit is 15 seconds; live API permits 450 input/resampled frames. Timeout retains decoded glosses but does not confirm a sentence. Manual stop remains available.
 - 21 frontend tests and 32 backend tests pass; production build passes. Through the running Vite proxy, real model inference on public SENT102 coordinates with a synthetic held final pose returns endpoint_ready=true and no partial translation; final locked-input inference returns TÔI → BỤNG-ĐAU and “Tôi bị đau bụng.” (HTTP 200 for both stages). This replay is not a real-webcam accuracy measurement.
 - No change to the underlying hand detector was made by this update; fast-motion/fist tracking recovery still requires evaluation with actual camera recordings.
+
+
+## UI/UX ngày 25/11/2026
+
+Đã tách công cụ trình diễn, sửa bảng chạm không có lựa chọn mặc định, phân biệt câu tạm/câu chờ xác nhận, cải thiện responsive và bàn tiếp nhận. [Báo cáo và ảnh đối chiếu](ui-ux-2026-11-25/README.md) ghi 39 test frontend, 33 test backend và ma trận trình duyệt 12 trường hợp. Không thay model, API, giải mã gloss hoặc ngưỡng tự chốt. Chưa kiểm chứng lại webcam thật.
+
+
+### Bản tối giản theo phản hồi tiếp theo
+
+Màn bệnh nhân đã chuyển sang camera lớn một cột, nút ghi ngay dưới khung, gloss xanh và câu dự đoán dạng thẻ nổi. Chế độ thử nghiệm được ẩn sau Ctrl + Alt + T hoặc bấm logo 5 lần. [Báo cáo mới](ui-minimal-2026-11-25/README.md) thay phần mô tả bố cục chia cột trong báo cáo trước. 43 test frontend qua; không thay model/API/streaming.

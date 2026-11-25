@@ -1,0 +1,21 @@
+{
+  "backend/live_gloss.py": {
+    "sha256": "e5229257baf7119f0aea310db6c1f2e6a577e0fde78cf623408144cbe36e3f13",
+    "unchanged": true
+  },
+  "backend/live_endpoint.py": {
+    "sha256": "ac2f091083cba7ed5df1e277e7155e1e63430c0412e52faa2289914518a1ecc2",
+    "unchanged": true
+  },
+  "backend/main.py": {
+    "sha256": "303e8e6afd07265ce469f81b80bc70ee210cf22fa88e2895054e5fc52cecb675",
+    "unchanged": true
+  },
+  "frontend/src/hooks/use-live-gloss.ts": {
+    "sha256": "5841963413cb30a3acdd7d9c5db234140984849d281272fb4052b1b4c7852dbc",
+    "unchanged": true
+  },
+  "camera_capture_and_tracker_code": {
+    "unchanged": true
+  }
+}
