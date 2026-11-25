@@ -26,6 +26,8 @@ export function ReceptionDashboard({ onSwitchToKiosk }: ReceptionDashboardProps)
   const cases = queueQuery.data?.cases ?? []
   const servedCount = queueQuery.data?.served_count ?? 0
 
+  const listRef = React.useRef<HTMLDivElement>(null)
+  const detailRef = React.useRef<HTMLDivElement>(null)
   const [selectedTicket, setSelectedTicket] = React.useState<string | null>(null)
 
   React.useEffect(() => {
@@ -124,45 +126,54 @@ export function ReceptionDashboard({ onSwitchToKiosk }: ReceptionDashboardProps)
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-5">
+      {queueQuery.isError && <div role="alert" className="rounded-xl border border-warning bg-warning/10 p-4">
+        <p className="font-semibold">Mất kết nối với bàn tiếp nhận</p><p className="text-sm">Chưa thể cập nhật hàng đợi. Thông tin đã tải có thể chưa mới nhất.</p>
+      </div>}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard>
           <StatCard.Label>Đang Chờ Tiếp Nhận</StatCard.Label>
-          <StatCard.Value>{cases.length}</StatCard.Value>
+          <StatCard.Value>{queueQuery.isError ? "—" : cases.length}</StatCard.Value>
         </StatCard>
 
         <StatCard>
           <StatCard.Label>Ca Đã Tiếp Nhận Xong</StatCard.Label>
-          <StatCard.Value>{servedCount}</StatCard.Value>
+          <StatCard.Value>{queueQuery.isError ? "—" : servedCount}</StatCard.Value>
         </StatCard>
 
         <StatCard>
           <StatCard.Label>Đã Gửi Hướng Dẫn</StatCard.Label>
-          <StatCard.Value>{repliedCount}</StatCard.Value>
+          <StatCard.Value>{queueQuery.isError ? "—" : repliedCount}</StatCard.Value>
         </StatCard>
 
         <StatCard>
           <StatCard.Label>Báo Động Cấp Cứu (SOS)</StatCard.Label>
           <StatCard.Value className={emergencyCount > 0 ? "text-destructive" : ""}>
-            {emergencyCount}
+            {queueQuery.isError ? "—" : emergencyCount}
           </StatCard.Value>
         </StatCard>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div ref={listRef} tabIndex={-1} aria-label="Danh sách phiếu tiếp nhận" className="min-w-0 scroll-mt-24 lg:col-span-5">
           <QueuePanel
             cases={cases}
             isLoading={queueQuery.isLoading}
             error={queueQuery.error}
             selectedTicket={selectedCase?.ticket_number ?? null}
-            onSelectTicket={setSelectedTicket}
+            onSelectTicket={(ticket) => {
+              setSelectedTicket(ticket)
+              if (window.matchMedia("(max-width: 1023px)").matches) {
+                requestAnimationFrame(() => { detailRef.current?.scrollIntoView({ block: "start" }); detailRef.current?.focus({ preventScroll: true }) })
+              }
+            }}
             onRefresh={() => void queueQuery.refetch()}
             onSwitchToKiosk={onSwitchToKiosk}
           />
         </div>
 
-        <div className="lg:col-span-7">
+        <div ref={detailRef} tabIndex={-1} aria-label="Chi tiết phiếu tiếp nhận" className="min-w-0 scroll-mt-24 space-y-3 lg:col-span-7">
+          {selectedCase && <button type="button" className="rounded-lg border px-4 py-3 text-sm lg:hidden" onClick={() => { listRef.current?.scrollIntoView({ block: "start" }); listRef.current?.focus({ preventScroll: true }) }}>Quay lại danh sách phiếu</button>}
           <ClinicalDetailPanel
             selectedCase={selectedCase}
             isReplying={replyMutation.isPending}

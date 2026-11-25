@@ -27,12 +27,12 @@ export function QueuePanel({
 }: QueuePanelProps) {
   return (
     <Card className="flex flex-col gap-4 p-6">
-      <div className="flex items-center justify-between border-b pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
         <div className="flex items-center gap-2">
           <ListOrdered className="size-5 text-primary" aria-hidden />
-          <h2 className="text-lg font-semibold">Hàng Đợi Tiếp Nhận</h2>
+          <h2 className="text-lg font-semibold">Hàng đợi tiếp nhận</h2>
           <Badge variant="secondary" className="tabular-nums">
-            {cases?.length ?? 0}
+            {error ? "Chưa cập nhật" : cases?.length ?? 0}
           </Badge>
         </div>
 
@@ -52,7 +52,7 @@ export function QueuePanel({
         emptyDescription="Ca khai báo từ Kiosk Người thăm khám sẽ tự động hiển thị tại đây theo thời gian thực."
         emptyAction={
           <Button variant="outline" size="sm" onClick={onSwitchToKiosk}>
-            Mở Kiosk Người thăm khám để gửi ca mẫu
+            Mở kiosk để bắt đầu
           </Button>
         }
         className="max-h-140 overflow-y-auto overscroll-contain pr-1"
@@ -94,7 +94,7 @@ export function QueuePanel({
                   <Badge variant="accent">Đã bật QR chờ</Badge>
                 )}
                 {item.call_status === "calling" && (
-                  <Badge variant="warning" className="animate-pulse">
+                  <Badge variant="warning" className="">
                     Đang gọi: {item.assigned_room || "Phòng khám"}
                   </Badge>
                 )}
@@ -114,7 +114,7 @@ export function QueuePanel({
                 {item.doctor_reply ? (
                   <Badge variant="success">Đã hướng dẫn</Badge>
                 ) : (
-                  <Badge variant="outline">Chờ tiếp nhận xử lý</Badge>
+                  <Badge variant="outline">Chờ tiếp nhận</Badge>
                 )}
               </div>
             </button>

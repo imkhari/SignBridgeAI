@@ -94,6 +94,20 @@ export function ClinicalDetailPanel({
   const latestReplyRef = React.useRef("")
   const previewSeqRef = React.useRef(0)
 
+  // Xóa câu trả lời nháp và xem trước VSL khi chuyển sang hồ sơ bệnh nhân khác
+  React.useEffect(() => {
+    previewSeqRef.current += 1
+    latestReplyRef.current = ""
+    setCustomReply("")
+    setDraftGlosses([])
+    setMissingTerms([])
+    setPreviewMode("text_only")
+    setTranslationSource("")
+    setIsGlossEdited(false)
+    setGlossToAdd("")
+    setPreviewAnimation(null)
+  }, [selectedCase?.ticket_number])
+
   // Gợi ý tên phòng mặc định theo chuyên khoa hoặc phòng đã gọi gần nhất của ca đang chọn
   React.useEffect(() => {
     if (!selectedCase) return
@@ -236,7 +250,7 @@ export function ClinicalDetailPanel({
   const patientAck = activeReply?.patient_ack
 
   return (
-    <Card className="flex flex-col justify-between gap-6 p-6">
+    <Card className="flex min-w-0 flex-col justify-between gap-5 p-4 sm:p-6">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
           <div>
@@ -248,7 +262,7 @@ export function ClinicalDetailPanel({
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant={isEmergency ? "destructive" : "accent"}>
               {selectedCase.ticket_number}
             </Badge>
@@ -289,7 +303,7 @@ export function ClinicalDetailPanel({
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Vibrate className="size-4 text-primary" aria-hidden />
               <span className="text-xs font-bold uppercase tracking-wider text-foreground">
                 Thẻ Chờ QR &amp; Gọi Lượt Không Âm Thanh
@@ -422,9 +436,9 @@ export function ClinicalDetailPanel({
         <div className="rounded-xl border bg-muted/40 p-4 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Nội Dung Người Thăm Khám Đã Gửi
+              Nội dung người bệnh đã xác nhận
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {selectedCase.status === "need_help" && (
                 <Badge variant="warning">Cần hỗ trợ trực tiếp</Badge>
               )}
@@ -467,6 +481,11 @@ export function ClinicalDetailPanel({
         </div>
       </div>
 
+      <div className="rounded-xl border bg-muted/20 p-4 text-sm text-muted-foreground">
+        <p className="font-semibold text-foreground">Gợi ý từ hệ thống — nhân viên cần kiểm tra</p>
+        <p>{frame.summary_for_clinician}</p>
+        <p className="mt-1">Phân luồng đề xuất: {frame.specialty || "Chưa xác định"}. Đây là thông tin suy ra từ khai báo, không thay thế nội dung người bệnh đã xác nhận.</p>
+      </div>
       {/* KHU VỰC PHẢN HỒI NGƯỢC 2 CHIỀU & LỊCH SỬ HỘI THOẠI NHIỀU LƯỢT */}
       <div className="space-y-3.5 border-t pt-4">
         {selectedCase.messages && selectedCase.messages.length > 0 && (
@@ -539,7 +558,7 @@ export function ClinicalDetailPanel({
           </div>
         )}
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <MessageSquarePlus className="size-4 text-primary" aria-hidden />
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Gửi Phản Hồi Trực Quan 1 Chạm Tới Màn Hình Kiosk Người Thăm Khám
