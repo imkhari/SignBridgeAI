@@ -1,3 +1,4 @@
+import * as React from "react"
 import { ExternalLink, HandHeart, Moon, Stethoscope, Sun, UserCheck } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -18,6 +19,13 @@ export function AppHeader({
   isDark,
   onToggleTheme,
 }: AppHeaderProps) {
+  const experimentTaps = React.useRef({ count: 0, last: 0 })
+  const revealExperiments = () => {
+    const now = Date.now()
+    experimentTaps.current.count = now - experimentTaps.current.last < 2000 ? experimentTaps.current.count + 1 : 1
+    experimentTaps.current.last = now
+    if (experimentTaps.current.count >= 5) { window.dispatchEvent(new Event("signbridge:toggle-experiment")); experimentTaps.current.count = 0 }
+  }
   const queueQuery = useQueue()
 
   const queueCount = queueQuery.data?.total_cases ?? 0
@@ -31,15 +39,19 @@ export function AppHeader({
             <HandHeart className="size-5" aria-hidden />
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="truncate font-display text-base font-bold tracking-tight sm:text-lg">
-                SignBridge AI
+                {mode === "kiosk" ? (
+                  <button type="button" onClick={revealExperiments} className="text-left font-inherit">SignBridge AI</button>
+                ) : (
+                  <span>SignBridge AI</span>
+                )}
               </h1>
               <Badge variant="accent">
                 {mode === "kiosk" ? "Kiosk Bệnh Nhân" : "Bàn Tiếp Nhận"}
               </Badge>
             </div>
-            <p className="hidden text-xs text-muted-foreground sm:block">
+            <p className={mode === "kiosk" ? "hidden" : "hidden text-xs text-muted-foreground sm:block"}>
               {mode === "kiosk"
                 ? "Màn hình dành riêng cho người thăm khám & người sử dụng ngôn ngữ ký hiệu"
                 : "Phần mềm điều phối, phân loại triệu chứng & tiếp nhận người bệnh"}
@@ -52,16 +64,16 @@ export function AppHeader({
           {/* Role-specific header action */}
           {mode === "kiosk" ? (
             // Màn người thăm khám: Chỉ hiển thị huy hiệu vai trò, KHÔNG có nút chuyển sang màn tiếp nhận
-            <div className="flex items-center gap-1.5 rounded-lg border bg-muted/50 px-3 py-1.5 text-xs font-semibold text-muted-foreground">
+            <div className="hidden items-center gap-1.5 rounded-lg border bg-muted/50 px-3 py-1.5 text-xs font-semibold text-muted-foreground">
               <UserCheck className="size-4 text-primary" aria-hidden />
               <span>Dành cho Người Thăm Khám</span>
             </div>
           ) : (
             // Màn tiếp nhận: Có hiển thị số ca chờ & nút mở Kiosk để kiểm thử/hỗ trợ người bệnh
-            <div className="flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-2">
               <Badge variant={queueCount > 0 ? "default" : "secondary"} className="tabular-nums">
                 <Stethoscope className="size-3.5" aria-hidden />
-                <span>Hàng đợi: {queueCount} ca</span>
+                <span>{queueQuery.isError ? "Chưa kết nối" : `Hàng đợi: ${queueCount} ca`}</span>
               </Badge>
               <Button
                 variant="outline"

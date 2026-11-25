@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion, MotionConfig } from "motion/react"
 import { AppHeader, type AppViewMode } from "@/app/app-header"
 import { AppProviders } from "@/app/providers"
 import { KioskWorkspace } from "@/components/kiosk/kiosk-workspace"
@@ -71,6 +71,7 @@ export function App() {
 
   return (
     <AppProviders>
+      <MotionConfig reducedMotion="user">
       <div className="flex min-h-dvh flex-col bg-background text-foreground">
         <AppHeader
           mode={mode}
@@ -105,7 +106,7 @@ export function App() {
           </AnimatePresence>
         </main>
 
-        <footer className="border-t py-4 text-center text-xs text-muted-foreground/70">
+        <footer className={mode === "kiosk" ? "hidden" : "border-t py-4 text-center text-xs text-muted-foreground/70"}>
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2 px-4 md:px-6 lg:px-8">
             <p>SignBridge AI — Nền tảng Tiếp nhận Y tế Ban đầu cho Người Khiếm thính (VSL)</p>
             <div className="flex items-center gap-3">
@@ -130,6 +131,7 @@ export function App() {
           </div>
         </footer>
       </div>
+      </MotionConfig>
     </AppProviders>
   )
 }

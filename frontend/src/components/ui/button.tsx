@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium " +
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-normal text-center rounded-md text-sm font-medium " +
     "transition-[background-color,box-shadow,transform] duration-150 ease-out " +
     "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 " +
     "[&_svg]:size-4 [&_svg]:shrink-0",
@@ -22,9 +22,9 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        sm: "h-9 px-3 text-xs",
-        md: "h-10 px-4",
-        lg: "h-12 px-6 text-base font-semibold [&_svg]:size-5 rounded-xl",
+        sm: "min-h-11 px-3 py-2 text-sm",
+        md: "min-h-11 px-4 py-2",
+        lg: "min-h-12 px-4 py-2 sm:px-6 text-base font-semibold [&_svg]:size-5 rounded-xl",
         icon: "size-10",
       },
     },

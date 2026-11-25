@@ -109,3 +109,15 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
+
+/* Patient-facing controls remain readable and usable on touch screens. */
+@layer base {
+  button, summary { touch-action: manipulation; }
+  summary { min-height: 2.75rem; align-content: center; }
+  button { white-space: normal; overflow-wrap: anywhere; }
+  input, select, textarea { max-width: 100%; }
+  details > summary { list-style-position: inside; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
